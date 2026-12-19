@@ -22,6 +22,11 @@
     @apply bg-background font-sans text-corpo text-foreground antialiased;
   }
 
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
   svg.lucide {
     width: 1rem;
     height: 1rem;

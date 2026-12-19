@@ -1,9 +1,8 @@
 import { Link } from 'react-router'
-import { Botao, Logo } from '@/components/design-system'
+import { Botao, Dica, Logo } from '@/components/design-system'
 import { IconeExpandirBarra, IconeRecolherBarra } from '@/components/icons'
 import { paths } from '@/config/paths'
 import { cn } from '@/lib/utils'
-import { DicaNome } from './dica-nome'
 
 type PropsTopo = { recolhida: boolean; aoAlternar?: () => void }
 
@@ -16,7 +15,7 @@ export function TopoBarra({ recolhida, aoAlternar }: PropsTopo) {
         <Logo fundo="escuro" reduzido={recolhida} className="h-8" />
       </Link>
       {aoAlternar && (
-        <DicaNome rotulo={rotulo}>
+        <Dica rotulo={rotulo} lado="right">
           <Botao
             variante="fantasma"
             tamanho="icone"
@@ -26,7 +25,7 @@ export function TopoBarra({ recolhida, aoAlternar }: PropsTopo) {
           >
             <Icone aria-hidden />
           </Botao>
-        </DicaNome>
+        </Dica>
       )}
     </div>
   )

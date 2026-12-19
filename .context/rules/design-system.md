@@ -19,7 +19,9 @@ O design system fica em `src/styles/` (tokens) e `src/components/design-system/`
 - **Cores:** use só os utilitários dos tokens (`bg-card`, `text-muted-foreground`…). Não use hexadecimais, `rgb()` nem paletas do Tailwind (`bg-gray-100`, `text-red-500`).
 - **Tipografia:** use os estilos nomeados da escala do design system, sem tamanhos em `px` avulsos.
 - **Componentes:** antes de montar um botão, campo, cartão ou outro elemento base, use o componente de `@/components/design-system`. Se faltar uma variante, estenda o componente em vez de duplicar o estilo na tela.
-- **Botão só de ícone:** exige um rótulo que dê o nome acessível.
+- **Botão só de ícone:** exige um rótulo que dê o nome acessível e, na interface, a `Dica` (tooltip) com o mesmo nome.
+- **Cursor:** todo `button` habilitado mostra `cursor-pointer` (regra base em `index.css`); o desabilitado não.
+- **Tabelas:** cabeçalhos de coluna em negrito e sem ordenação. Labels de campo em peso 600.
 - **Ícones:** só de `@/components/icons` (ver [icons.md](icons.md)).
 - **Tema:** claro e escuro vêm das variáveis `:root` e `.dark`. Todo token novo existe nos dois temas.
 - **Novo token ou componente:** atualize a página `/design-system` e o [registro de componentes](../../src/components/REGISTRY.md).

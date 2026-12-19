@@ -12,8 +12,8 @@ const LINHAS: Campanha[] = [
   { id: 'c', nome: 'Creators', gasto: 6540 },
 ]
 const COLUNAS: ColunaTabela<Campanha>[] = [
-  { id: 'nome', cabecalho: 'Campanha', celula: (l) => l.nome, valorOrdenacao: (l) => l.nome },
-  { id: 'gasto', cabecalho: 'Gasto', celula: (l) => `R$ ${l.gasto}`, valorOrdenacao: (l) => l.gasto },
+  { id: 'nome', cabecalho: 'Campanha', celula: (l) => l.nome },
+  { id: 'gasto', cabecalho: 'Gasto', celula: (l) => `R$ ${l.gasto}` },
   { id: 'livre', cabecalho: 'Livre', celula: () => '—' },
 ]
 
@@ -24,21 +24,15 @@ function renderizar(linhas = LINHAS, detalhe = true) {
   )
 }
 
-const nomes = () => screen.getAllByRole('row').slice(1).map((linha) => within(linha).getAllByRole('cell')[1]?.textContent)
-
-it('CA-04.01: ordena pela coluna e informa a direção', async () => {
+it('CA-06: os cabeçalhos das colunas não oferecem ordenação', () => {
   renderizar()
-  const cabecalho = screen.getByRole('columnheader', { name: /Gasto/ })
-  expect(cabecalho).toHaveAttribute('aria-sort', 'none')
 
-  await userEvent.click(within(cabecalho).getByRole('button'))
-  expect(cabecalho).toHaveAttribute('aria-sort', 'ascending')
-  expect(nomes()).toEqual(['Creators', 'Verão', 'Retargeting'])
-
-  await userEvent.click(within(cabecalho).getByRole('button'))
-  expect(cabecalho).toHaveAttribute('aria-sort', 'descending')
-  expect(nomes()).toEqual(['Retargeting', 'Verão', 'Creators'])
-  expect(within(screen.getByRole('columnheader', { name: 'Livre' })).queryByRole('button')).toBeNull()
+  const cabecalhos = screen.getAllByRole('columnheader')
+  cabecalhos.forEach((cabecalho) => {
+    expect(within(cabecalho).queryByRole('button')).not.toBeInTheDocument()
+    expect(cabecalho).not.toHaveAttribute('aria-sort')
+  })
+  expect(screen.getAllByRole('row').slice(1).map((l) => within(l).getAllByRole('cell')[1]?.textContent)).toEqual(['Retargeting', 'Verão', 'Creators'])
 })
 
 it('CA-04.02: expande a linha por teclado', async () => {

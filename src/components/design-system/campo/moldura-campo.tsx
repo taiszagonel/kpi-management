@@ -21,7 +21,7 @@ export function MolduraCampo({ id, rotulo, fim, invalido, desabilitado, children
       )}
     >
       <div className="min-w-0 flex-1">
-        <label htmlFor={id} className="text-nota text-muted-foreground block">{rotulo}</label>
+        <label htmlFor={id} className="text-nota text-muted-foreground block font-semibold">{rotulo}</label>
         {children}
       </div>
       {fim && <div className="flex shrink-0 items-center">{fim}</div>}

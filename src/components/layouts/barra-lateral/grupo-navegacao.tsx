@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Dica } from '@/components/design-system'
 import { IconeSeta } from '@/components/icons'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -46,10 +47,12 @@ function GrupoRecolhido({ item, aoNavegar }: Pick<PropsGrupo, 'item' | 'aoNavega
   }
   return (
     <Popover open={aberto} onOpenChange={definirAberto}>
-      <PopoverTrigger className={cn(ESTILO_ITEM, 'mx-auto w-controle-medio justify-center px-0')}>
-        <Icone aria-hidden className="size-4 shrink-0" />
-        <span className="sr-only">{rotulo}</span>
-      </PopoverTrigger>
+      <Dica rotulo={rotulo} lado="right" desativada={aberto}>
+        <PopoverTrigger className={cn(ESTILO_ITEM, 'mx-auto w-controle-medio justify-center px-0')}>
+          <Icone aria-hidden className="size-4 shrink-0" />
+          <span className="sr-only">{rotulo}</span>
+        </PopoverTrigger>
+      </Dica>
       <PopoverContent side="right" align="start" sideOffset={8} className="bg-sidebar text-sidebar-foreground border-sidebar-border w-56 p-2">
         <p className="text-rotulo px-3 py-2">{rotulo}</p>
         <ListaSubitens item={item} aoNavegar={navegar} />

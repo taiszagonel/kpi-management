@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils'
 import { ContadorNavegacao } from './contador-navegacao'
-import { DicaNome } from './dica-nome'
+import { Dica } from '@/components/design-system'
 import { LinkNavegacao } from './link-navegacao'
 import type { ItemNavegacao as Item } from './tipos'
 
@@ -18,5 +18,5 @@ export function ItemNavegacao({ item, recolhida, aoNavegar }: PropsItem) {
       {contador !== undefined && <ContadorNavegacao valor={contador} recolhida={recolhida} />}
     </LinkNavegacao>
   )
-  return recolhida ? <DicaNome rotulo={rotulo}>{link}</DicaNome> : link
+  return recolhida ? <Dica rotulo={rotulo} lado="right">{link}</Dica> : link
 }

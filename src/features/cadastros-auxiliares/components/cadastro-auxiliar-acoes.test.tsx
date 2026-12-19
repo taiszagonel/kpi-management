@@ -7,13 +7,19 @@ import { CadastroAuxiliar } from './cadastro-auxiliar'
 describe('CadastroAuxiliar: ações de linha (Unidades de medida)', () => {
   beforeEach(() => {
     cadastroUnidades.colecao.reiniciar()
-    render(<CadastroAuxiliar cadastro={cadastroUnidades} />)
+    render(<CadastroAuxiliar cadastro={cadastroUnidades} titulo="Unidades" descricao="Unidades de medida." />)
   })
 
   it('CA-08: cada linha tem as ações Visualizar, Editar e Excluir com o nome do item', () => {
     ;['Visualizar', 'Editar', 'Excluir'].forEach((acao) =>
       expect(screen.getByRole('button', { name: `${acao} R$` })).toBeVisible())
     expect(screen.getByRole('columnheader', { name: 'Ações' })).toBeVisible()
+  })
+
+  it('CA-03: mostra a dica com o nome da ação ao apontar para o botão', async () => {
+    await userEvent.hover(screen.getByRole('button', { name: 'Editar R$' }))
+
+    expect(await screen.findByRole('tooltip')).toHaveTextContent('Editar')
   })
 
   it('CA-09: visualizar abre a gaveta somente leitura, sem Salvar', async () => {

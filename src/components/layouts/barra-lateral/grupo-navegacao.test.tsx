@@ -49,6 +49,13 @@ it('CA-03.03: abre o painel quando recolhida', async () => {
   expect(await screen.findByRole('link', { name: /Em andamento/ })).toBeVisible()
 })
 
+it('CA-02: mostra a dica com o nome do grupo quando recolhida', async () => {
+  abrir(true)
+  await userEvent.hover(screen.getByRole('button', { name: 'Tarefas' }))
+
+  expect(await screen.findByRole('tooltip')).toHaveTextContent('Tarefas')
+})
+
 it('mostra o ícone do subitem no lugar do ponto colorido', async () => {
   const grupo: ItemNavegacao = {
     id: 'cadastros',

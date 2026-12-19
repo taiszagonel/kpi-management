@@ -16,8 +16,6 @@ export {
   ChevronDown as IconeLinhaAberta,
   ChevronDown as IconeSeta,
   ChevronRight as IconeLinhaFechada,
-  ChevronUp as IconeOrdemCrescente,
-  ChevronsUpDown as IconeOrdenar,
   ListChecks as IconeTarefas,
   Mail as IconeEmail,
   Megaphone as IconeAnuncio,

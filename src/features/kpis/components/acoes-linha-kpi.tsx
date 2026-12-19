@@ -1,4 +1,4 @@
-import { Botao } from '@/components/design-system'
+import { Botao, Dica } from '@/components/design-system'
 import { IconeEditar, IconeExcluir, IconeVisualizar } from '@/components/icons'
 import type { Kpi } from '../types/kpi'
 
@@ -16,9 +16,11 @@ export function AcoesLinhaKpi({ kpi, aoEscolher }: Props) {
   return (
     <div className="flex justify-end gap-1">
       {ACOES.map(({ acao, rotulo, Icone }) => (
-        <Botao key={acao} variante="fantasma" tamanho="icone" aria-label={`${rotulo} ${kpi.codigo}`} onClick={() => aoEscolher(acao, kpi)}>
-          <Icone aria-hidden />
-        </Botao>
+        <Dica key={acao} rotulo={rotulo}>
+          <Botao variante="fantasma" tamanho="icone" aria-label={`${rotulo} ${kpi.codigo}`} onClick={() => aoEscolher(acao, kpi)}>
+            <Icone aria-hidden />
+          </Botao>
+        </Dica>
       ))}
     </div>
   )

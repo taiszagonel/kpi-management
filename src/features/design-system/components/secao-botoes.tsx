@@ -1,4 +1,4 @@
-import { Botao } from '@/components/design-system'
+import { Botao, Dica } from '@/components/design-system'
 import { IconeExpandir } from '@/components/icons'
 import { Secao } from './secao'
 
@@ -30,8 +30,8 @@ export function SecaoBotoes() {
         ))}
         <div className="flex flex-wrap items-center gap-3">
           <Botao variante="fantasma">Fantasma</Botao>
-          <Botao variante="fantasma" tamanho="icone" aria-label="Expandir"><IconeExpandir aria-hidden /></Botao>
-          <p className="text-nota text-muted-foreground">Só de ícone: exige nome acessível.</p>
+          <Dica rotulo="Expandir"><Botao variante="fantasma" tamanho="icone" aria-label="Expandir"><IconeExpandir aria-hidden /></Botao></Dica>
+          <p className="text-nota text-muted-foreground">Só de ícone: exige nome acessível e, de preferência, a dica com o mesmo nome (passe o mouse).</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <Botao className={FOCO_FIXO}>Primário com foco</Botao>

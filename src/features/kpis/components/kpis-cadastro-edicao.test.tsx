@@ -10,7 +10,7 @@ const clicar = (nome: string) => userEvent.click(screen.getByRole('button', { na
 describe('KpisCadastro: edição e referências (CA-16)', () => {
   beforeEach(() => {
     colecaoKpis.reiniciar()
-    render(<KpisCadastro />)
+    render(<KpisCadastro titulo="KPIs" descricao="Indicadores." />)
   })
 
   it('editar abre o formulário preenchido e salvar atualiza a linha e fecha', async () => {

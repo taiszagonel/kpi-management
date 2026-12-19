@@ -24,11 +24,11 @@ const MOEDA = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL
 const icone = (canal: string) => (canal === 'E-mail' ? <IconeEmail /> : <IconeAnuncio />)
 
 const COLUNAS: ColunaTabela<Campanha>[] = [
-  { id: 'nome', cabecalho: 'Campanha', celula: (c) => c.nome, valorOrdenacao: (c) => c.nome },
-  { id: 'canal', cabecalho: 'Canal', celula: (c) => <Etiqueta icone={icone(c.canal)}>{c.canal}</Etiqueta>, valorOrdenacao: (c) => c.canal },
-  { id: 'gasto', cabecalho: 'Gasto', celula: (c) => MOEDA.format(c.gasto), valorOrdenacao: (c) => c.gasto },
-  { id: 'conversoes', cabecalho: 'Conv.', celula: (c) => c.conversoes.toLocaleString('pt-BR'), valorOrdenacao: (c) => c.conversoes },
-  { id: 'roas', cabecalho: 'ROAS', celula: (c) => `${c.roas.toLocaleString('pt-BR')}x`, valorOrdenacao: (c) => c.roas },
+  { id: 'nome', cabecalho: 'Campanha', celula: (c) => c.nome },
+  { id: 'canal', cabecalho: 'Canal', celula: (c) => <Etiqueta icone={icone(c.canal)}>{c.canal}</Etiqueta> },
+  { id: 'gasto', cabecalho: 'Gasto', celula: (c) => MOEDA.format(c.gasto) },
+  { id: 'conversoes', cabecalho: 'Conv.', celula: (c) => c.conversoes.toLocaleString('pt-BR') },
+  { id: 'roas', cabecalho: 'ROAS', celula: (c) => `${c.roas.toLocaleString('pt-BR')}x` },
   {
     id: 'desempenho',
     cabecalho: 'Desempenho',
@@ -49,7 +49,7 @@ export function SecaoTabela() {
   return (
     <Secao id="tabela" titulo="Tabela">
       <p className="text-corpo text-muted-foreground mb-4">
-        Ordenável por coluna e com linha expansível. Sem moldura própria: o Cartão dá a moldura, e só a tabela rola em telas estreitas.
+        Com linha expansível. Sem moldura própria: o Cartão dá a moldura, e só a tabela rola em telas estreitas.
       </p>
       <Cartao titulo="Campanhas" acoes={<Botao tamanho="icone" variante="fantasma" aria-label="Abrir campanhas"><IconeExpandir /></Botao>}>
         <div data-demo="tabela">

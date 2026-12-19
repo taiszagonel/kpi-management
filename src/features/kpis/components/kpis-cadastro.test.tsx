@@ -10,7 +10,15 @@ describe('KpisCadastro', () => {
   beforeEach(() => {
     colecaoKpis.reiniciar()
     cadastroUnidades.colecao.reiniciar()
-    render(<KpisCadastro />)
+    render(<KpisCadastro titulo="KPIs" descricao="Indicadores." />)
+  })
+
+  it('CA-04: o botão Novo cadastro fica no cabeçalho, o cartão não tem título e as colunas não ordenam', () => {
+    const cabecalho = screen.getByRole('heading', { level: 1, name: 'KPIs' }).closest('header')!
+
+    expect(within(cabecalho).getByRole('button', { name: 'Novo cadastro' })).toBeVisible()
+    expect(screen.queryByRole('heading', { level: 3 })).not.toBeInTheDocument()
+    expect(within(screen.getByRole('columnheader', { name: 'Código' })).queryByRole('button')).not.toBeInTheDocument()
   })
 
   it('lista os KPIs de exemplo com código, categoria, periodicidade, meta, responsável e status', () => {

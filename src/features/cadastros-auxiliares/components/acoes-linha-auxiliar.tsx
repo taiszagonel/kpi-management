@@ -1,4 +1,4 @@
-import { Botao } from '@/components/design-system'
+import { Botao, Dica } from '@/components/design-system'
 import { IconeEditar, IconeExcluir, IconeVisualizar } from '@/components/icons'
 import type { AcaoLinha, ItemAuxiliar } from '../types/cadastro-auxiliar'
 
@@ -14,9 +14,11 @@ export function AcoesLinhaAuxiliar({ item, aoEscolher }: Props) {
   return (
     <div className="flex justify-end gap-1">
       {ACOES.map(({ acao, rotulo, Icone }) => (
-        <Botao key={acao} variante="fantasma" tamanho="icone" aria-label={`${rotulo} ${item.texto}`} onClick={() => aoEscolher(acao, item)}>
-          <Icone aria-hidden />
-        </Botao>
+        <Dica key={acao} rotulo={rotulo}>
+          <Botao variante="fantasma" tamanho="icone" aria-label={`${rotulo} ${item.texto}`} onClick={() => aoEscolher(acao, item)}>
+            <Icone aria-hidden />
+          </Botao>
+        </Dica>
       ))}
     </div>
   )

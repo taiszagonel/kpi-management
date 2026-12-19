@@ -10,7 +10,7 @@ const gaveta = () => screen.findByRole('dialog', { name: 'Nova unidade de medida
 describe('CadastroAuxiliar (Unidades de medida)', () => {
   beforeEach(() => {
     cadastroUnidades.colecao.reiniciar()
-    render(<CadastroAuxiliar cadastro={cadastroUnidades} />)
+    render(<CadastroAuxiliar cadastro={cadastroUnidades} titulo="Unidades" descricao="Unidades de medida." />)
   })
 
   it('CA-01: lista os exemplos iniciais na tabela', () => {
@@ -18,6 +18,14 @@ describe('CadastroAuxiliar (Unidades de medida)', () => {
 
     expect(within(tabela).getByRole('columnheader', { name: /Nome/ })).toBeVisible()
     ;['%', 'R$', 'un.'].forEach((texto) => expect(within(tabela).getByText(texto)).toBeVisible())
+  })
+
+  it('CA-04: o botão Novo cadastro fica no cabeçalho da tela e o cartão não tem título', () => {
+    const cabecalho = screen.getByRole('heading', { level: 1, name: 'Unidades' }).closest('header')!
+
+    expect(within(cabecalho).getByRole('button', { name: 'Novo cadastro' })).toBeVisible()
+    expect(screen.queryByRole('heading', { level: 3 })).not.toBeInTheDocument()
+    expect(screen.getByRole('table', { name: 'Unidades de medida' })).toBeVisible()
   })
 
   it('CA-02: abre a gaveta com o campo Nome', async () => {

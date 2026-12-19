@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Botao, Cartao, DialogoConfirmacao, Tabela } from '@/components/design-system'
+import { CabecalhoPagina } from '@/components/layouts/cabecalho-pagina'
+import { ConteudoPagina } from '@/components/layouts/conteudo-pagina'
 import { useColecaoEmMemoria } from '@/lib/use-colecao-em-memoria'
 import type { AcaoLinha, CadastroAuxiliar as Cadastro, ItemAuxiliar } from '../types/cadastro-auxiliar'
 import { AcoesLinhaAuxiliar } from './acoes-linha-auxiliar'
@@ -7,7 +9,9 @@ import { GavetaCadastroAuxiliar, type ModoGaveta } from './gaveta-cadastro-auxil
 
 type Estado = { modo: ModoGaveta | 'excluir'; item?: ItemAuxiliar }
 
-export function CadastroAuxiliar({ cadastro }: { cadastro: Cadastro }) {
+type Props = { cadastro: Cadastro; titulo: string; descricao: string }
+
+export function CadastroAuxiliar({ cadastro, titulo, descricao }: Props) {
   const itens = useColecaoEmMemoria(cadastro.colecao)
   const [estado, definirEstado] = useState<Estado | null>(null)
   const fechar = () => definirEstado(null)
@@ -20,16 +24,24 @@ export function CadastroAuxiliar({ cadastro }: { cadastro: Cadastro }) {
   const modoGaveta = estado && estado.modo !== 'excluir' ? estado.modo : null
   return (
     <>
-      <Cartao titulo={cadastro.tituloLista} acoes={<Botao onClick={() => definirEstado({ modo: 'novo' })}>Novo cadastro</Botao>}>
-        <Tabela<ItemAuxiliar>
-          legenda={cadastro.tituloLista}
-          colunas={[{ id: 'texto', cabecalho: cadastro.rotuloCampo, celula: (item) => item.texto, valorOrdenacao: (item) => item.texto }]}
-          linhas={[...itens]}
-          chaveLinha={(item) => item.id}
-          acaoLinha={(item) => <AcoesLinhaAuxiliar item={item} aoEscolher={escolher} />}
-          mensagemVazia="Nenhum registro cadastrado ainda."
-        />
-      </Cartao>
+      <CabecalhoPagina
+        secao="Cadastros"
+        titulo={titulo}
+        descricao={descricao}
+        acoes={<Botao onClick={() => definirEstado({ modo: 'novo' })}>Novo cadastro</Botao>}
+      />
+      <ConteudoPagina sobreposto>
+        <Cartao>
+          <Tabela<ItemAuxiliar>
+            legenda={cadastro.tituloLista}
+            colunas={[{ id: 'texto', cabecalho: cadastro.rotuloCampo, celula: (item) => item.texto }]}
+            linhas={[...itens]}
+            chaveLinha={(item) => item.id}
+            acaoLinha={(item) => <AcoesLinhaAuxiliar item={item} aoEscolher={escolher} />}
+            mensagemVazia="Nenhum registro cadastrado ainda."
+          />
+        </Cartao>
+      </ConteudoPagina>
       <GavetaCadastroAuxiliar cadastro={cadastro} modo={modoGaveta} item={estado?.item} aoFechar={fechar} aoSalvar={salvar} />
       <DialogoConfirmacao
         aberto={estado?.modo === 'excluir'}

@@ -10,7 +10,7 @@ const codigos = () => colecaoKpis.listar().map((kpi) => kpi.codigo)
 describe('KpisCadastro: ações de linha (CA-16)', () => {
   beforeEach(() => {
     colecaoKpis.reiniciar()
-    render(<KpisCadastro />)
+    render(<KpisCadastro titulo="KPIs" descricao="Indicadores." />)
   })
 
   it('cada linha tem Visualizar, Editar e Excluir com o código do KPI', () => {
