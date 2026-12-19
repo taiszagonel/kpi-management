@@ -71,6 +71,7 @@
   --spacing-controle-pequeno: 2rem;
   --spacing-controle-medio: 2.5rem;
   --spacing-controle-grande: 3rem;
+  --spacing-controle-campo: 3.5rem;
 
   --ease-padrao: cubic-bezier(0.2, 0, 0, 1);
 }

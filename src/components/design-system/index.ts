@@ -1,4 +1,7 @@
 export { Botao } from './botao'
+export { CampoSelecao } from './campo/campo-selecao'
+export type { OpcaoSelecaoDados } from './campo/opcao-selecao'
+export { CampoTexto } from './campo/campo-texto'
 export { Cartao } from './cartao'
 export { Logo } from './logo'
 export { VERSOES_LOGO, type VersaoLogo } from './logo-versoes'

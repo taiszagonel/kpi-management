@@ -7,7 +7,7 @@ const mesclarClasses = extendTailwindMerge({
       text: ['titulo-pagina', 'titulo-secao', 'titulo-cartao', 'corpo', 'rotulo', 'nota', 'legenda'],
       radius: ['etiqueta', 'controle', 'cartao', 'painel'],
       shadow: ['cartao', 'elevada'],
-      spacing: ['controle-pequeno', 'controle-medio', 'controle-grande'],
+      spacing: ['controle-pequeno', 'controle-medio', 'controle-grande', 'controle-campo'],
     },
   },
 })
