@@ -1,4 +1,4 @@
-import { Cartao } from '@/components/design-system'
+import { KpisCadastro } from '@/features/kpis'
 import { CabecalhoPagina } from '@/components/layouts/cabecalho-pagina'
 import { ConteudoPagina } from '@/components/layouts/conteudo-pagina'
 import { TituloPagina } from '@/components/layouts/titulo-pagina'
@@ -13,9 +13,7 @@ export function KpisRoute() {
         descricao="Indicadores acompanhados pela empresa, com unidade e periodicidade."
       />
       <ConteudoPagina sobreposto>
-        <Cartao>
-          <p className="text-corpo text-muted-foreground">Nenhum registro disponível ainda.</p>
-        </Cartao>
+        <KpisCadastro />
       </ConteudoPagina>
     </>
   )

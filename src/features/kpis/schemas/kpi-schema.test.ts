@@ -1,0 +1,49 @@
+import { describe, expect, it } from 'vitest'
+import { VALORES_INICIAIS_KPI, criarKpiSchema } from './kpi-schema'
+
+const validos = {
+  ...VALORES_INICIAIS_KPI,
+  codigo: 'F-10',
+  nome: 'Margem',
+  descricao: 'Margem bruta',
+  categoria: 'Resultado',
+  objetivo: 'Crescer',
+  unidade: '%',
+  polaridade: 'Quanto mais, melhor',
+  consolidacao: 'Média',
+  periodicidade: 'Mensal',
+  meta: '12,5',
+  responsavel: 'Ana',
+  vigencia: '2026-01-01',
+}
+
+const mensagens = (valores: object, codigos: string[] = []) => {
+  const resultado = criarKpiSchema(codigos).safeParse(valores)
+  return resultado.success ? [] : resultado.error.issues.map((erro) => `${erro.path.join('.')}: ${erro.message}`)
+}
+
+describe('criarKpiSchema', () => {
+  it('aceita um KPI completo sem defasagem nem relacionados', () => {
+    expect(mensagens(validos)).toEqual([])
+  })
+
+  it('CA-03: exige meta numérica', () => {
+    expect(mensagens({ ...validos, meta: '' })).toContain('meta: Meta é obrigatória')
+    expect(mensagens({ ...validos, meta: 'abc' })).toContain('meta: Meta deve ser um número')
+    expect(mensagens({ ...validos, meta: '1.5' })).toEqual([])
+  })
+
+  it('CA-03: defasagem é opcional e, se preenchida, inteira', () => {
+    expect(mensagens({ ...validos, defasagem: '' })).toEqual([])
+    expect(mensagens({ ...validos, defasagem: '3' })).toEqual([])
+    expect(mensagens({ ...validos, defasagem: '1,5' })).toContain('defasagem: Defasagem deve ser um número inteiro de meses')
+  })
+
+  it('CA-05: recusa código já cadastrado, sem diferenciar maiúsculas', () => {
+    expect(mensagens({ ...validos, codigo: 'f-01' }, ['F-01'])).toContain('codigo: Código já cadastrado')
+  })
+
+  it('exige os campos obrigatórios', () => {
+    expect(mensagens(VALORES_INICIAIS_KPI)).toHaveLength(12)
+  })
+})

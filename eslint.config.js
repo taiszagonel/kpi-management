@@ -15,7 +15,7 @@ const zonas = [
   ...features.map(({ name }) => ({
     target: `./src/features/${name}`,
     from: './src/features',
-    except: [`./${name}`, './*/index.ts'],
+    except: [`./${name}`, ...features.map((feature) => `./${feature.name}/index.ts`)],
     message: 'Importe outra feature só pela API pública (index.ts).',
   })),
   { target: './src/features', from: './src/app', message: 'Features não conhecem rotas.' },
