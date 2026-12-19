@@ -1,0 +1,26 @@
+# Design system
+
+O design system fica em `src/styles/` (tokens) e `src/components/design-system/` (componentes base). A página `/design-system`, pública fora de produção, mostra tudo com os valores reais.
+
+## Tokens
+
+- **Cores** (`cores-claro.css`, `cores-escuro.css`): `background`, `foreground`, `card`, `popover`, `muted`, `muted-foreground`, `border`, `input`, `primary`, `primary-foreground`, `secondary`, `accent`, `ring`, `destructive`, `sucesso`, `alerta`, `informacao`, `neutro`, `grafico-1` a `grafico-5`. Ainda não há cores de marca.
+- **Escala tipográfica:** estilos nomeados, `text-titulo-pagina`, `text-titulo-secao`, `text-titulo-cartao`, `text-corpo`, `text-rotulo`, `text-nota`, `text-legenda`. Estilo novo entra também em `src/lib/utils.ts`, senão o `cn` o descarta.
+- **Raios:** `rounded-etiqueta`, `rounded-controle`, `rounded-cartao`, `rounded-painel`.
+- **Sombras:** `shadow-cartao` (com borda) e `shadow-elevada` (só flutuantes).
+- **Alturas de controle:** `h-controle-pequeno`, `h-controle-medio`, `h-controle-grande`.
+- **Foco:** um utilitário único de anel de foco, `foco-anel`.
+- **Movimento:** curva padrão e durações (`--duracao-curta|media|longa`).
+
+## Regras
+
+- **Cores:** use só os utilitários dos tokens (`bg-card`, `text-muted-foreground`…). Não use hexadecimais, `rgb()` nem paletas do Tailwind (`bg-gray-100`, `text-red-500`).
+- **Tipografia:** use os estilos nomeados da escala do design system, sem tamanhos em `px` avulsos.
+- **Componentes:** antes de montar um botão, campo, cartão ou outro elemento base, use o componente de `@/components/design-system`. Se faltar uma variante, estenda o componente em vez de duplicar o estilo na tela.
+- **Botão só de ícone:** exige um rótulo que dê o nome acessível.
+- **Ícones:** só de `@/components/icons` (ver [icons.md](icons.md)).
+- **Tema:** claro e escuro vêm das variáveis `:root` e `.dark`. Todo token novo existe nos dois temas.
+- **Novo token ou componente:** atualize a página `/design-system` e o [registro de componentes](../../src/components/REGISTRY.md).
+- **`cn`:** use `cn` de `@/lib/utils`. Se o CLI do shadcn gerar outro import de `cn`, troque-o por `@/lib/utils` (única edição permitida em `ui/`).
+- **Movimento:** respeite `prefers-reduced-motion` em transições e animações.
+- **Referência visual:** imagens de referência ficam em `.context/design-refs/`; abra a referência pertinente antes de implementar o visual de um componente ou tela e compare o resultado com ela.

@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './styles/cores-claro.css';
+@import './styles/cores-escuro.css';
+@import './styles/tema.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@utility foco-anel {
+  @apply rounded-controle outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background font-sans text-corpo text-foreground antialiased;
+  }
+
+  svg.lucide {
+    width: 1rem;
+    height: 1rem;
+    stroke-width: 1.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

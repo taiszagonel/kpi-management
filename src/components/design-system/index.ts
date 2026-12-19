@@ -1,0 +1,1 @@
+export { Botao } from './botao'

@@ -1,0 +1,20 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .context/hooks/sdd-trace.mjs",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "node .context/hooks/commit-check.mjs",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
