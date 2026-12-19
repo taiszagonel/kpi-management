@@ -75,14 +75,14 @@ test('troca só a área da página de tema', async ({ page }) => {
 
   await expect(page.getByTestId('area-tema')).toHaveClass(/dark/)
   await expect(page.locator('html')).not.toHaveClass(/dark/)
-  await expect(page.locator('header')).not.toHaveClass(/dark/)
+  await expect(page.getByRole('banner')).not.toHaveClass(/dark/)
 })
 
 test('navega pelas seções por teclado', async ({ page }) => {
   await page.goto('/design-system')
   await page.getByRole('link', { name: 'Cores e gradientes' }).focus()
 
-  for (const secao of ['cores', 'tipografia', 'tokens', 'contraste', 'botoes', 'logo']) {
+  for (const secao of ['cores', 'tipografia', 'tokens', 'contraste', 'botoes', 'cartao', 'logo']) {
     await expect(page.locator(`a[href="#${secao}"]`)).toBeFocused()
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(new RegExp(`#${secao}$`))

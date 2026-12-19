@@ -4,7 +4,8 @@ Consulte antes de criar um componente em `components/` e atualize ao criar ou es
 
 | Componente | Import | Uso |
 |---|---|---|
-| `Botao` | `@/components/design-system` | Ação. `variante`: `primario`, `secundario`, `destrutivo`; `tamanho`: `pequeno`, `medio`, `grande`. |
+| `Botao` | `@/components/design-system` | Ação. `variante`: `primario`, `secundario`, `destrutivo`, `fantasma`; `tamanho`: `pequeno`, `medio`, `grande`, `icone` (só ícone: exige `aria-label`). |
+| `Cartao` | `@/components/design-system` | Moldura de totalizadores, gráficos e tabelas. `titulo` e `acoes` opcionais (sem os dois, não há cabeçalho); `nivelTitulo` (2 a 6, padrão 3). Com título, a região é nomeada por ele. |
 | `Logo` | `@/components/design-system` | Marca FI Group (SVG recortado, nome acessível "FI Group"). `fundo`: `claro` (preto) ou `escuro` (branco); `versao` força `preto`, `branco`, `colorido`, `azul` ou `negativo-azul`. As versões azuis estão em transição; o cabeçalho usa a `azul`. |
 | `AppShell` | `@/components/layouts/app-shell` | Cabeçalho e área de conteúdo de todas as páginas. |
 | `TituloPagina` | `@/components/layouts/titulo-pagina` | Título da aba, `Página \| FI KPI`. Obrigatório em toda rota. |

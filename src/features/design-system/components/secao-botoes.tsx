@@ -1,4 +1,5 @@
 import { Botao } from '@/components/design-system'
+import { IconeExpandir } from '@/components/icons'
 import { Secao } from './secao'
 
 const VARIANTES = [
@@ -27,6 +28,11 @@ export function SecaoBotoes() {
             <Botao variante={variante} disabled>{`${nome} desabilitado`}</Botao>
           </div>
         ))}
+        <div className="flex flex-wrap items-center gap-3">
+          <Botao variante="fantasma">Fantasma</Botao>
+          <Botao variante="fantasma" tamanho="icone" aria-label="Expandir"><IconeExpandir aria-hidden /></Botao>
+          <p className="text-nota text-muted-foreground">Só de ícone: exige nome acessível.</p>
+        </div>
         <div className="flex flex-wrap items-center gap-3">
           <Botao className={FOCO_FIXO}>Primário com foco</Botao>
           <p className="text-nota text-muted-foreground">Use Tab para ver o foco real.</p>

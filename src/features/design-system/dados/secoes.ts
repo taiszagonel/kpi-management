@@ -4,5 +4,6 @@ export const SECOES = [
   { id: 'tokens', titulo: 'Tokens' },
   { id: 'contraste', titulo: 'Contraste' },
   { id: 'botoes', titulo: 'Botões' },
+  { id: 'cartao', titulo: 'Cartão' },
   { id: 'logo', titulo: 'Logo' },
 ]
