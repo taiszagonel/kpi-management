@@ -4,7 +4,7 @@ import { extendTailwindMerge } from 'tailwind-merge'
 const mesclarClasses = extendTailwindMerge({
   extend: {
     theme: {
-      text: ['titulo-pagina', 'titulo-secao', 'titulo-cartao', 'corpo', 'rotulo', 'nota', 'legenda'],
+      text: ['indicador', 'titulo-pagina', 'titulo-secao', 'titulo-cartao', 'corpo', 'rotulo', 'nota', 'legenda'],
       radius: ['etiqueta', 'controle', 'cartao', 'painel'],
       shadow: ['cartao', 'elevada'],
       spacing: ['controle-pequeno', 'controle-medio', 'controle-grande', 'controle-campo'],

@@ -1,6 +1,6 @@
 # Plano de implementação — Componentes de dados — Totalizadores
 
-Data: 2026-12-19. Situação: aprovado, execução não iniciada. Registro futuro: `execution-02-totalizadores.md`.
+Data: 2026-12-19. Situação: implementado, verificação manual pendente. Registro: [execution-02-totalizadores.md](execution-02-totalizadores.md).
 
 Gerado com a skill [implementation-plan](../../skills/implementation-plan/SKILL.md). Índice: [README.md](README.md).
 

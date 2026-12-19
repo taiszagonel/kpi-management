@@ -49,6 +49,9 @@
   --text-titulo-pagina: 1.75rem;
   --text-titulo-pagina--line-height: 2.25rem;
   --text-titulo-pagina--font-weight: 600;
+  --text-indicador: 2rem;
+  --text-indicador--line-height: 2.5rem;
+  --text-indicador--font-weight: 500;
   --text-titulo-secao: 1.25rem;
   --text-titulo-secao--line-height: 1.75rem;
   --text-titulo-secao--font-weight: 600;

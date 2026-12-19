@@ -1,4 +1,6 @@
 export {
+  ArrowDown as IconeQueda,
+  ArrowUp as IconeAlta,
   ArrowUpRight as IconeExpandir,
   CalendarDays as IconeCalendario,
   LayoutGrid as IconeDashboard,

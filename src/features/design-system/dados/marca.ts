@@ -27,6 +27,7 @@ export const PESOS_FONTE = [
 ]
 
 export const ESTILOS_TEXTO = [
+  'text-indicador',
   'text-titulo-pagina',
   'text-titulo-secao',
   'text-titulo-cartao',
