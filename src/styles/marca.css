@@ -19,6 +19,7 @@
   --derivado-azul-claro-grafico: #8f9ab0;
   --derivado-amarelo-escuro: #b07800;
   --derivado-amarelo-queimado: #8a5a00;
+  --derivado-cinza-escuro-sidebar: #0f151d;
 
   --gradiente-amarelo: linear-gradient(90deg, var(--marca-amarelo), var(--marca-amarelo-claro));
   --gradiente-amarelo-claro: linear-gradient(90deg, var(--marca-amarelo), var(--marca-creme));

@@ -1,13 +1,29 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
-import { expect, it } from 'vitest'
+import { afterEach, expect, it } from 'vitest'
 import { AppShell } from './app-shell'
 
-it('mostra o logo da FI no cabeçalho, com link para o início', () => {
+afterEach(() => localStorage.clear())
+
+function abrir() {
   render(<MemoryRouter><AppShell>conteúdo</AppShell></MemoryRouter>)
+}
 
-  const link = screen.getByRole('link', { name: 'FI KPI' })
+it('mostra o menu principal e o conteúdo, com o logo levando ao início', () => {
+  abrir()
 
-  expect(link).toHaveAttribute('href', '/')
-  expect(link.querySelector('image')).toHaveAttribute('href', expect.stringContaining('logo-azul'))
+  expect(screen.getByRole('navigation', { name: 'Principal' })).toBeVisible()
+  expect(screen.getByRole('link', { name: 'FI Group' })).toHaveAttribute('href', '/')
+  expect(screen.getByText('conteúdo')).toBeVisible()
+})
+
+it('CA-03.07: troca o logo ao recolher', async () => {
+  abrir()
+  expect(screen.getByRole('img', { name: 'FI Group' })).toHaveAttribute('viewBox', '118 280 843 590')
+
+  await userEvent.click(screen.getByRole('button', { name: 'Recolher menu' }))
+
+  expect(screen.getByRole('img', { name: 'FI Group' })).toHaveAttribute('viewBox', '0 0 400 592')
+  expect(screen.getByRole('button', { name: 'Expandir menu' })).toBeVisible()
 })

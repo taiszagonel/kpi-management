@@ -11,6 +11,8 @@ beforeAll(() => {
   Element.prototype.setPointerCapture = () => undefined
   Element.prototype.releasePointerCapture = () => undefined
   Element.prototype.scrollIntoView = () => undefined
+  // O Radix (tooltip, popover) observa o tamanho dos elementos.
+  globalThis.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} }
   server.listen({ onUnhandledFrame: 'error' })
 })
 afterEach(() => {

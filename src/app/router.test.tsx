@@ -17,7 +17,7 @@ function abrir(endereco: string, exibirDesignSystem = true) {
 
 describe('rotas', () => {
   it.each([
-    [paths.inicio, 'Início'],
+    [paths.inicio, 'Dashboard'],
     [paths.designSystem, 'Design system'],
     ['/endereco-inexistente', 'Página não encontrada'],
   ])('mostra em %s o título %s na página e na aba', async (endereco, titulo) => {
@@ -31,5 +31,18 @@ describe('rotas', () => {
     abrir(paths.designSystem, false)
 
     expect(await screen.findByRole('heading', { name: 'Página não encontrada' })).toBeVisible()
+  })
+
+  it('CA-03.06: não mostra o design system no menu em produção', async () => {
+    abrir(paths.inicio, false)
+
+    expect(await screen.findByRole('link', { name: 'Dashboard' })).toBeVisible()
+    expect(screen.queryByRole('link', { name: 'Design system' })).not.toBeInTheDocument()
+  })
+
+  it('mostra o design system no menu fora de produção', async () => {
+    abrir(paths.inicio)
+
+    expect(await screen.findByRole('link', { name: 'Design system' })).toBeVisible()
   })
 })

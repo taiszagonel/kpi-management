@@ -21,3 +21,11 @@ it('DS-08: usa a versão pedida, no lugar da escolhida pelo fundo', () => {
 
   expect(arquivoDoLogo(container)).toContain('logo-colorido')
 })
+
+it('CA-03.07: usa a versão reduzida, mantendo o nome acessível', () => {
+  const { container } = render(<Logo reduzido fundo="escuro" />)
+
+  expect(screen.getByRole('img', { name: 'FI Group' })).toBeInTheDocument()
+  expect(arquivoDoLogo(container)).toContain('viewBox=\'117%20279%20400%20592\'')
+  expect(arquivoDoLogo(container)).toContain('fill:%20%23fff')
+})

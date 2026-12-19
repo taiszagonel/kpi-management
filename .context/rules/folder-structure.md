@@ -35,7 +35,7 @@ fi_kpi_v1/
 | `app/` | Providers, router e as páginas (rotas). Nenhuma regra de negócio. | `app.tsx`, `provider.tsx`, `router.tsx` |
 | `app/routes/` | Uma página por rota — **casca fina** que monta o layout e compõe componentes das features. Exporta `<Nome>Route`. | `inicio.tsx`, `login.tsx`, `root.tsx` |
 | `components/ui/` | Componentes gerados pelo shadcn. **Não editar à mão** — estender por composição. | `button.tsx`, `dialog.tsx` |
-| `components/layouts/` | Estrutura de página e navegação. | `app-shell.tsx`, `nav-config.tsx` |
+| `components/layouts/` | Estrutura de página e navegação (a barra lateral fica em `barra-lateral/`). | `app-shell.tsx`, `nav-config.tsx` |
 | `components/forms/` | Blocos compartilhados de telas de formulário. | `form-page-header.tsx`, `form-actions-footer.tsx` |
 | `components/lists/` | Blocos compartilhados de telas de listagem. | `list-page-header.tsx`, `list-pagination.tsx` |
 | `components/design-system/` | Componentes base do design system (botão, campo, abas, cartão…), com `index.ts` e testes ao lado. Ver [design-system.md](design-system.md). | `botao.tsx`, `campo-texto.tsx` |

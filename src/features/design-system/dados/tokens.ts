@@ -14,6 +14,7 @@ const GRUPOS: Record<GrupoToken, string[]> = {
   derivado: [
     'muted-foreground', 'accent', 'border', 'input', 'primary-hover', 'secondary-hover',
     'grafico-1', 'grafico-2', 'grafico-3', 'grafico-4', 'grafico-5',
+    'sidebar', 'sidebar-foreground', 'sidebar-muted-foreground', 'sidebar-accent', 'sidebar-border',
   ],
   funcional: [
     'destructive', 'destructive-foreground', 'destructive-hover', 'sucesso', 'alerta', 'informacao', 'neutro',

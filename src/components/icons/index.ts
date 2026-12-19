@@ -1,1 +1,16 @@
-export { ArrowUpRight as IconeExpandir, MessageSquareText as IconeInsight, Moon as IconeTemaEscuro, Sun as IconeTemaClaro } from 'lucide-react'
+export {
+  ArrowUpRight as IconeExpandir,
+  CalendarDays as IconeCalendario,
+  LayoutGrid as IconeDashboard,
+  ChevronDown as IconeSeta,
+  ListChecks as IconeTarefas,
+  Menu as IconeMenu,
+  MessageSquare as IconeMensagem,
+  MessageSquareText as IconeInsight,
+  Moon as IconeTemaEscuro,
+  Palette as IconeDesignSystem,
+  PanelLeftClose as IconeRecolherBarra,
+  PanelLeftOpen as IconeExpandirBarra,
+  Settings as IconeConfiguracoes,
+  Sun as IconeTemaClaro,
+} from 'lucide-react'

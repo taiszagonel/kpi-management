@@ -31,4 +31,9 @@
   --grafico-3: var(--marca-quase-branco);
   --grafico-4: var(--marca-amarelo-claro);
   --grafico-5: var(--derivado-azul-claro-grafico);
+  --sidebar: var(--derivado-cinza-escuro-sidebar);
+  --sidebar-foreground: var(--marca-quase-branco);
+  --sidebar-muted-foreground: var(--marca-lilas);
+  --sidebar-accent: var(--marca-cinza-escuro-medio);
+  --sidebar-border: var(--marca-cinza-escuro);
 }

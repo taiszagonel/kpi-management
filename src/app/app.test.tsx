@@ -5,5 +5,5 @@ import { App } from '@/app/app'
 it('abre a página inicial', async () => {
   render(<App />)
 
-  expect(await screen.findByRole('heading', { level: 1, name: 'Início' })).toBeVisible()
+  expect(await screen.findByRole('heading', { level: 1, name: 'Dashboard' })).toBeVisible()
 })
