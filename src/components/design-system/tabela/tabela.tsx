@@ -36,7 +36,7 @@ export function Tabela<T>({ legenda, colunas, linhas, chaveLinha, nomeLinha, det
           <tr>
             {detalhe && <th scope="col"><span className="sr-only">Expandir</span></th>}
             {colunas.map((coluna) => <Cabecalho key={coluna.id} coluna={coluna} ordenacao={ordenacao} aoOrdenar={(id) => setOrdenacao(alternar(ordenacao, id))} />)}
-            {acaoLinha && <th scope="col"><span className="sr-only">Ações</span></th>}
+            {acaoLinha && <th scope="col" className="text-rotulo text-muted-foreground py-3 pr-4 text-right font-normal">Ações</th>}
           </tr>
         </thead>
         <tbody>

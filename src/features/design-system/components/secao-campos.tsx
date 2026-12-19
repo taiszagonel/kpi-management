@@ -1,4 +1,5 @@
 import { CampoSelecao, CampoTexto } from '@/components/design-system'
+import { ExemploCamposMultilinha } from './exemplo-campos-multilinha'
 import { Secao } from './secao'
 
 const PERIODOS = [
@@ -12,7 +13,7 @@ export function SecaoCampos() {
   return (
     <Secao id="campos" titulo="Campos">
       <p className="text-corpo text-muted-foreground mb-4">
-        Campo de texto e select com o rótulo dentro da borda; o foco destaca a moldura inteira. Ajuda e erro ficam abaixo.
+        Campo de texto, área de texto, select e seleção múltipla com o rótulo dentro da borda; o foco destaca a moldura inteira. Ajuda e erro ficam abaixo.
       </p>
       <div className="grid gap-4 md:grid-cols-2">
         <CampoTexto rotulo="Nome do indicador" placeholder="Ex.: Receita" />
@@ -24,6 +25,7 @@ export function SecaoCampos() {
         <CampoSelecao rotulo="Período escolhido" valor="mensal" opcoes={PERIODOS} />
         <CampoSelecao rotulo="Select com erro" erro="Escolha um período." opcoes={PERIODOS} />
         <CampoSelecao rotulo="Select desabilitado" valor="anual" opcoes={PERIODOS} disabled />
+        <ExemploCamposMultilinha />
       </div>
     </Secao>
   )

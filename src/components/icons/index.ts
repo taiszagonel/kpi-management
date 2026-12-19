@@ -1,10 +1,14 @@
 export {
   ArrowDown as IconeQueda,
   ArrowUp as IconeAlta,
+  ArrowUpDown as IconePolaridades,
   ArrowUpRight as IconeExpandir,
   CalendarClock as IconePeriodicidades,
   CalendarDays as IconeCalendario,
   Eye as IconeMostrarSenha,
+  ScanEye as IconeVisualizar,
+  Pencil as IconeEditar,
+  Trash2 as IconeExcluir,
   EyeOff as IconeOcultarSenha,
   FolderCog as IconeCadastros,
   Gauge as IconeKpis,
@@ -26,6 +30,8 @@ export {
   PanelLeftOpen as IconeExpandirBarra,
   Ruler as IconeUnidades,
   Settings as IconeConfiguracoes,
+  Sigma as IconeMetodosConsolidacao,
   Sun as IconeTemaClaro,
+  Tags as IconeCategorias,
   X as IconeFechar,
 } from 'lucide-react'
