@@ -2,6 +2,7 @@ import type { RouteObject } from 'react-router'
 import { paths } from '@/config/paths'
 import { InicioRoute } from './routes/inicio'
 import { KpisRoute } from './routes/kpis'
+import { LoginRoute } from './routes/login'
 import { NaoEncontradaRoute } from './routes/nao-encontrada'
 import { PeriodicidadesRoute } from './routes/periodicidades'
 import { UnidadesRoute } from './routes/unidades'
@@ -16,6 +17,9 @@ const rotaDesignSystem: RouteObject = {
     return { Component: DesignSystemRoute }
   },
 }
+
+/** Sem menu lateral: o router a monta fora do `RootRoute`. */
+export const rotaLogin: RouteObject = { path: paths.login, element: <LoginRoute /> }
 
 export function criarRotasPublicas({ exibirDesignSystem }: OpcoesRotas): RouteObject[] {
   return [

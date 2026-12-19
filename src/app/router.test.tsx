@@ -43,6 +43,14 @@ describe('rotas', () => {
     expect(cabecalho).toHaveTextContent(descricao)
   })
 
+  it('CA-01: abre o login com título na página e na aba, sem o menu lateral', async () => {
+    abrir(paths.login)
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Acesse sua conta' })).toBeVisible()
+    await waitFor(() => expect(document.title).toBe('Login | FI KPI'))
+    expect(screen.queryByRole('link', { name: 'Dashboard' })).not.toBeInTheDocument()
+  })
+
   it('não expõe o design system em produção', async () => {
     abrir(paths.designSystem, false)
 

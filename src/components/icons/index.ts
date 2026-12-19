@@ -4,6 +4,8 @@ export {
   ArrowUpRight as IconeExpandir,
   CalendarClock as IconePeriodicidades,
   CalendarDays as IconeCalendario,
+  Eye as IconeMostrarSenha,
+  EyeOff as IconeOcultarSenha,
   FolderCog as IconeCadastros,
   Gauge as IconeKpis,
   LayoutGrid as IconeDashboard,
