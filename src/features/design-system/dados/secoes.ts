@@ -1,0 +1,8 @@
+export const SECOES = [
+  { id: 'cores', titulo: 'Cores e gradientes' },
+  { id: 'tipografia', titulo: 'Tipografia' },
+  { id: 'tokens', titulo: 'Tokens' },
+  { id: 'contraste', titulo: 'Contraste' },
+  { id: 'botoes', titulo: 'Botões' },
+  { id: 'logo', titulo: 'Logo' },
+]

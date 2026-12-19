@@ -1,0 +1,33 @@
+:root {
+  --marca-amarelo: #efac14;
+  --marca-amarelo-claro: #ffcb56;
+  --marca-cinza-escuro: #374a66;
+  --marca-cinza-escuro-medio: #202b3b;
+  --marca-cinza-escuro-profundo: #161e29;
+  --marca-quase-branco: #fafafa;
+  --marca-lilas: #afafc3;
+  --marca-preto: #000;
+  --marca-branco: #fff;
+  --marca-creme: #fceed6;
+  --marca-azul-gelo: #eaeff7;
+  --marca-cinza-gelo: #edeff1;
+
+  --derivado-cinza-azulado: #5a6a82;
+  --derivado-cinza-escuro-hover: #4a5f7e;
+  --derivado-lilas-escuro: #7d7d96;
+  --derivado-azul-acinzentado: #7d8798;
+  --derivado-azul-claro-grafico: #8f9ab0;
+  --derivado-amarelo-escuro: #b07800;
+  --derivado-amarelo-queimado: #8a5a00;
+
+  --gradiente-amarelo: linear-gradient(90deg, var(--marca-amarelo), var(--marca-amarelo-claro));
+  --gradiente-amarelo-claro: linear-gradient(90deg, var(--marca-amarelo), var(--marca-creme));
+  --gradiente-escuro: linear-gradient(
+    90deg,
+    var(--marca-cinza-escuro),
+    var(--marca-cinza-escuro-medio),
+    var(--marca-cinza-escuro-profundo)
+  );
+  --gradiente-lilas: linear-gradient(90deg, var(--marca-lilas), var(--marca-cinza-gelo));
+  --gradiente-neutro: linear-gradient(90deg, var(--marca-cinza-gelo), var(--marca-quase-branco));
+}

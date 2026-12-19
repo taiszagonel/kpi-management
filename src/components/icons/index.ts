@@ -1,1 +1,1 @@
-export { ChartColumn as IconeIndicadores } from 'lucide-react'
+export { Moon as IconeTemaEscuro, Sun as IconeTemaClaro } from 'lucide-react'

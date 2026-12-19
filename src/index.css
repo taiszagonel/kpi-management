@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import '@fontsource-variable/jost/wght.css';
+@import '@fontsource-variable/jost/wght-italic.css';
+@import './styles/marca.css';
 @import './styles/cores-claro.css';
 @import './styles/cores-escuro.css';
 @import './styles/tema.css';

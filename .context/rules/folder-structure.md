@@ -61,7 +61,7 @@ src/features/<dominio>/
 
 - Crie **apenas as subpastas necessárias** — nenhuma é obrigatória além de `index.ts`.
 - O nome da pasta é o domínio em **português**, no plural e em kebab-case: `equipamentos`, `ordens-servico`.
-- Features atuais: nenhuma ainda; liste aqui cada feature criada e sua rota principal.
+- Features atuais: `design-system` (página `/design-system`, só fora de produção). Liste aqui cada feature criada e sua rota principal.
 
 ### O `index.ts` é o contrato
 
