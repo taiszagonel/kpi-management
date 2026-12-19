@@ -2,7 +2,10 @@ export {
   ArrowDown as IconeQueda,
   ArrowUp as IconeAlta,
   ArrowUpRight as IconeExpandir,
+  CalendarClock as IconePeriodicidades,
   CalendarDays as IconeCalendario,
+  FolderCog as IconeCadastros,
+  Gauge as IconeKpis,
   LayoutGrid as IconeDashboard,
   ChevronDown as IconeLinhaAberta,
   ChevronDown as IconeSeta,
@@ -19,6 +22,7 @@ export {
   Palette as IconeDesignSystem,
   PanelLeftClose as IconeRecolherBarra,
   PanelLeftOpen as IconeExpandirBarra,
+  Ruler as IconeUnidades,
   Settings as IconeConfiguracoes,
   Sun as IconeTemaClaro,
 } from 'lucide-react'

@@ -1,4 +1,5 @@
 import { render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { describe, expect, it } from 'vitest'
@@ -19,6 +20,9 @@ describe('rotas', () => {
   it.each([
     [paths.inicio, 'Dashboard'],
     [paths.designSystem, 'Design system'],
+    [paths.kpis, 'KPIs'],
+    [paths.unidades, 'Unidades'],
+    [paths.periodicidades, 'Periodicidades'],
     ['/endereco-inexistente', 'Página não encontrada'],
   ])('mostra em %s o título %s na página e na aba', async (endereco, titulo) => {
     abrir(endereco)
@@ -44,5 +48,19 @@ describe('rotas', () => {
     abrir(paths.inicio)
 
     expect(await screen.findByRole('link', { name: 'Design system' })).toBeVisible()
+  })
+
+  it('leva do grupo Cadastros do menu às páginas de KPIs, unidades e periodicidades', async () => {
+    abrir(paths.inicio)
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Cadastros' }))
+    await userEvent.click(screen.getByRole('link', { name: 'KPIs' }))
+    expect(await screen.findByRole('heading', { level: 1, name: 'KPIs' })).toBeVisible()
+
+    await userEvent.click(screen.getByRole('link', { name: 'Unidades' }))
+    expect(await screen.findByRole('heading', { level: 1, name: 'Unidades' })).toBeVisible()
+
+    await userEvent.click(screen.getByRole('link', { name: 'Periodicidades' }))
+    expect(await screen.findByRole('heading', { level: 1, name: 'Periodicidades' })).toBeVisible()
   })
 })

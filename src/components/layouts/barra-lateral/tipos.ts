@@ -8,7 +8,8 @@ export type SubitemNavegacao = {
   id: string
   rotulo: string
   rota: string
-  cor: CorSubitem
+  cor?: CorSubitem
+  icone?: IconeNavegacao
   contador?: number
 }
 

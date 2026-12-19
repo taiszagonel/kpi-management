@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { expect, it } from 'vitest'
-import { IconeTarefas } from '@/components/icons'
+import { IconeCalendario, IconeTarefas } from '@/components/icons'
 import { GrupoNavegacao } from './grupo-navegacao'
 import type { ItemNavegacao } from './tipos'
 
@@ -47,4 +47,24 @@ it('CA-03.03: abre o painel quando recolhida', async () => {
 
   expect(botao).toHaveAttribute('aria-expanded', 'true')
   expect(await screen.findByRole('link', { name: /Em andamento/ })).toBeVisible()
+})
+
+it('mostra o ícone do subitem no lugar do ponto colorido', async () => {
+  const grupo: ItemNavegacao = {
+    id: 'cadastros',
+    rotulo: 'Cadastros',
+    icone: IconeTarefas,
+    subitens: [{ id: 'unidades', rotulo: 'Unidades', rota: '/unidades', icone: IconeCalendario }],
+  }
+  render(
+    <MemoryRouter>
+      <GrupoNavegacao item={grupo} recolhida={false} />
+    </MemoryRouter>,
+  )
+
+  await userEvent.click(screen.getByRole('button', { name: 'Cadastros' }))
+
+  const link = screen.getByRole('link', { name: 'Unidades' })
+  expect(link.querySelector('svg')).toBeInTheDocument()
+  expect(link.querySelector('.rounded-full')).not.toBeInTheDocument()
 })

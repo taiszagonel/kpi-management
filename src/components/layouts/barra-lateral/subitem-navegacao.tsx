@@ -16,10 +16,14 @@ const ESTILO_SUBITEM =
 type PropsSubitem = { subitem: Subitem; aoNavegar?: () => void }
 
 export function SubitemNavegacao({ subitem, aoNavegar }: PropsSubitem) {
-  const { rotulo, rota, cor, contador } = subitem
+  const { rotulo, rota, cor, icone: Icone, contador } = subitem
   return (
     <LinkNavegacao to={rota} onClick={aoNavegar} className={ESTILO_SUBITEM}>
-      <span aria-hidden className={cn('size-2.5 shrink-0 rounded-full', COR_PONTO[cor])} />
+      {Icone ? (
+        <Icone aria-hidden className="size-4 shrink-0" />
+      ) : (
+        cor && <span aria-hidden className={cn('size-2.5 shrink-0 rounded-full', COR_PONTO[cor])} />
+      )}
       <span className="flex-1 truncate">{rotulo}</span>
       {contador !== undefined && <ContadorNavegacao valor={contador} recolhida={false} />}
     </LinkNavegacao>
