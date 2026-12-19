@@ -13,9 +13,9 @@ export function CabecalhoPagina({ secao, titulo, descricao, nivelTitulo = 1, aco
     <header className={cn('bg-sidebar text-sidebar-foreground pt-8 pb-28', RECUO)}>
       <p className="text-rotulo text-sidebar-muted-foreground">{secao}</p>
       <div className="mt-4 flex flex-col gap-4 @3xl:flex-row @3xl:items-center @3xl:justify-between">
-        <div className="flex flex-col gap-x-8 gap-y-4 @3xl:flex-row @3xl:items-center">
+        <div className="flex min-w-0 flex-col gap-x-8 gap-y-4 @3xl:flex-row @3xl:items-center">
           <Titulo className="text-titulo-pagina @3xl:text-titulo-destaque tracking-tight">{titulo}</Titulo>
-          <p className="text-titulo-secao border-primary text-sidebar-foreground/80 max-w-md border-l-2 pl-5 font-light text-balance">
+          <p className="text-titulo-secao border-primary text-sidebar-foreground/80 max-w-md @3xl:shrink-0 border-l-2 pl-5 font-light text-balance">
             {descricao}
           </p>
         </div>
