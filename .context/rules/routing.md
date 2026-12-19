@@ -4,6 +4,7 @@
 
 - Rotas ficam em `src/app/routes/`, uma página por rota, e permanecem finas: montam o layout e compõem componentes da feature. Regras de negócio e acesso HTTP ficam na feature.
 - O conteúdo de toda página em `src/app/routes/` fica dentro de `ConteudoPagina` (o `AppShell` não dá margem). As telas de cadastro abrem com `CabecalhoPagina` e `ConteudoPagina sobreposto` (ver o [registro de componentes](../../src/components/REGISTRY.md)).
+- A tela de login (`/login`) é a exceção: ocupa a tela toda, fora do `AppShell` (montada em `src/app/router.tsx`), e por isso não usa `ConteudoPagina`.
 - O título da aba segue o padrão `Página | FI KPI`: toda página em `src/app/routes/` renderiza o componente de título do projeto (por exemplo `<TituloPagina pagina="…" />`), sem `<title>` escrito à mão, e a rota entra no teste de títulos do router.
 - Ao adicionar uma rota, atualize:
   - `src/config/paths.ts` (rotas tipadas);
