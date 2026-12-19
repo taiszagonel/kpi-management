@@ -8,6 +8,7 @@ export const SECOES = [
   { id: 'cartao', titulo: 'Cartão' },
   { id: 'totalizadores', titulo: 'Totalizadores' },
   { id: 'graficos', titulo: 'Gráficos' },
+  { id: 'tabela', titulo: 'Tabela' },
   { id: 'barra-lateral', titulo: 'Barra lateral' },
   { id: 'logo', titulo: 'Logo' },
 ]

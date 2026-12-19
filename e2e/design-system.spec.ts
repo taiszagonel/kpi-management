@@ -82,7 +82,7 @@ test('navega pelas seções por teclado', async ({ page }) => {
   await page.goto('/design-system')
   await page.getByRole('link', { name: 'Cores e gradientes' }).focus()
 
-  for (const secao of ['cores', 'tipografia', 'tokens', 'contraste', 'botoes', 'campos', 'cartao', 'totalizadores', 'graficos', 'barra-lateral', 'logo']) {
+  for (const secao of ['cores', 'tipografia', 'tokens', 'contraste', 'botoes', 'campos', 'cartao', 'totalizadores', 'graficos', 'tabela', 'barra-lateral', 'logo']) {
     await expect(page.locator(`a[href="#${secao}"]`)).toBeFocused()
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(new RegExp(`#${secao}$`))

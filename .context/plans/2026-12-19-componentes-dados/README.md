@@ -13,7 +13,7 @@ São quatro componentes independentes, cada um revisável e testável sozinho; o
 | 01 | [plan-01-cartao.md](plan-01-cartao.md) | Cartão e botão só de ícone | — | implementado, verificação manual pendente |
 | 02 | [plan-02-totalizadores.md](plan-02-totalizadores.md) | Faixa de indicadores | 01 (demonstração) | implementado, verificação manual pendente |
 | 03 | [plan-03-graficos.md](plan-03-graficos.md) | Área e barras | 01 (demonstração) | implementado, verificação manual pendente |
-| 04 | [plan-04-tabela.md](plan-04-tabela.md) | Tabela ordenável e expansível | 01 | aprovado, não iniciado |
+| 04 | [plan-04-tabela.md](plan-04-tabela.md) | Tabela ordenável e expansível | 01 | implementado, verificação manual pendente |
 
 ## Cobertura de critérios
 

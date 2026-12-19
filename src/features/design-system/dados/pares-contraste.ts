@@ -17,6 +17,7 @@ export const PARES_CONTRASTE: ParContraste[] = [
   ...pares(TEXTO, 'secondary-hover', ['secondary-foreground']),
   ...pares(TEXTO, 'accent', ['accent-foreground']),
   ...pares(TEXTO, 'muted', ['muted-foreground']),
+  ...pares(TEXTO, 'linha-destacada', ['foreground']),
   ...pares(TEXTO, 'destructive', ['destructive-foreground']),
   ...pares(TEXTO, 'destructive-hover', ['destructive-foreground']),
   ...pares(TEXTO, 'sidebar', ['sidebar-foreground', 'sidebar-muted-foreground']),

@@ -30,6 +30,7 @@
   --color-grafico-3: var(--grafico-3);
   --color-grafico-4: var(--grafico-4);
   --color-grafico-5: var(--grafico-5);
+  --color-linha-destacada: var(--linha-destacada);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-muted-foreground: var(--sidebar-muted-foreground);

@@ -42,3 +42,18 @@ test('CA-03.02: mostra o valor formatado no tooltip', async ({ page }) => {
   await barra.hover()
   await expect(page.locator('[data-demo="grafico-barras"] .recharts-tooltip-wrapper')).toContainText('R$')
 })
+
+test('CA-04.03: rola só a tabela em 375 px', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 })
+  await page.goto('/design-system')
+  const regiao = page.locator('[data-demo="tabela"] [role="region"]')
+  await regiao.scrollIntoViewIfNeeded()
+
+  const { rolavel, folgaPagina } = await regiao.evaluate((el) => ({
+    rolavel: el.scrollWidth > el.clientWidth,
+    folgaPagina: document.documentElement.scrollWidth - window.innerWidth,
+  }))
+
+  expect(rolavel).toBe(true)
+  expect(folgaPagina).toBeLessThanOrEqual(0)
+})
