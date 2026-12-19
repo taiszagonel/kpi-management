@@ -25,4 +25,5 @@ export {
   Ruler as IconeUnidades,
   Settings as IconeConfiguracoes,
   Sun as IconeTemaClaro,
+  X as IconeFechar,
 } from 'lucide-react'
