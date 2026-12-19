@@ -1,4 +1,4 @@
-import { Cartao } from '@/components/design-system'
+import { CadastroAuxiliar, cadastroUnidades } from '@/features/cadastros-auxiliares'
 import { CabecalhoPagina } from '@/components/layouts/cabecalho-pagina'
 import { ConteudoPagina } from '@/components/layouts/conteudo-pagina'
 import { TituloPagina } from '@/components/layouts/titulo-pagina'
@@ -13,9 +13,7 @@ export function UnidadesRoute() {
         descricao="Unidades de medida usadas para registrar e exibir os KPIs."
       />
       <ConteudoPagina sobreposto>
-        <Cartao>
-          <p className="text-corpo text-muted-foreground">Nenhum registro disponível ainda.</p>
-        </Cartao>
+        <CadastroAuxiliar cadastro={cadastroUnidades} />
       </ConteudoPagina>
     </>
   )

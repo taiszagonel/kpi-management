@@ -23,6 +23,8 @@ describe('rotas', () => {
     [paths.kpis, 'KPIs'],
     [paths.unidades, 'Unidades'],
     [paths.periodicidades, 'Periodicidades'],
+    [paths.categorias, 'Categorias'],
+    [paths.polaridades, 'Polaridades'],
     ['/endereco-inexistente', 'Página não encontrada'],
   ])('mostra em %s o título %s na página e na aba', async (endereco, titulo) => {
     abrir(endereco)
@@ -35,6 +37,8 @@ describe('rotas', () => {
     [paths.kpis, 'KPIs', 'Indicadores acompanhados pela empresa, com unidade e periodicidade.'],
     [paths.unidades, 'Unidades', 'Unidades de medida usadas para registrar e exibir os KPIs.'],
     [paths.periodicidades, 'Periodicidades', 'Frequência com que cada KPI é medido e consolidado.'],
+    [paths.categorias, 'Categorias', 'Agrupamentos usados para classificar os KPIs.'],
+    [paths.polaridades, 'Polaridades', 'Sentido em que o resultado de cada KPI é considerado melhor.'],
   ])('CA-01: mostra em %s (%s) a seção e a descrição no cabeçalho', async (endereco, titulo, descricao) => {
     abrir(endereco)
 
@@ -70,7 +74,7 @@ describe('rotas', () => {
     expect(await screen.findByRole('link', { name: 'Design system' })).toBeVisible()
   })
 
-  it('leva do grupo Cadastros do menu às páginas de KPIs, unidades e periodicidades', async () => {
+  it('leva do grupo Cadastros do menu às páginas de KPIs, unidades, periodicidades, categorias e polaridades', async () => {
     abrir(paths.inicio)
 
     await userEvent.click(await screen.findByRole('button', { name: 'Cadastros' }))
@@ -82,5 +86,11 @@ describe('rotas', () => {
 
     await userEvent.click(screen.getByRole('link', { name: 'Periodicidades' }))
     expect(await screen.findByRole('heading', { level: 1, name: 'Periodicidades' })).toBeVisible()
+
+    await userEvent.click(screen.getByRole('link', { name: 'Categorias' }))
+    expect(await screen.findByRole('heading', { level: 1, name: 'Categorias' })).toBeVisible()
+
+    await userEvent.click(screen.getByRole('link', { name: 'Polaridades' }))
+    expect(await screen.findByRole('heading', { level: 1, name: 'Polaridades' })).toBeVisible()
   })
 })

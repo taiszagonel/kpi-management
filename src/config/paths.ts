@@ -5,4 +5,7 @@ export const paths = {
   kpis: '/cadastros/kpis',
   unidades: '/cadastros/unidades',
   periodicidades: '/cadastros/periodicidades',
+  categorias: '/cadastros/categorias',
+  polaridades: '/cadastros/polaridades',
+  metodosConsolidacao: '/cadastros/metodos-consolidacao',
 } as const

@@ -1,4 +1,4 @@
-import { Cartao } from '@/components/design-system'
+import { CadastroAuxiliar, cadastroPeriodicidades } from '@/features/cadastros-auxiliares'
 import { CabecalhoPagina } from '@/components/layouts/cabecalho-pagina'
 import { ConteudoPagina } from '@/components/layouts/conteudo-pagina'
 import { TituloPagina } from '@/components/layouts/titulo-pagina'
@@ -13,9 +13,7 @@ export function PeriodicidadesRoute() {
         descricao="Frequência com que cada KPI é medido e consolidado."
       />
       <ConteudoPagina sobreposto>
-        <Cartao>
-          <p className="text-corpo text-muted-foreground">Nenhum registro disponível ainda.</p>
-        </Cartao>
+        <CadastroAuxiliar cadastro={cadastroPeriodicidades} />
       </ConteudoPagina>
     </>
   )
