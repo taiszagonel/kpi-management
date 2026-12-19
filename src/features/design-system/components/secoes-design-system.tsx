@@ -1,5 +1,6 @@
 import type { ValoresTokens } from '../types/tema'
 import { SecaoBotoes } from './secao-botoes'
+import { SecaoCabecalhoPagina } from './secao-cabecalho-pagina'
 import { SecaoCampos } from './secao-campos'
 import { SecaoBarraLateral } from './secao-barra-lateral'
 import { SecaoCartao } from './secao-cartao'
@@ -26,6 +27,7 @@ export function SecoesDesignSystem({ valores }: { valores: ValoresTokens }) {
       <SecaoGraficos />
       <SecaoTabela />
       <SecaoBarraLateral />
+      <SecaoCabecalhoPagina />
       <SecaoLogo />
     </>
   )

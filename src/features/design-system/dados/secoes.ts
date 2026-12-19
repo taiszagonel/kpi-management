@@ -10,5 +10,6 @@ export const SECOES = [
   { id: 'graficos', titulo: 'Gráficos' },
   { id: 'tabela', titulo: 'Tabela' },
   { id: 'barra-lateral', titulo: 'Barra lateral' },
+  { id: 'cabecalho-pagina', titulo: 'Cabeçalho de página' },
   { id: 'logo', titulo: 'Logo' },
 ]

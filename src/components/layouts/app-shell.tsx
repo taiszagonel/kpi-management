@@ -18,7 +18,7 @@ export function AppShell({ children, exibirDesignSystem = false }: PropsAppShell
         <header className="bg-card border-b px-2 py-1 md:hidden">
           <GavetaNavegacao itens={itens} />
         </header>
-        <main className="mx-auto max-w-6xl px-6 py-8">{children}</main>
+        <main className="@container">{children}</main>
       </div>
     </div>
   )

@@ -31,6 +31,18 @@ describe('rotas', () => {
     await waitFor(() => expect(document.title).toBe(`${titulo} | FI KPI`))
   })
 
+  it.each([
+    [paths.kpis, 'KPIs', 'Indicadores acompanhados pela empresa, com unidade e periodicidade.'],
+    [paths.unidades, 'Unidades', 'Unidades de medida usadas para registrar e exibir os KPIs.'],
+    [paths.periodicidades, 'Periodicidades', 'Frequência com que cada KPI é medido e consolidado.'],
+  ])('CA-01: mostra em %s (%s) a seção e a descrição no cabeçalho', async (endereco, titulo, descricao) => {
+    abrir(endereco)
+
+    const cabecalho = (await screen.findByRole('heading', { level: 1, name: titulo })).closest('header')
+    expect(cabecalho).toHaveTextContent('Cadastros')
+    expect(cabecalho).toHaveTextContent(descricao)
+  })
+
   it('não expõe o design system em produção', async () => {
     abrir(paths.designSystem, false)
 

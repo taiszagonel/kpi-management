@@ -13,7 +13,7 @@ export function BarraLateral({ itens, recolhida, nome = 'Principal', aoAlternar,
       <nav
         aria-label={nome}
         className={cn(
-          'bg-sidebar text-sidebar-foreground border-sidebar-border flex h-full flex-col gap-6 border-r p-4 [--ring:var(--primary)]',
+          'bg-sidebar text-sidebar-foreground flex h-full flex-col gap-6 p-4 [--ring:var(--primary)]',
           'transition-[width] duration-(--duracao-media) ease-padrao',
           recolhida ? 'w-18 items-center px-2' : 'w-64',
         )}

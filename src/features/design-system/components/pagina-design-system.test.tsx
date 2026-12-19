@@ -27,7 +27,7 @@ it('DS-06: oferece um link para cada seção da página', () => {
   render(<PaginaDesignSystem />)
   const links = within(screen.getByRole('navigation', { name: 'Seções da página' })).getAllByRole('link')
 
-  expect(links).toHaveLength(12)
+  expect(links).toHaveLength(13)
   links.forEach((link) => {
     const id = link.getAttribute('href')?.slice(1) ?? ''
     expect(document.getElementById(id)).toBeInTheDocument()
