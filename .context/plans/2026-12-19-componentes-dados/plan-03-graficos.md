@@ -1,6 +1,6 @@
 # Plano de implementação — Componentes de dados — Gráficos
 
-Data: 2026-12-19. Situação: aprovado, execução não iniciada. Registro futuro: `execution-03-graficos.md`.
+Data: 2026-12-19. Situação: implementado, verificação manual pendente. Registro futuro: `execution-03-graficos.md`.
 
 Gerado com a skill [implementation-plan](../../skills/implementation-plan/SKILL.md). Índice: [README.md](README.md).
 

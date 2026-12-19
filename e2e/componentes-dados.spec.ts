@@ -19,3 +19,26 @@ for (const { largura, mesmaLinha } of LARGURAS) {
     expect(sobra).toBeLessThanOrEqual(0)
   })
 }
+
+test('CA-03.01: apaga a área da série desmarcada', async ({ page }) => {
+  await page.goto('/design-system')
+  const grafico = page.locator('[data-demo="grafico-area"]')
+  await expect(grafico.locator('.recharts-area')).toHaveCount(2)
+
+  await grafico.getByRole('checkbox', { name: 'Orgânico' }).uncheck()
+
+  await expect(grafico.locator('.recharts-area')).toHaveCount(1)
+})
+
+test('CA-03.02: mostra o valor formatado no tooltip', async ({ page }) => {
+  await page.goto('/design-system')
+  const area = page.locator('[data-demo="grafico-area"] .recharts-wrapper')
+  await area.scrollIntoViewIfNeeded()
+  const caixa = await area.boundingBox()
+  await page.mouse.move((caixa?.x ?? 0) + (caixa?.width ?? 0) / 2, (caixa?.y ?? 0) + (caixa?.height ?? 0) / 2)
+  await expect(page.locator('[data-demo="grafico-area"] .recharts-tooltip-wrapper')).toContainText('visitas')
+
+  const barra = page.locator('[data-demo="grafico-barras"] .recharts-bar-rectangle path').nth(2)
+  await barra.hover()
+  await expect(page.locator('[data-demo="grafico-barras"] .recharts-tooltip-wrapper')).toContainText('R$')
+})

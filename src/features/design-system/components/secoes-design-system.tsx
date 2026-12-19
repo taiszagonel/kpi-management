@@ -5,6 +5,7 @@ import { SecaoBarraLateral } from './secao-barra-lateral'
 import { SecaoCartao } from './secao-cartao'
 import { SecaoContraste } from './secao-contraste'
 import { SecaoCores } from './secao-cores'
+import { SecaoGraficos } from './secao-graficos'
 import { SecaoLogo } from './secao-logo'
 import { SecaoTotalizadores } from './secao-totalizadores'
 import { SecaoTipografia } from './secao-tipografia'
@@ -21,6 +22,7 @@ export function SecoesDesignSystem({ valores }: { valores: ValoresTokens }) {
       <SecaoCampos />
       <SecaoCartao />
       <SecaoTotalizadores />
+      <SecaoGraficos />
       <SecaoBarraLateral />
       <SecaoLogo />
     </>
