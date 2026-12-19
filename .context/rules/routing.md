@@ -3,6 +3,7 @@
 > As rotas sem login ficam em `src/app/rotas-publicas.tsx`. Tudo o mais passa pelo guard de `src/app/rotas-protegidas.tsx`. Ferramentas internas (design system, sandboxes) ficam fora de produção. Ajuste os nomes dos arquivos abaixo se o projeto adotar outra organização, e mantenha esta regra em dia.
 
 - Rotas ficam em `src/app/routes/`, uma página por rota, e permanecem finas: montam o layout e compõem componentes da feature. Regras de negócio e acesso HTTP ficam na feature.
+- O conteúdo de toda página em `src/app/routes/` fica dentro de `ConteudoPagina` (o `AppShell` não dá margem). As telas de cadastro abrem com `CabecalhoPagina` e `ConteudoPagina sobreposto` (ver o [registro de componentes](../../src/components/REGISTRY.md)).
 - O título da aba segue o padrão `Página | FI KPI`: toda página em `src/app/routes/` renderiza o componente de título do projeto (por exemplo `<TituloPagina pagina="…" />`), sem `<title>` escrito à mão, e a rota entra no teste de títulos do router.
 - Ao adicionar uma rota, atualize:
   - `src/config/paths.ts` (rotas tipadas);
