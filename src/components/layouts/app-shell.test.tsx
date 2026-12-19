@@ -27,3 +27,12 @@ it('CA-03.07: troca o logo ao recolher', async () => {
   expect(screen.getByRole('img', { name: 'FI Group' })).toHaveAttribute('viewBox', '0 0 400 592')
   expect(screen.getByRole('button', { name: 'Expandir menu' })).toBeVisible()
 })
+
+it('mostra a marca da empresa como fundo decorativo do conteúdo, atrás dele', () => {
+  const { container } = render(<MemoryRouter><AppShell>conteúdo</AppShell></MemoryRouter>)
+
+  const marca = container.querySelector('main [data-testid="marca-dagua"]')
+  expect(marca).toBeInTheDocument()
+  expect(marca).toHaveAttribute('aria-hidden', 'true')
+  expect(screen.getAllByRole('img', { name: 'FI Group' })).toHaveLength(1)
+})
