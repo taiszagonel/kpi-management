@@ -2,7 +2,8 @@ import { expect, test, type Page } from '@playwright/test'
 
 const CORES = ['#efac14', '#374a66', '#fafafa', '#afafc3', '#000000', '#fceed6', '#eaeff7', '#edeff1']
 const GRADIENTES = ['#efac14 → #ffcb56', '#efac14 → #fceed6', '#374a66 → #202b3b → #161e29', '#afafc3 → #edeff1', '#edeff1 → #fafafa']
-const PESOS = ['300', '400', '600', '700', '800', '900']
+const PESOS = ['300', '400', '600', '700', '800']
+const FONTE = 'Plus Jakarta Sans Variable'
 const BOTAO_TEMA = { name: 'Tema escuro da página' }
 
 function paraHexadecimal(page: Page, cor: string) {
@@ -36,10 +37,22 @@ test('mostra as cores, os gradientes e a fonte da marca', async ({ page }) => {
   const estilos = await amostras.evaluateAll((itens) =>
     itens.map((el) => ({ peso: getComputedStyle(el).fontWeight, familia: getComputedStyle(el).fontFamily, estilo: getComputedStyle(el).fontStyle })),
   )
-  expect(estilos.map((e) => e.peso).slice(0, 6)).toEqual(PESOS)
-  expect(estilos.every((e) => e.familia.includes('Jost Variable'))).toBe(true)
+  expect(estilos.map((e) => e.peso).slice(0, 5)).toEqual(PESOS)
+  expect(estilos.every((e) => e.familia.includes(FONTE))).toBe(true)
   expect(estilos.at(-1)?.estilo).toBe('italic')
-  expect(await page.evaluate(() => document.fonts.check('900 16px "Jost Variable"'))).toBe(true)
+  expect(await page.evaluate(() => document.fonts.check('800 16px "Plus Jakarta Sans Variable"'))).toBe(true)
+})
+
+test('aplica a fonte nova nos componentes', async ({ page }) => {
+  await page.goto('/design-system')
+
+  for (const seletor of ['main button', 'main input', '#tabela table td', '#tabela table th', 'nav[aria-label="Principal"] a']) {
+    const alvo = page.locator(seletor).first()
+    await alvo.scrollIntoViewIfNeeded()
+    expect(await alvo.evaluate((el) => getComputedStyle(el).fontFamily), seletor).toContain(FONTE)
+  }
+  expect(await page.locator('#tabela table td:not(.w-8)').first().evaluate((el) => getComputedStyle(el).fontVariantNumeric)).toContain('tabular-nums')
+  expect(await page.locator('#totalizadores .text-indicador').first().evaluate((el) => getComputedStyle(el).fontVariantNumeric)).toContain('tabular-nums')
 })
 
 for (const tema of ['claro', 'escuro'] as const) {

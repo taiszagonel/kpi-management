@@ -11,7 +11,7 @@ type Props<T> = {
   nome: string
 }
 
-const CELULA = 'text-corpo py-3 pr-4 align-middle'
+const CELULA = 'text-corpo py-3 pr-4 align-middle tabular-nums'
 
 export function LinhaTabela<T>({ linha, colunas, detalhe, acaoLinha, nome }: Props<T>) {
   const [aberta, setAberta] = useState(false)

@@ -23,7 +23,6 @@ export const PESOS_FONTE = [
   { nome: 'SemiBold', classe: 'font-semibold' },
   { nome: 'Bold', classe: 'font-bold' },
   { nome: 'ExtraBold', classe: 'font-extrabold' },
-  { nome: 'Black', classe: 'font-black' },
 ]
 
 export const ESTILOS_TEXTO = [
