@@ -75,3 +75,24 @@ test('CA-02.02: nome longo não rola na horizontal no celular', async ({ page })
   expect(voltar?.y).toBeGreaterThanOrEqual((descricao?.y ?? 0) + (descricao?.height ?? 0))
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0)
 })
+
+test('CA-06: exporta o gráfico de evolução como PNG', async ({ page }) => {
+  await page.goto(RELATORIO)
+  await page.getByRole('textbox', { name: 'Realizado do mês' }).fill('4')
+  await page.getByRole('button', { name: 'Registrar ajuste' }).click()
+  const botao = page.getByRole('button', { name: 'Exportar gráfico Evolução do realizado' })
+  await expect(botao).toBeEnabled()
+
+  const [download] = await Promise.all([page.waitForEvent('download'), botao.click()])
+
+  expect(download.suggestedFilename()).toMatch(/^kpi-.*-evolucao-do-realizado-\d{4}-\d{2}-\d{2}\.png$/)
+})
+
+test('CA-05: a impressão oculta os botões de exportar gráfico', async ({ page }) => {
+  await page.goto(RELATORIO)
+  await expect(page.getByRole('button', { name: 'Exportar gráfico Realizado por competência' })).toBeVisible()
+
+  await page.emulateMedia({ media: 'print' })
+
+  await expect(page.getByRole('button', { name: /Exportar gráfico/ })).toHaveCount(0)
+})

@@ -60,3 +60,8 @@
     background: white;
   }
 }
+
+/* Durante a exportação de um card, faixas rolantes mostram todo o conteúdo. */
+[data-exportando] .overflow-x-auto {
+  overflow: visible;
+}

@@ -5,9 +5,11 @@ import { TabelaEquivalente } from '@/components/design-system/graficos/tabela-eq
 import { useLancamentos } from '../hooks/use-lancamentos'
 import type { Kpi } from '../types/kpi'
 import { type ValorCompetencia, formatarCompetencia, saldosPorCompetencia } from '../utils/competencia'
+import { nomeArquivoGrafico } from '../utils/nome-arquivo-grafico'
 import { formatarValorExato, formatarValorKpi } from '../utils/formatar-kpi'
 import { ehMenorMelhor } from '../utils/polaridade'
 import { resumirSaldos } from '../utils/resumo-competencia'
+import { BotaoExportarGrafico } from './botao-exportar-grafico'
 import { GraficoCompetencias } from './grafico-competencias'
 import { PainelCompetencia } from './painel-competencia'
 
@@ -34,7 +36,8 @@ function ConteudoCompetencias({ saldos, unidade, menorMelhor }: { saldos: ValorC
 export function RealizadoMensalKpi({ kpi }: { kpi: Kpi }) {
   const saldos = saldosPorCompetencia(useLancamentos(kpi.id))
   return (
-    <Cartao titulo={TITULO} nivelTitulo={2} className="break-inside-avoid">
+    <Cartao titulo={TITULO} nivelTitulo={2} className="break-inside-avoid"
+      acoes={<BotaoExportarGrafico titulo={TITULO} nomeArquivo={nomeArquivoGrafico(kpi.codigo, TITULO)} desativado={saldos.length === 0} />}>
       {saldos.length === 0
         ? <GraficoVazio mensagem="Nenhum ajuste registrado ainda." />
         : <ConteudoCompetencias saldos={saldos} unidade={kpi.unidade} menorMelhor={ehMenorMelhor(kpi.polaridade)} />}

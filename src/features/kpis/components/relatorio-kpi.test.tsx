@@ -123,4 +123,10 @@ describe('RelatorioKpi', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'KPI não encontrado' })).toBeVisible()
     expect(screen.getByRole('link', { name: 'Voltar para KPIs' })).toHaveAttribute('href', '/kpis')
   })
+
+  it('CA-01: cada card de gráfico tem o botão de exportar', () => {
+    renderizar()
+    expect(within(secao('Realizado por competência')).getByRole('button', { name: 'Exportar gráfico Realizado por competência' })).toBeEnabled()
+    expect(within(secao('Evolução do realizado')).getByRole('button', { name: 'Exportar gráfico Evolução do realizado' })).toBeInTheDocument()
+  })
 })
