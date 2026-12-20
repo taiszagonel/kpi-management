@@ -19,6 +19,8 @@ type PropsCampoSelecao = {
 const CLASSE_GATILHO =
   'text-corpo h-auto w-full border-0 bg-transparent p-0 shadow-none focus-visible:ring-0 dark:bg-transparent dark:hover:bg-transparent'
 
+const CLASSE_LISTA = 'max-h-[min(15rem,var(--radix-select-content-available-height))]'
+
 export function CampoSelecao({ rotulo, opcoes, valor, aoMudar, orientacao, ajuda, erro, disabled, className }: PropsCampoSelecao) {
   const id = useId()
   const idMensagem = `${id}-mensagem`
@@ -34,7 +36,7 @@ export function CampoSelecao({ rotulo, opcoes, valor, aoMudar, orientacao, ajuda
           >
             <SelectValue placeholder={orientacao} />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent position="popper" className={CLASSE_LISTA}>
             {opcoes.map((opcao) => (
               <OpcaoSelecao key={opcao.valor} {...opcao} />
             ))}
