@@ -1,6 +1,6 @@
 # Rotas e navegação
 
-> As rotas sem login ficam em `src/app/rotas-publicas.tsx`. Tudo o mais passa pelo guard de `src/app/rotas-protegidas.tsx`. Ferramentas internas (design system, sandboxes) ficam fora de produção. Ajuste os nomes dos arquivos abaixo se o projeto adotar outra organização, e mantenha esta regra em dia.
+> As rotas sem login ficam em `src/app/rotas-publicas.tsx`. Tudo o mais fica em `src/app/rotas-protegidas.tsx`, atrás do guard de sessão `src/app/guarda-sessao.ts` (sem sessão, vai a `/login?destino=…`). Ferramentas internas (design system, sandboxes) ficam fora de produção. Ajuste os nomes dos arquivos abaixo se o projeto adotar outra organização, e mantenha esta regra em dia.
 
 - Rotas ficam em `src/app/routes/`, uma página por rota, e permanecem finas: montam o layout e compõem componentes da feature. Regras de negócio e acesso HTTP ficam na feature.
 - O conteúdo de toda página em `src/app/routes/` fica dentro de `ConteudoPagina` (o `AppShell` não dá margem). As telas de cadastro abrem com `CabecalhoPagina` e `ConteudoPagina sobreposto`, montados pelo componente da feature (que recebe `titulo` e `descricao` da rota) porque o botão "Novo cadastro" fica no cabeçalho e controla a gaveta (ver o [registro de componentes](../../src/components/REGISTRY.md)).
