@@ -11,3 +11,10 @@ for (const largura of [375, 1280]) {
     expect(rolagem).toBeLessThanOrEqual(0)
   })
 }
+
+test('CA-06: exportar PDF baixa o arquivo do dashboard', async ({ page }) => {
+  await page.goto('/')
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Exportar PDF' }).click()
+  expect((await download).suggestedFilename()).toMatch(/^dashboard-\d{4}-\d{2}-\d{2}\.pdf$/)
+})
