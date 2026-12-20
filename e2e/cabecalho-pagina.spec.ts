@@ -19,14 +19,18 @@ for (const largura of [1280, 1920]) {
   })
 }
 
-test('CA-04: o dashboard mantém a margem e o limite de largura', async ({ page }) => {
-  await page.setViewportSize({ width: 1920, height: 900 })
-  await page.goto('/')
-  const area = await page.locator('main').boundingBox()
-  const titulo = await page.getByRole('heading', { level: 1, name: 'Dashboard' }).boundingBox()
+for (const largura of [1280, 1920]) {
+  test(`CA-01b: no dashboard o cabeçalho ocupa a largura da área e o conteúdo respeita o limite em ${largura}px`, async ({ page }) => {
+    await page.setViewportSize({ width: largura, height: 900 })
+    await page.goto('/')
+    const area = await page.locator('main').boundingBox()
+    const cabecalho = await page.locator('main > header').boundingBox()
+    const cartao = await page.locator('main section').first().boundingBox()
 
-  expect((titulo?.x ?? 0) - (area?.x ?? 0)).toBeGreaterThanOrEqual((1920 - 256 - LARGURA_MAXIMA_CONTEUDO) / 2)
-})
+    expect(cabecalho?.width).toBeCloseTo(area?.width ?? 0, 0)
+    expect(cartao?.width).toBeLessThanOrEqual(LARGURA_MAXIMA_CONTEUDO)
+  })
+}
 
 for (const largura of [375, 1280]) {
   test(`CA-07: as telas de cadastro não rolam na horizontal em ${largura}px`, async ({ page }) => {

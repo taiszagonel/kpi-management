@@ -1,0 +1,78 @@
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { cadastroCategorias, cadastroPeriodicidades } from '@/features/cadastros-auxiliares'
+import { colecaoKpis } from '@/features/kpis'
+import { PainelKpis } from './painel-kpis'
+
+const cartao = (titulo: string) => screen.getByRole('heading', { level: 2, name: titulo }).closest('section') as HTMLElement
+const itensDe = (titulo: string) => within(cartao(titulo)).getAllByRole('listitem')
+const textosDe = (titulo: string) => itensDe(titulo).map((item) => item.textContent)
+const inativarTodos = () => colecaoKpis.listar().forEach((kpi) => colecaoKpis.atualizar(kpi.id, { status: 'Inativo' }))
+const renderizar = () => render(<PainelKpis titulo="Dashboard" descricao="Resumo." />)
+
+describe('PainelKpis', () => {
+  beforeEach(() => {
+    colecaoKpis.reiniciar()
+    cadastroCategorias.colecao.reiniciar()
+    cadastroPeriodicidades.colecao.reiniciar()
+  })
+
+  it('CA-02: os três gráficos contam só os KPIs ativos', () => {
+    renderizar()
+
+    expect(textosDe('KPIs por categoria')).toEqual(['Resultado2 · 50%', 'Eficiência1 · 25%', 'Qualidade1 · 25%'])
+    expect(textosDe('KPIs por periodicidade')).toEqual(['Mensal2', 'Trimestral1', 'Anual1'])
+    expect(itensDe('Realizado / meta')).toHaveLength(4)
+  })
+
+  it('CA-05: cada bloco mostra o percentual, a polaridade e o realizado frente à meta', () => {
+    renderizar()
+    const bloco = itensDe('Realizado / meta').find((item) => item.textContent?.includes('Receita líquida'))
+
+    expect(bloco).toHaveTextContent('83%')
+    expect(bloco).toHaveTextContent('Quanto mais, melhor')
+    expect(bloco).toHaveTextContent('R$ 1 mi de R$ 1,2 mi')
+    expect(itensDe('Realizado / meta')[0]).toHaveTextContent('Satisfação do cliente')
+  })
+
+  it('CA-03: ao passar o mouse numa categoria, o centro da meia-lua mostra o percentual dela', async () => {
+    renderizar()
+    const centro = within(cartao('KPIs por categoria'))
+
+    await userEvent.hover(itensDe('KPIs por categoria')[0])
+    expect(centro.getByText('50%')).toBeInTheDocument()
+    expect(centro.getAllByText('Resultado')).toHaveLength(2)
+    await userEvent.unhover(itensDe('KPIs por categoria')[0])
+    expect(centro.getByText('KPIs ativos')).toBeInTheDocument()
+  })
+
+  it('CA-09: cada título mostra o número principal do gráfico', () => {
+    renderizar()
+    const cabecalho = (titulo: string) => cartao(titulo).querySelector('header')
+
+    expect(cabecalho('KPIs por categoria')).toHaveTextContent('3categorias')
+    expect(cabecalho('KPIs por periodicidade')).toHaveTextContent('4KPIs ativos')
+    expect(cabecalho('Realizado / meta')).toHaveTextContent('2 de 4a até 10% da meta')
+  })
+
+  it('CA-05: avisa os KPIs com meta zero e os tira dos blocos', () => {
+    colecaoKpis.atualizar('kpi-1', { meta: 0 })
+    const { rerender } = renderizar()
+
+    expect(screen.getByText('1 KPI ativo com meta zero')).toBeVisible()
+    expect(itensDe('Realizado / meta')).toHaveLength(3)
+    colecaoKpis.atualizar('kpi-2', { meta: 0 })
+    rerender(<PainelKpis titulo="Dashboard" descricao="Resumo." />)
+    expect(screen.getByText('2 KPIs ativos com meta zero')).toBeVisible()
+  })
+
+  it('CA-07: mostra a mensagem vazia sem KPIs ativos', () => {
+    inativarTodos()
+    renderizar()
+
+    expect(screen.getAllByText('Nenhum KPI ativo para exibir.')).toHaveLength(3)
+    expect(screen.queryByText(/com meta zero/)).not.toBeInTheDocument()
+    expect(cartao('KPIs por categoria').querySelector('header')).toHaveTextContent('0categorias')
+  })
+})

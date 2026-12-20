@@ -34,16 +34,17 @@ describe('rotas', () => {
   })
 
   it.each([
+    [paths.inicio, 'Dashboard', 'Distribuição dos KPIs ativos e o realizado em relação à meta.', 'Acompanhamento'],
     [paths.kpis, 'KPIs', 'Indicadores acompanhados pela empresa, com unidade e periodicidade.'],
     [paths.unidades, 'Unidades', 'Unidades de medida usadas para registrar e exibir os KPIs.'],
     [paths.periodicidades, 'Periodicidades', 'Frequência com que cada KPI é medido e consolidado.'],
     [paths.categorias, 'Categorias', 'Agrupamentos usados para classificar os KPIs.'],
     [paths.polaridades, 'Polaridades', 'Sentido em que o resultado de cada KPI é considerado melhor.'],
-  ])('CA-01: mostra em %s (%s) a seção e a descrição no cabeçalho', async (endereco, titulo, descricao) => {
+  ])('CA-01: mostra em %s (%s) a descrição e a seção no cabeçalho', async (endereco, titulo, descricao, secao = 'Cadastros') => {
     abrir(endereco)
 
     const cabecalho = (await screen.findByRole('heading', { level: 1, name: titulo })).closest('header')
-    expect(cabecalho).toHaveTextContent('Cadastros')
+    expect(cabecalho).toHaveTextContent(secao)
     expect(cabecalho).toHaveTextContent(descricao)
   })
 
