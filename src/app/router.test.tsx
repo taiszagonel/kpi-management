@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
@@ -34,7 +34,7 @@ describe('rotas', () => {
 
   it.each([
     [paths.inicio, 'Dashboard', 'Distribuição dos KPIs ativos e o realizado em relação à meta.', 'Acompanhamento'],
-    [paths.kpis, 'KPIs', 'Indicadores acompanhados pela empresa, com unidade e periodicidade.'],
+    [paths.kpis, 'KPIs', 'Indicadores acompanhados pela empresa, com unidade e periodicidade.', 'Acompanhamento'],
     [paths.unidades, 'Unidades', 'Unidades de medida usadas para registrar e exibir os KPIs.'],
     [paths.categorias, 'Categorias', 'Agrupamentos usados para classificar os KPIs.'],
   ])('CA-01: mostra em %s (%s) a descrição e a seção no cabeçalho', async (endereco, titulo, descricao, secao = 'Cadastros') => {
@@ -113,13 +113,23 @@ describe('rotas', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Página não encontrada' })).toBeVisible()
   })
 
-  it('leva do grupo Cadastros do menu às páginas de KPIs, unidades e categorias', async () => {
+  it('CA-01.01: mostra KPIs no menu, fora do grupo Cadastros', async () => {
     abrir(paths.inicio)
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Cadastros' }))
-    await userEvent.click(screen.getByRole('link', { name: 'KPIs' }))
+    expect(await screen.findByRole('link', { name: 'KPIs' })).toBeVisible()
+    await userEvent.click(screen.getByRole('button', { name: 'Cadastros' }))
+    expect(screen.getByRole('link', { name: 'Unidades' })).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Categorias' })).toBeVisible()
+    expect(within(screen.getByRole('navigation', { name: 'Principal' })).getAllByRole('link', { name: 'KPIs' })).toHaveLength(1)
+  })
+
+  it('leva do menu às páginas de KPIs, unidades e categorias', async () => {
+    abrir(paths.inicio)
+
+    await userEvent.click(await screen.findByRole('link', { name: 'KPIs' }))
     expect(await screen.findByRole('heading', { level: 1, name: 'KPIs' })).toBeVisible()
 
+    await userEvent.click(screen.getByRole('button', { name: 'Cadastros' }))
     await userEvent.click(screen.getByRole('link', { name: 'Unidades' }))
     expect(await screen.findByRole('heading', { level: 1, name: 'Unidades' })).toBeVisible()
 

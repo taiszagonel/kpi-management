@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test'
 
 const LARGURA_MAXIMA_CONTEUDO = 1152
-const CADASTROS = ['/cadastros/kpis', '/cadastros/unidades', '/cadastros/categorias']
+const CADASTROS = ['/kpis', '/cadastros/unidades', '/cadastros/categorias']
 
 for (const largura of [1280, 1920]) {
   test(`CA-03: cabeçalho colado ao menu e conteúdo limitado em ${largura}px`, async ({ page }) => {
     await page.setViewportSize({ width: largura, height: 900 })
-    await page.goto('/cadastros/kpis')
+    await page.goto('/kpis')
     const menu = await page.getByRole('navigation', { name: 'Principal' }).boundingBox()
     const area = await page.locator('main').boundingBox()
     const cabecalho = await page.locator('main > header').boundingBox()

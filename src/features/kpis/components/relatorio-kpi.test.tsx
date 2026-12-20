@@ -111,6 +111,6 @@ describe('RelatorioKpi', () => {
     renderizar('inexistente')
 
     expect(screen.getByRole('heading', { level: 1, name: 'KPI não encontrado' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Voltar para KPIs' })).toHaveAttribute('href', '/cadastros/kpis')
+    expect(screen.getByRole('link', { name: 'Voltar para KPIs' })).toHaveAttribute('href', '/kpis')
   })
 })

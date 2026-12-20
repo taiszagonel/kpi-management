@@ -1,4 +1,4 @@
-import type { RouteObject } from 'react-router'
+import { Navigate, type RouteObject } from 'react-router'
 import { paths } from '@/config/paths'
 import { CategoriasRoute } from './routes/categorias'
 import { InicioRoute } from './routes/inicio'
@@ -43,6 +43,7 @@ export function criarRotasPublicas({ exibirDesignSystem }: OpcoesRotas): RouteOb
   return [
     { path: paths.inicio, element: <InicioRoute /> },
     { path: paths.kpis, element: <KpisRoute /> },
+    { path: paths.kpisAntigo, element: <Navigate to={paths.kpis} replace /> },
     rotaKpi,
     { path: paths.unidades, element: <UnidadesRoute /> },
     { path: paths.categorias, element: <CategoriasRoute /> },

@@ -41,7 +41,7 @@ export function KpisCadastro({ titulo, descricao }: Props) {
   return (
     <>
       <CabecalhoPagina
-        secao="Cadastros"
+        secao="Acompanhamento"
         titulo={titulo}
         descricao={descricao}
         acoes={<Botao onClick={() => definirEstado({ modo: 'novo' })}>Novo cadastro</Botao>}

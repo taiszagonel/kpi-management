@@ -7,9 +7,7 @@ test('CA-10: cria uma unidade e a usa em um novo KPI', async ({ page }) => {
   await page.getByRole('button', { name: 'Salvar' }).click()
   await expect(page.getByRole('cell', { name: 'toneladas', exact: true })).toBeVisible()
 
-  const linkKpis = page.getByRole('link', { name: 'KPIs' })
-  if (!(await linkKpis.isVisible())) await page.getByRole('button', { name: 'Cadastros' }).click()
-  await linkKpis.click()
+  await page.getByRole('link', { name: 'KPIs' }).click()
   await page.getByRole('button', { name: 'Novo cadastro' }).click()
   const gaveta = page.getByRole('dialog', { name: 'Novo KPI' })
   const escolher = async (rotulo: string, opcao: string) => {

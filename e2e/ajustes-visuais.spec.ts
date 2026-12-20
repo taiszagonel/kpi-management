@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 test('CA-05: os nomes das colunas ficam em negrito', async ({ page }) => {
-  await page.goto('/cadastros/kpis')
+  await page.goto('/kpis')
   const pesos = await page.getByRole('columnheader').evaluateAll((ths) => ths.map((th) => getComputedStyle(th).fontWeight))
 
   expect(pesos.length).toBeGreaterThan(1)
