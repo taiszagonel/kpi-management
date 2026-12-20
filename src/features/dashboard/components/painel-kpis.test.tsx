@@ -25,9 +25,9 @@ describe('PainelKpis', () => {
   it('CA-02: os três gráficos contam só os KPIs ativos', () => {
     renderizar()
 
-    expect(textosDe('KPIs por categoria')).toEqual(['Resultado3 · 43%', 'Eficiência3 · 43%', 'Qualidade1 · 14%'])
-    expect(textosDe('KPIs por periodicidade')).toEqual(['Mensal5', 'Trimestral1', 'Semestral1'])
-    expect(itensDe('Realizado / meta')).toHaveLength(7)
+    expect(textosDe('KPIs por categoria')).toEqual(['Resultado4 · 50%', 'Eficiência3 · 38%', 'Qualidade1 · 13%'])
+    expect(textosDe('KPIs por periodicidade')).toEqual(['Mensal5', 'Trimestral2', 'Semestral1'])
+    expect(itensDe('Realizado / meta')).toHaveLength(8)
   })
 
   it('CA-05: cada bloco mostra o percentual, a polaridade e o realizado frente à meta', () => {
@@ -54,7 +54,7 @@ describe('PainelKpis', () => {
     const centro = within(cartao('KPIs por categoria'))
 
     await userEvent.hover(itensDe('KPIs por categoria')[0])
-    expect(centro.getByText('43%')).toBeInTheDocument()
+    expect(centro.getByText('50%')).toBeInTheDocument()
     expect(centro.getAllByText('Resultado')).toHaveLength(2)
     await userEvent.unhover(itensDe('KPIs por categoria')[0])
     expect(centro.getByText('KPIs ativos')).toBeInTheDocument()
@@ -65,8 +65,8 @@ describe('PainelKpis', () => {
     const cabecalho = (titulo: string) => cartao(titulo).querySelector('header')
 
     expect(cabecalho('KPIs por categoria')).toHaveTextContent('3categorias')
-    expect(cabecalho('KPIs por periodicidade')).toHaveTextContent('7KPIs ativos')
-    expect(cabecalho('Realizado / meta')).toHaveTextContent('0 de 7atingiram a meta')
+    expect(cabecalho('KPIs por periodicidade')).toHaveTextContent('8KPIs ativos')
+    expect(cabecalho('Realizado / meta')).toHaveTextContent('0 de 8atingiram a meta')
   })
 
   it('CA-05: avisa os KPIs com meta zero e os tira dos blocos', () => {
@@ -74,7 +74,7 @@ describe('PainelKpis', () => {
     const { rerender } = renderizar()
 
     expect(screen.getByText('1 KPI ativo com meta zero')).toBeVisible()
-    expect(itensDe('Realizado / meta')).toHaveLength(6)
+    expect(itensDe('Realizado / meta')).toHaveLength(7)
     colecaoKpis.atualizar('kpi-2', { meta: 0 })
     rerender(painel)
     expect(screen.getByText('2 KPIs ativos com meta zero')).toBeVisible()
@@ -87,8 +87,8 @@ describe('PainelKpis', () => {
     const bloco = itensDe('Realizado / meta').find((item) => item.textContent?.includes('Tempo médio de resolução de dúvidas'))
 
     expect(bloco).toHaveTextContent('—')
-    expect(itensDe('Realizado / meta')).toHaveLength(7)
-    expect(itensDe('Realizado / meta')[6]).toBe(bloco)
+    expect(itensDe('Realizado / meta')).toHaveLength(8)
+    expect(itensDe('Realizado / meta')[7]).toBe(bloco)
     expect(screen.queryByText(/sem apuração/)).not.toBeInTheDocument()
   })
 

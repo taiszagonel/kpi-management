@@ -33,7 +33,7 @@ describe('KpisCadastro: edição e referências (CA-16)', () => {
 
     expect(await screen.findByRole('cell', { name: 'Dúvidas total' })).toBeVisible()
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-    expect(colecaoKpis.listar()).toHaveLength(7)
+    expect(colecaoKpis.listar()).toHaveLength(8)
   })
 
   it('CA-06: mantém o realizado ao editar', async () => {

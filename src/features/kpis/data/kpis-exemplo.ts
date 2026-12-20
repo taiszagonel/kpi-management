@@ -38,4 +38,9 @@ export const KPIS_EXEMPLO: Kpi[] = [
     categoria: 'Eficiência', objetivo: 'Elevar a produtividade', unidade: 'un.', polaridade: 'Quanto mais, melhor',
     consolidacao: 'Soma', periodicidade: 'Trimestral', meta: 3, responsavel: 'Taís Zagonel',
   },
+  {
+    ...base, id: 'kpi-8', codigo: 'F-04', nome: 'Participação em eventos externos', descricao: 'Eventos externos dos quais a empresa participou no trimestre.',
+    categoria: 'Resultado', objetivo: 'Crescer com rentabilidade', unidade: 'un.', polaridade: 'Quanto mais, melhor',
+    consolidacao: 'Soma', periodicidade: 'Trimestral', meta: 2, responsavel: 'Taís Zagonel',
+  },
 ]
