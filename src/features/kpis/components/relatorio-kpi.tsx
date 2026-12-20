@@ -25,7 +25,7 @@ export function RelatorioKpi({ id }: { id: string }) {
   if (!kpi) return <KpiNaoEncontrado />
   return (
     <>
-      <CabecalhoPagina secao={`KPI ${kpi.codigo}`} titulo={kpi.nome} descricao={kpi.descricao} acoes={acoes} />
+      <CabecalhoPagina secao={`KPI ${kpi.codigo}`} titulo={kpi.nome} descricao={kpi.descricao} acoes={acoes} disposicao="empilhada" />
       <ConteudoPagina sobreposto>
         <div className="space-y-4">
           <ResumoKpi kpi={kpi} />

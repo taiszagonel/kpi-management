@@ -18,6 +18,19 @@ export function SecaoCabecalhoPagina() {
           </Cartao>
         </ConteudoPagina>
       </div>
+      <p className="text-corpo text-muted-foreground mt-6 mb-4">
+        Com <code>disposicao="empilhada"</code>, o título ocupa toda a largura e, abaixo dele, a descrição fica à esquerda e as ações à direita (usada no relatório de um KPI).
+      </p>
+      <div className="@container rounded-painel overflow-hidden border">
+        <CabecalhoPagina
+          secao="KPI E-01"
+          titulo="Dúvidas respondidas"
+          descricao="Quantidade de dúvidas respondidas no período."
+          nivelTitulo={3}
+          acoes={<Botao>Exportar PDF</Botao>}
+          disposicao="empilhada"
+        />
+      </div>
     </Secao>
   )
 }

@@ -22,3 +22,11 @@ it('CA-02: usa o nível de título pedido, para não repetir o h1 da página', (
   expect(screen.getByRole('heading', { level: 3, name: 'KPIs' })).toBeVisible()
   expect(screen.queryByRole('heading', { level: 1 })).not.toBeInTheDocument()
 })
+
+it('CA-02.01: na disposição empilhada, mostra título, descrição e ações', () => {
+  render(<CabecalhoPagina secao="KPI E-01" titulo="Dúvidas" descricao="Descrição." acoes={<button>Exportar PDF</button>} disposicao="empilhada" />)
+
+  const cabecalho = screen.getByRole('heading', { level: 1, name: 'Dúvidas' }).closest('header')
+  expect(cabecalho).toHaveTextContent('Descrição.')
+  expect(cabecalho).toContainElement(screen.getByRole('button', { name: 'Exportar PDF' }))
+})
