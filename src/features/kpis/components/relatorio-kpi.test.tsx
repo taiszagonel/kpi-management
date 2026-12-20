@@ -38,8 +38,8 @@ describe('RelatorioKpi', () => {
     renderizar()
     const resumo = secao('Realizado')
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Receita líquida' })).toBeVisible()
-    ;['R$ 1.000.000', 'de R$ 1.200.000 de meta', '83%', 'R$ 200.000', 'abaixo da meta', 'Quanto mais, melhor', 'Ativo'].forEach((texto) => expect(within(resumo).getByText(texto)).toBeVisible())
+    expect(screen.getByRole('heading', { level: 1, name: 'Dúvidas respondidas' })).toBeVisible()
+    ;['100 un.', 'de 120 un. de meta', '83%', '20 un.', 'abaixo da meta', 'Quanto mais, melhor', 'Ativo'].forEach((texto) => expect(within(resumo).getByText(texto)).toBeVisible())
     ;['Identificação', 'Medição', 'Gestão', 'Relações'].forEach((bloco) => expect(within(secao('Ficha do KPI')).getByRole('heading', { name: bloco })).toBeVisible())
   })
 
@@ -51,8 +51,8 @@ describe('RelatorioKpi', () => {
   })
 
   it('CA-06: mostra — sem apuração em quanto menos, melhor', () => {
-    colecaoKpis.atualizar('kpi-5', { realizado: 0 })
-    renderizar('kpi-5')
+    colecaoKpis.atualizar('kpi-2', { realizado: 0 })
+    renderizar('kpi-2')
 
     expect(within(secao('Realizado')).getByText('—')).toBeVisible()
   })
@@ -61,14 +61,14 @@ describe('RelatorioKpi', () => {
     renderizar()
     expect(screen.getAllByText('Nenhum ajuste registrado ainda.')).toHaveLength(2)
 
-    await ajustar('Incrementar', '200000,5')
-    expect(normal(within(secao('Realizado')).getByText('Realizado').nextSibling?.textContent ?? '')).toBe('R$ 1.200.000,5')
+    await ajustar('Incrementar', '20,5')
+    expect(normal(within(secao('Realizado')).getByText('Realizado').nextSibling?.textContent ?? '')).toBe('120,5 un.')
     expect(within(secao('Realizado')).getByText('100%')).toBeVisible()
     await ajustar('Decrementar', '0,5')
 
     const linhas = within(secao('Histórico de ajustes')).getAllByRole('row')
     expect(linhas).toHaveLength(3)
-    expect(linhas[1]).toHaveTextContent('R$ 1.200.000,5R$ -0,5R$ 1.200.000')
+    expect(linhas[1]).toHaveTextContent('120,5 un.-0,5 un.120 un.')
     expect(linhas[2]).toHaveTextContent('12/2026')
     expect(within(secao('Evolução do realizado')).getByRole('table')).toBeInTheDocument()
   })
@@ -80,7 +80,7 @@ describe('RelatorioKpi', () => {
     expect(linhas).toHaveLength(3)
     expect(linhas[1]).toHaveTextContent('Início')
     expect(linhas[2]).toHaveTextContent('Atual')
-    expect(linhas[2]).toHaveTextContent(/1\.000\.000/)
+    expect(linhas[2]).toHaveTextContent(/100/)
   })
 
   it('mantém a evolução vazia sem ajustes quando o realizado é zero', () => {
@@ -96,7 +96,7 @@ describe('RelatorioKpi', () => {
     await ajustar('Incrementar', '0')
 
     expect(await screen.findByText('Realizado do mês deve ser um número maior que zero')).toBeVisible()
-    expect(colecaoKpis.listar()[0].realizado).toBe(1000000)
+    expect(colecaoKpis.listar()[0].realizado).toBe(100)
     expect(colecaoLancamentos.listar()).toHaveLength(0)
   })
 

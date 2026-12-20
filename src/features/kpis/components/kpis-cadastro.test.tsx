@@ -23,9 +23,9 @@ describe('KpisCadastro', () => {
   })
 
   it('lista os KPIs de exemplo com código, categoria, periodicidade, meta, responsável e status', () => {
-    const linha = within(screen.getByRole('table', { name: 'KPIs' })).getByRole('row', { name: /F-01/ })
+    const linha = within(screen.getByRole('table', { name: 'KPIs' })).getByRole('row', { name: /E-01/ })
 
-    ;['Receita líquida', 'Resultado', 'Mensal', '1.200.000', 'Ana Souza', 'Ativo'].forEach((texto) => expect(within(linha).getByText(texto)).toBeVisible())
+    ;['Dúvidas respondidas', 'Eficiência', 'Mensal', '120', 'Taís Zagonel', 'Ativo'].forEach((texto) => expect(within(linha).getByText(texto)).toBeVisible())
   })
 
   it('CA-01: a gaveta mostra os quatro blocos com seus campos', async () => {
@@ -77,11 +77,11 @@ describe('KpisCadastro', () => {
 
   it('CA-05: código repetido mostra o erro e não inclui', async () => {
     await abrirNovoKpi()
-    await preencherKpi('F-01')
+    await preencherKpi('E-01')
     await salvarKpi()
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Código já cadastrado')
-    expect(colecaoKpis.listar().filter((kpi) => kpi.codigo === 'F-01')).toHaveLength(1)
+    expect(colecaoKpis.listar().filter((kpi) => kpi.codigo === 'E-01')).toHaveLength(1)
   })
 
   it('CA-06: cancelar descarta o que foi digitado', async () => {
@@ -106,11 +106,11 @@ describe('KpisCadastro', () => {
     await abrirNovoKpi()
     await preencherKpi('F-10')
     await userEvent.click(screen.getByRole('button', { name: 'KPIs relacionados' }))
-    await userEvent.click(await screen.findByRole('checkbox', { name: 'F-02 — Margem bruta' }))
+    await userEvent.click(await screen.findByRole('checkbox', { name: 'E-02 — Tempo médio de resolução de dúvidas' }))
     await userEvent.keyboard('{Escape}')
     await salvarKpi()
 
     await screen.findByRole('row', { name: /F-10/ })
-    expect(colecaoKpis.listar().find((kpi) => kpi.codigo === 'F-10')?.relacionados).toEqual(['F-02'])
+    expect(colecaoKpis.listar().find((kpi) => kpi.codigo === 'F-10')?.relacionados).toEqual(['E-02'])
   })
 })

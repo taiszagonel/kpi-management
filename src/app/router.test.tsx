@@ -50,8 +50,8 @@ describe('rotas', () => {
   it('CA-10: abre o relatório do KPI com "<código> — <nome>" na aba', async () => {
     abrir('/kpis/kpi-1')
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Receita líquida' })).toBeVisible()
-    await waitFor(() => expect(document.title).toBe('F-01 — Receita líquida | FI KPI'))
+    expect(await screen.findByRole('heading', { level: 1, name: 'Dúvidas respondidas' })).toBeVisible()
+    await waitFor(() => expect(document.title).toBe('E-01 — Dúvidas respondidas | FI KPI'))
   })
 
   it('CA-09: título da aba para KPI inexistente', async () => {

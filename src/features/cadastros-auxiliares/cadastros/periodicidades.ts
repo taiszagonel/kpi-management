@@ -5,5 +5,5 @@ export const cadastroPeriodicidades = criarCadastroAuxiliar({
   tituloLista: 'Periodicidades',
   tituloGaveta: 'Nova periodicidade',
   nomeItem: 'periodicidade',
-  exemplos: ['Mensal', 'Trimestral', 'Anual'],
+  exemplos: ['Mensal', 'Trimestral', 'Semestral', 'Anual'],
 })

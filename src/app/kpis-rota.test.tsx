@@ -15,6 +15,6 @@ it('/cadastros/kpis mostra o cabeçalho e a listagem de KPIs', async () => {
   )
 
   expect(await screen.findByRole('heading', { level: 1, name: 'KPIs' })).toBeVisible()
-  expect(await screen.findByRole('cell', { name: 'Receita líquida' })).toBeVisible()
+  expect(await screen.findByRole('cell', { name: 'Dúvidas respondidas' })).toBeVisible()
   expect(screen.getByRole('button', { name: 'Novo cadastro' })).toBeVisible()
 })

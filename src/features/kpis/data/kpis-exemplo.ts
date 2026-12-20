@@ -1,36 +1,41 @@
 import type { Kpi } from '../types/kpi'
 
-const base = { versao: '1', defasagem: undefined, relacionados: [] as string[], vigencia: '2026-01-01' }
+const base = { versao: '1', defasagem: undefined, relacionados: [] as string[], vigencia: '2026-01-01', status: 'Ativo' as const, realizado: 0 }
 
 export const KPIS_EXEMPLO: Kpi[] = [
   {
-    ...base, id: 'kpi-1', codigo: 'F-01', nome: 'Receita líquida', descricao: 'Receita após deduções e impostos.',
-    categoria: 'Resultado', objetivo: 'Crescer com rentabilidade', unidade: 'R$', polaridade: 'Quanto mais, melhor',
-    consolidacao: 'Soma', periodicidade: 'Mensal', meta: 1200000, realizado: 0, responsavel: 'Ana Souza', status: 'Ativo',
-  },
-  {
-    ...base, id: 'kpi-2', codigo: 'F-02', nome: 'Margem bruta', descricao: 'Percentual da receita que sobra após o custo direto.',
-    categoria: 'Resultado', objetivo: 'Crescer com rentabilidade', unidade: '%', polaridade: 'Quanto mais, melhor',
-    consolidacao: 'Média', periodicidade: 'Trimestral', meta: 42.5, realizado: 0, responsavel: 'Ana Souza', status: 'Ativo', relacionados: ['F-01'],
-  },
-  {
-    ...base, id: 'kpi-3', codigo: 'E-01', nome: 'Chamados resolvidos', descricao: 'Quantidade de chamados encerrados no período.',
+    ...base, id: 'kpi-1', codigo: 'E-01', nome: 'Dúvidas respondidas', descricao: 'Quantidade de dúvidas respondidas no período.',
     categoria: 'Eficiência', objetivo: 'Elevar a produtividade', unidade: 'un.', polaridade: 'Quanto mais, melhor',
-    consolidacao: 'Soma', periodicidade: 'Mensal', meta: 850, realizado: 0, defasagem: 1, responsavel: 'Bruno Alves', status: 'Stand-by',
+    consolidacao: 'Soma', periodicidade: 'Mensal', meta: 120, defasagem: 1, responsavel: 'Taís Zagonel',
   },
   {
-    ...base, id: 'kpi-4', codigo: 'Q-01', nome: 'Taxa de retrabalho', descricao: 'Percentual de entregas refeitas por falha.',
-    categoria: 'Qualidade', objetivo: 'Entregar com excelência', unidade: '%', polaridade: 'Quanto menos, melhor',
-    consolidacao: 'Último valor', periodicidade: 'Anual', meta: 3, realizado: 0, responsavel: 'Carla Dias', status: 'Inativo',
+    ...base, id: 'kpi-2', codigo: 'E-02', nome: 'Tempo médio de resolução de dúvidas', descricao: 'Dias até a resolução de cada dúvida.',
+    categoria: 'Eficiência', objetivo: 'Elevar a produtividade', unidade: 'dias', polaridade: 'Quanto menos, melhor',
+    consolidacao: 'Média', periodicidade: 'Mensal', meta: 2, responsavel: 'Taís Zagonel',
   },
   {
-    ...base, id: 'kpi-5', codigo: 'E-02', nome: 'Tempo médio de atendimento', descricao: 'Horas até a primeira resposta ao cliente.',
-    categoria: 'Eficiência', objetivo: 'Elevar a produtividade', unidade: 'un.', polaridade: 'Quanto menos, melhor',
-    consolidacao: 'Média', periodicidade: 'Mensal', meta: 24, realizado: 0, responsavel: 'Bruno Alves', status: 'Ativo',
-  },
-  {
-    ...base, id: 'kpi-6', codigo: 'Q-02', nome: 'Satisfação do cliente', descricao: 'Percentual de clientes satisfeitos na pesquisa anual.',
+    ...base, id: 'kpi-3', codigo: 'Q-01', nome: 'Satisfação do cliente', descricao: 'Percentual de clientes satisfeitos na pesquisa anual.',
     categoria: 'Qualidade', objetivo: 'Entregar com excelência', unidade: '%', polaridade: 'Quanto mais, melhor',
-    consolidacao: 'Último valor', periodicidade: 'Anual', meta: 90, realizado: 0, responsavel: 'Carla Dias', status: 'Ativo',
+    consolidacao: 'Último valor', periodicidade: 'Semestral', meta: 90, responsavel: 'Taís Zagonel',
+  },
+  {
+    ...base, id: 'kpi-4', codigo: 'F-01', nome: 'Reuniões estratégicas com a equipe de vendas', descricao: 'Reuniões estratégicas realizadas com a equipe de vendas.',
+    categoria: 'Resultado', objetivo: 'Crescer com rentabilidade', unidade: 'un.', polaridade: 'Quanto mais, melhor',
+    consolidacao: 'Soma', periodicidade: 'Mensal', meta: 4, responsavel: 'Taís Zagonel',
+  },
+  {
+    ...base, id: 'kpi-5', codigo: 'F-02', nome: 'Reuniões estratégicas com a equipe de consultoria', descricao: 'Reuniões estratégicas realizadas com a equipe de consultoria.',
+    categoria: 'Resultado', objetivo: 'Crescer com rentabilidade', unidade: 'un.', polaridade: 'Quanto mais, melhor',
+    consolidacao: 'Soma', periodicidade: 'Mensal', meta: 4, responsavel: 'Taís Zagonel', relacionados: ['F-01'],
+  },
+  {
+    ...base, id: 'kpi-6', codigo: 'F-03', nome: 'Apoio com contatos institucionais', descricao: 'Apoios obtidos junto a contatos institucionais.',
+    categoria: 'Resultado', objetivo: 'Crescer com rentabilidade', unidade: 'un.', polaridade: 'Quanto mais, melhor',
+    consolidacao: 'Soma', periodicidade: 'Mensal', meta: 6, responsavel: 'Taís Zagonel',
+  },
+  {
+    ...base, id: 'kpi-7', codigo: 'E-03', nome: 'Volume de treinamentos', descricao: 'Treinamentos realizados no período.',
+    categoria: 'Eficiência', objetivo: 'Elevar a produtividade', unidade: 'un.', polaridade: 'Quanto mais, melhor',
+    consolidacao: 'Soma', periodicidade: 'Trimestral', meta: 3, responsavel: 'Taís Zagonel',
   },
 ]

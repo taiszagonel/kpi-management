@@ -5,5 +5,5 @@ export const cadastroUnidades = criarCadastroAuxiliar({
   tituloLista: 'Unidades de medida',
   tituloGaveta: 'Nova unidade de medida',
   nomeItem: 'unidade de medida',
-  exemplos: ['%', 'R$', 'un.'],
+  exemplos: ['%', 'R$', 'un.', 'dias'],
 })

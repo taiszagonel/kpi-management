@@ -61,7 +61,7 @@ describe('RelatorioKpi: competência', () => {
 
     const card = secao('Realizado por competência')
     const rotulos = linhas('Realizado por competência').map((linha) => linha.textContent)
-    expect(rotulos).toEqual(['11/2026R$ 10', '12/2026R$ 80'])
+    expect(rotulos).toEqual(['11/202610 un.', '12/202680 un.'])
     expect(card.compareDocumentPosition(secao('Evolução do realizado')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
@@ -69,12 +69,12 @@ describe('RelatorioKpi: competência', () => {
     await registrar('Incrementar', '100')
     await registrar('Incrementar', '30', '11/2026')
     const card = within(secao('Realizado por competência'))
-    expect(card.getByRole('button', { name: 'dez/26, R$ 100' })).toHaveAttribute('aria-pressed', 'true')
-    expect(card.getByText('em relação a nov/26')).toHaveTextContent('+R$ 70 em relação a nov/26')
+    expect(card.getByRole('button', { name: 'dez/26, 100 un.' })).toHaveAttribute('aria-pressed', 'true')
+    expect(card.getByText('em relação a nov/26')).toHaveTextContent('+70 un. em relação a nov/26')
 
-    await userEvent.click(card.getByRole('button', { name: 'nov/26, R$ 30' }))
+    await userEvent.click(card.getByRole('button', { name: 'nov/26, 30 un.' }))
 
-    expect(card.getByRole('button', { name: 'nov/26, R$ 30' })).toHaveAttribute('aria-pressed', 'true')
+    expect(card.getByRole('button', { name: 'nov/26, 30 un.' })).toHaveAttribute('aria-pressed', 'true')
     expect(card.getByText('Primeira competência com ajuste')).toBeVisible()
     expect(card.queryByText('Soma até este mês')).not.toBeInTheDocument()
   })
@@ -85,9 +85,9 @@ describe('RelatorioKpi: competência', () => {
 
     const card = within(secao('Realizado por competência'))
     expect(card.getByText('Média')).toBeInTheDocument()
-    expect(card.getByText('Total do período').parentElement).toHaveTextContent('R$ 80')
-    expect(card.getByText('Média por competência').parentElement).toHaveTextContent('R$ 40')
-    expect(card.getByText('Maior valor, dez/26').parentElement).toHaveTextContent('R$ 100')
+    expect(card.getByText('Total do período').parentElement).toHaveTextContent('80 un.')
+    expect(card.getByText('Média por competência').parentElement).toHaveTextContent('40 un.')
+    expect(card.getByText('Maior valor, dez/26').parentElement).toHaveTextContent('100 un.')
   })
 
   it('CA-06: a evolução mostra as competências em ordem, mesmo com ajuste retroativo', async () => {
@@ -96,9 +96,9 @@ describe('RelatorioKpi: competência', () => {
 
     const evolucao = linhas('Evolução do realizado')
     expect(evolucao).toHaveLength(3)
-    expect(evolucao[0]).toHaveTextContent(/Início.*1\.000\.000.*1\.200\.000/)
-    expect(evolucao[1]).toHaveTextContent(/10\/2026.*1\.000\.050/)
-    expect(evolucao[2]).toHaveTextContent(/12\/2026.*1\.000\.150/)
+    expect(evolucao[0]).toHaveTextContent(/Início.*100.*120/)
+    expect(evolucao[1]).toHaveTextContent(/10\/2026.*150/)
+    expect(evolucao[2]).toHaveTextContent(/12\/2026.*250/)
   })
 
   it('CA-07: o histórico mostra a competência ao lado de data e hora', async () => {
@@ -123,9 +123,9 @@ describe('RelatorioKpi: quanto menos, melhor', () => {
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(new Date(2026, 11, 20, 10))
     colecaoKpis.reiniciar()
-    colecaoKpis.atualizar('kpi-5', { meta: 5 })
+    colecaoKpis.atualizar('kpi-2', { meta: 5 })
     colecaoLancamentos.reiniciar()
-    render(<MemoryRouter><RelatorioKpi id="kpi-5" /></MemoryRouter>)
+    render(<MemoryRouter><RelatorioKpi id="kpi-2" /></MemoryRouter>)
   })
   afterEach(() => {
     vi.useRealTimers()
@@ -138,7 +138,7 @@ describe('RelatorioKpi: quanto menos, melhor', () => {
     await lancar('9', '10/2026')
 
     expect(within(secao('Realizado')).getByText('120%')).toBeVisible()
-    expect(colecaoKpis.listar().find(({ id }) => id === 'kpi-5')?.realizado).toBe(4)
+    expect(colecaoKpis.listar().find(({ id }) => id === 'kpi-2')?.realizado).toBe(4)
   })
 
   it('CA-03: não mostra o sentido do ajuste e aceita zero', async () => {
