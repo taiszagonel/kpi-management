@@ -1,9 +1,8 @@
 import { Botao, Dica } from '@/components/design-system'
-import { IconeEditar, IconeExcluir, IconeVisualizar } from '@/components/icons'
+import { IconeEditar, IconeExcluir } from '@/components/icons'
 import type { AcaoLinha, ItemAuxiliar } from '../types/cadastro-auxiliar'
 
 const ACOES = [
-  { acao: 'visualizar', rotulo: 'Visualizar', Icone: IconeVisualizar },
   { acao: 'editar', rotulo: 'Editar', Icone: IconeEditar },
   { acao: 'excluir', rotulo: 'Excluir', Icone: IconeExcluir },
 ] as const

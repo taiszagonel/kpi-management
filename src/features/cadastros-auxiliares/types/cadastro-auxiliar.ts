@@ -1,6 +1,6 @@
 import type { ColecaoEmMemoria } from '@/lib/colecao-em-memoria'
 
-export type AcaoLinha = 'visualizar' | 'editar' | 'excluir'
+export type AcaoLinha = 'editar' | 'excluir'
 
 export type ItemAuxiliar = { id: string; texto: string }
 
@@ -9,7 +9,7 @@ export type CadastroAuxiliar = {
   rotuloCampo: 'Nome' | 'Descrição'
   tituloLista: string
   tituloGaveta: string
-  /** Nome do item no singular e minúsculo; compõe os títulos "Visualizar …" e "Editar …". */
+  /** Nome do item no singular e minúsculo; compõe os títulos "Editar …". */
   nomeItem: string
   colecao: ColecaoEmMemoria<ItemAuxiliar>
 }

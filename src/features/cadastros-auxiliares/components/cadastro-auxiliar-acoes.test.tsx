@@ -10,9 +10,10 @@ describe('CadastroAuxiliar: ações de linha (Unidades de medida)', () => {
     render(<CadastroAuxiliar cadastro={cadastroUnidades} titulo="Unidades" descricao="Unidades de medida." />)
   })
 
-  it('CA-08: cada linha tem as ações Visualizar, Editar e Excluir com o nome do item', () => {
-    ;['Visualizar', 'Editar', 'Excluir'].forEach((acao) =>
+  it('CA-08: cada linha tem as ações Editar e Excluir com o nome do item', () => {
+    ;['Editar', 'Excluir'].forEach((acao) =>
       expect(screen.getByRole('button', { name: `${acao} R$` })).toBeVisible())
+    expect(screen.queryByRole('button', { name: 'Visualizar R$' })).not.toBeInTheDocument()
     expect(screen.getByRole('columnheader', { name: 'Ações' })).toBeVisible()
   })
 
@@ -20,16 +21,6 @@ describe('CadastroAuxiliar: ações de linha (Unidades de medida)', () => {
     await userEvent.hover(screen.getByRole('button', { name: 'Editar R$' }))
 
     expect(await screen.findByRole('tooltip')).toHaveTextContent('Editar')
-  })
-
-  it('CA-09: visualizar abre a gaveta somente leitura, sem Salvar', async () => {
-    await userEvent.click(screen.getByRole('button', { name: 'Visualizar R$' }))
-    const dialogo = await screen.findByRole('dialog', { name: 'Visualizar unidade de medida' })
-
-    expect(within(dialogo).getByText('R$')).toBeVisible()
-    expect(within(dialogo).queryByRole('button', { name: 'Salvar' })).not.toBeInTheDocument()
-    await userEvent.click(within(dialogo).getAllByRole('button', { name: 'Fechar' })[1])
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
   it('CA-10: editar abre a gaveta preenchida e salvar atualiza a linha', async () => {

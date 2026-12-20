@@ -2,7 +2,7 @@ import { Botao, Gaveta } from '@/components/design-system'
 import type { CadastroAuxiliar, ItemAuxiliar } from '../types/cadastro-auxiliar'
 import { FormularioCadastroAuxiliar, ID_FORMULARIO_AUXILIAR } from './formulario-cadastro-auxiliar'
 
-export type ModoGaveta = 'novo' | 'visualizar' | 'editar'
+export type ModoGaveta = 'novo' | 'editar'
 
 type Props = {
   cadastro: CadastroAuxiliar
@@ -13,15 +13,8 @@ type Props = {
 }
 
 export function GavetaCadastroAuxiliar({ cadastro, modo, item, aoFechar, aoSalvar }: Props) {
-  const titulos = {
-    novo: cadastro.tituloGaveta,
-    visualizar: `Visualizar ${cadastro.nomeItem}`,
-    editar: `Editar ${cadastro.nomeItem}`,
-  }
-  const somenteLeitura = modo === 'visualizar'
-  const rodape = somenteLeitura ? (
-    <Botao variante="secundario" onClick={aoFechar}>Fechar</Botao>
-  ) : (
+  const titulos = { novo: cadastro.tituloGaveta, editar: `Editar ${cadastro.nomeItem}` }
+  const rodape = (
     <>
       <Botao variante="fantasma" onClick={aoFechar}>Cancelar</Botao>
       <Botao type="submit" form={ID_FORMULARIO_AUXILIAR}>Salvar</Botao>
@@ -29,14 +22,7 @@ export function GavetaCadastroAuxiliar({ cadastro, modo, item, aoFechar, aoSalva
   )
   return (
     <Gaveta aberta={modo !== null} aoMudarAberta={(aberta) => !aberta && aoFechar()} titulo={modo ? titulos[modo] : ''} rodape={rodape}>
-      {somenteLeitura ? (
-        <dl>
-          <dt className="text-rotulo text-muted-foreground">{cadastro.rotuloCampo}</dt>
-          <dd className="text-corpo mt-1">{item?.texto}</dd>
-        </dl>
-      ) : (
-        <FormularioCadastroAuxiliar rotuloCampo={cadastro.rotuloCampo} textoInicial={item?.texto} aoSalvar={aoSalvar} />
-      )}
+      <FormularioCadastroAuxiliar rotuloCampo={cadastro.rotuloCampo} textoInicial={item?.texto} aoSalvar={aoSalvar} />
     </Gaveta>
   )
 }
