@@ -4,6 +4,8 @@ export type Lancamento = {
   kpiId: string
   /** Data e hora do lançamento, em ISO 8601. */
   data: string
+  /** Mês a que o valor se refere, no formato `AAAA-MM`. */
+  competencia: string
   anterior: number
   variacao: number
   novo: number

@@ -46,8 +46,8 @@ describe('KpisCadastro: ações de linha (CA-16)', () => {
   })
 
   it('CA-07: excluir remove os lançamentos do KPI', async () => {
-    registrarMudanca({ kpiId: 'kpi-3', anterior: 0, novo: 1 }, '')
-    registrarMudanca({ kpiId: 'kpi-1', anterior: 0, novo: 1 }, '')
+    registrarMudanca({ kpiId: 'kpi-3', anterior: 0, novo: 1, competencia: '2026-12' }, '')
+    registrarMudanca({ kpiId: 'kpi-1', anterior: 0, novo: 1, competencia: '2026-12' }, '')
     await clicar('Excluir E-01')
     await userEvent.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Excluir' }))
 

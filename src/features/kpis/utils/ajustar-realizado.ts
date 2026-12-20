@@ -9,9 +9,11 @@ export function calcularAjuste(anterior: number, quantidade: number, sentido: Se
   return { variacao, novo: arredondar(anterior + variacao) }
 }
 
-/** Soma ou subtrai `quantidade` do realizado do KPI e registra o lançamento no histórico. */
-export function ajustarRealizado(kpi: Kpi, quantidade: number, sentido: SentidoAjuste, observacao: string) {
+type Ajuste = { quantidade: number; sentido: SentidoAjuste; competencia: string }
+
+/** Soma ou subtrai `quantidade` do realizado do KPI e registra o lançamento da competência no histórico. */
+export function ajustarRealizado(kpi: Kpi, { quantidade, sentido, competencia }: Ajuste) {
   const { novo } = calcularAjuste(kpi.realizado, quantidade, sentido)
   colecaoKpis.atualizar(kpi.id, { realizado: novo })
-  registrarMudanca({ kpiId: kpi.id, anterior: kpi.realizado, novo }, observacao)
+  registrarMudanca({ kpiId: kpi.id, anterior: kpi.realizado, novo, competencia }, '')
 }

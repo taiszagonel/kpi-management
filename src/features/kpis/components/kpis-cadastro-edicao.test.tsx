@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { colecaoKpis } from '../data/colecao-kpis'
 import { aplicarRealizadosExemplo } from '@/testing/realizados-exemplo'
 import { colecaoLancamentos } from '../data/colecao-lancamentos'
@@ -11,7 +11,11 @@ import { salvarKpi } from './preencher-kpi'
 const clicar = (nome: string) => userEvent.click(screen.getByRole('button', { name: nome }))
 
 describe('KpisCadastro: edição e referências (CA-16)', () => {
+  afterEach(() => vi.useRealTimers())
+
   beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(2026, 11, 20, 10))
     colecaoKpis.reiniciar()
     aplicarRealizadosExemplo()
     colecaoLancamentos.reiniciar()
@@ -44,7 +48,7 @@ describe('KpisCadastro: edição e referências (CA-16)', () => {
     expect(colecaoKpis.listar().find((kpi) => kpi.codigo === 'F-01')?.realizado).toBe(900000)
   })
 
-  it('CA-07: mudar o realizado gera lançamento e não mudar não gera', async () => {
+  it('CA-08: mudar o realizado gera lançamento na competência atual e não mudar não gera', async () => {
     await clicar('Editar F-01')
     await salvarKpi()
     await screen.findByRole('cell', { name: 'Receita líquida' })
@@ -57,7 +61,7 @@ describe('KpisCadastro: edição e referências (CA-16)', () => {
     await salvarKpi()
 
     await screen.findByRole('cell', { name: 'Receita líquida' })
-    expect(colecaoLancamentos.listar()).toMatchObject([{ kpiId: 'kpi-1', anterior: 1000000, variacao: -100000, novo: 900000 }])
+    expect(colecaoLancamentos.listar()).toMatchObject([{ kpiId: 'kpi-1', competencia: '2026-12', anterior: 1000000, variacao: -100000, novo: 900000 }])
   })
 
   it('editar aceita manter o próprio código, mas recusa o de outro KPI', async () => {

@@ -3,20 +3,23 @@ import { GraficoArea } from '@/components/design-system/graficos'
 import { useLancamentos } from '../hooks/use-lancamentos'
 import type { Kpi } from '../types/kpi'
 import type { Lancamento } from '../types/lancamento'
-import { formatarDataHora, formatarValorExato } from '../utils/formatar-kpi'
+import { acumuladoPorCompetencia, formatarCompetencia } from '../utils/competencia'
+import { formatarValorExato } from '../utils/formatar-kpi'
 
 function montarPontos(kpi: Kpi, lancamentos: Lancamento[]) {
   if (lancamentos.length > 0) {
+    const inicial = lancamentos[0].anterior
+    const acumulado = acumuladoPorCompetencia(inicial, lancamentos)
     return {
-      categorias: ['Início', ...lancamentos.map(({ data }) => formatarDataHora(data))],
-      realizados: [lancamentos[0].anterior, ...lancamentos.map(({ novo }) => novo)],
+      categorias: ['Início', ...acumulado.map(({ competencia }) => formatarCompetencia(competencia))],
+      realizados: [inicial, ...acumulado.map(({ valor }) => valor)],
     }
   }
   if (kpi.realizado > 0) return { categorias: ['Início', 'Atual'], realizados: [kpi.realizado, kpi.realizado] }
   return { categorias: [] as string[], realizados: [] as number[] }
 }
 
-/** Com ajustes, o gráfico parte do valor anterior ao primeiro; sem ajustes, mostra o realizado atual (se > 0) como linha estável. */
+/** Com ajustes, o gráfico parte do valor anterior ao primeiro e avança por competência; sem ajustes, mostra o realizado atual (se > 0) como linha estável. */
 export function EvolucaoKpi({ kpi }: { kpi: Kpi }) {
   const lancamentos = useLancamentos(kpi.id)
   const { categorias, realizados } = montarPontos(kpi, lancamentos)

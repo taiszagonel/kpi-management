@@ -25,14 +25,14 @@ describe('calcularAjuste', () => {
 describe('ajustarRealizado', () => {
   beforeEach(() => colecaoLancamentos.reiniciar())
 
-  it('CA-04: atualiza o realizado do KPI e grava o lançamento com a observação', () => {
+  it('CA-01: atualiza o realizado do KPI e grava o lançamento com a competência', () => {
     const kpi = colecaoKpis.listar()[0]
 
-    ajustarRealizado(kpi, 100, 'incrementar', 'Fechamento')
+    ajustarRealizado(kpi, { quantidade: 100, sentido: 'incrementar', competencia: '2026-10' })
 
     const [lancamento] = colecaoLancamentos.listar()
     expect(colecaoKpis.listar()[0].realizado).toBe(kpi.realizado + 100)
-    expect(lancamento).toMatchObject({ kpiId: kpi.id, anterior: kpi.realizado, variacao: 100, novo: kpi.realizado + 100, observacao: 'Fechamento' })
+    expect(lancamento).toMatchObject({ kpiId: kpi.id, anterior: kpi.realizado, variacao: 100, novo: kpi.realizado + 100, competencia: '2026-10', observacao: '' })
     expect(Number.isNaN(Date.parse(lancamento.data))).toBe(false)
     colecaoKpis.reiniciar()
   })
@@ -41,7 +41,7 @@ describe('ajustarRealizado', () => {
     const kpi = criarKpiTeste({ status: 'Inativo', realizado: 1 })
     colecaoKpis.adicionar(kpi)
 
-    ajustarRealizado(kpi, 3, 'decrementar', '')
+    ajustarRealizado(kpi, { quantidade: 3, sentido: 'decrementar', competencia: '2026-12' })
 
     expect(colecaoKpis.listar().find(({ id }) => id === kpi.id)?.realizado).toBe(-2)
     colecaoKpis.reiniciar()

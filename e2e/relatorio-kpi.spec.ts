@@ -5,7 +5,7 @@ const RELATORIO = '/kpis/kpi-1'
 test('CA-06: o ajuste aparece no dashboard', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('link', { name: /Receita líquida/ }).click()
-  await page.getByRole('textbox', { name: 'Quantidade' }).fill('200000')
+  await page.getByRole('textbox', { name: 'Realizado do mês' }).fill('1200000')
   await page.getByRole('button', { name: 'Registrar ajuste' }).click()
   await expect(page.getByRole('heading', { name: 'Histórico de ajustes' })).toBeVisible()
 
@@ -23,7 +23,7 @@ test('CA-08: a impressão oculta menu e controles', async ({ page }) => {
   await expect(page.getByRole('complementary')).toBeHidden()
   await expect(page.getByTestId('marca-dagua')).toBeHidden()
   await expect(page.getByRole('button', { name: 'Exportar PDF' })).toBeHidden()
-  await expect(page.getByRole('textbox', { name: 'Quantidade' })).toBeHidden()
+  await expect(page.getByRole('textbox', { name: 'Realizado do mês' })).toBeHidden()
   await expect(page.getByRole('heading', { name: 'Realizado', exact: true })).toBeVisible()
 })
 

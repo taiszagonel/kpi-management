@@ -10,6 +10,7 @@ import { FichaKpi } from './ficha-kpi'
 import { HistoricoKpi } from './historico-kpi'
 import { KpiNaoEncontrado } from './kpi-nao-encontrado'
 import { LinkBotao } from './link-botao'
+import { RealizadoMensalKpi } from './realizado-mensal-kpi'
 import { ResumoKpi } from './resumo-kpi'
 
 const acoes = (
@@ -29,6 +30,7 @@ export function RelatorioKpi({ id }: { id: string }) {
         <div className="space-y-4">
           <ResumoKpi kpi={kpi} />
           <AjusteRealizado kpi={kpi} />
+          <RealizadoMensalKpi kpi={kpi} />
           <EvolucaoKpi kpi={kpi} />
           <HistoricoKpi kpi={kpi} />
           <FichaKpi kpi={kpi} />
