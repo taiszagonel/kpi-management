@@ -3,14 +3,14 @@ import { AppShell } from '@/components/layouts/app-shell'
 import { paths } from '@/config/paths'
 import { sair } from '@/features/autenticacao'
 
-export function RootRoute({ exibirDesignSystem }: { exibirDesignSystem: boolean }) {
+export function RootRoute() {
   const navegar = useNavigate()
   const aoSair = () => {
     sair()
     navegar(paths.login, { replace: true })
   }
   return (
-    <AppShell exibirDesignSystem={exibirDesignSystem} aoSair={aoSair}>
+    <AppShell aoSair={aoSair}>
       <Outlet />
     </AppShell>
   )

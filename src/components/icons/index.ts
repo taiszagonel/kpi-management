@@ -34,7 +34,6 @@ export {
   MessageSquare as IconeMensagem,
   MessageSquareText as IconeInsight,
   Moon as IconeTemaEscuro,
-  Palette as IconeDesignSystem,
   PanelLeftClose as IconeRecolherBarra,
   PanelLeftOpen as IconeExpandirBarra,
   Ruler as IconeUnidades,

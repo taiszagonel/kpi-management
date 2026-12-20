@@ -5,11 +5,11 @@ import { GavetaNavegacao } from './barra-lateral/gaveta-navegacao'
 import { useBarraRecolhida } from './barra-lateral/use-barra-recolhida'
 import { criarItensMenu } from './nav-config'
 
-type PropsAppShell = { children: ReactNode; exibirDesignSystem?: boolean; aoSair?: () => void }
+type PropsAppShell = { children: ReactNode; aoSair?: () => void }
 
-export function AppShell({ children, exibirDesignSystem = false, aoSair }: PropsAppShell) {
+export function AppShell({ children, aoSair }: PropsAppShell) {
   const [recolhida, alternar] = useBarraRecolhida()
-  const itens = criarItensMenu({ exibirDesignSystem })
+  const itens = criarItensMenu()
   return (
     <div className="min-h-dvh md:flex">
       <aside className="sticky top-0 hidden h-dvh shrink-0 md:block print:hidden">

@@ -9,7 +9,7 @@ export function criarRotas(opcoes: OpcoesRotas): RouteObject[] {
   return [
     {
       loader: exigirSessao,
-      element: <RootRoute exibirDesignSystem={opcoes.exibirDesignSystem} />,
+      element: <RootRoute />,
       errorElement: <ErroRota />,
       children: criarRotasProtegidas(opcoes),
     },

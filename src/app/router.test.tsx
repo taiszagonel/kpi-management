@@ -81,17 +81,11 @@ describe('rotas', () => {
     expect(await screen.findByRole('heading', { name: 'Página não encontrada' })).toBeVisible()
   })
 
-  it('CA-03.06: não mostra o design system no menu em produção', async () => {
-    abrir(paths.inicio, false)
+  it('CA-03.06: não mostra o design system no menu, nem fora de produção', async () => {
+    abrir(paths.inicio)
 
     expect(await screen.findByRole('link', { name: 'Dashboard' })).toBeVisible()
     expect(screen.queryByRole('link', { name: 'Design system' })).not.toBeInTheDocument()
-  })
-
-  it('mostra o design system no menu fora de produção', async () => {
-    abrir(paths.inicio)
-
-    expect(await screen.findByRole('link', { name: 'Design system' })).toBeVisible()
   })
 
   it('CA-03: não oferece a tela de polaridades', async () => {
