@@ -21,6 +21,15 @@ const rotaDesignSystem: RouteObject = {
   },
 }
 
+const rotaSandboxRealizado: RouteObject = {
+  path: paths.sandboxRealizado,
+  HydrateFallback: () => null,
+  lazy: async () => {
+    const { SandboxRealizadoRoute } = await import('./routes/sandbox-realizado')
+    return { Component: SandboxRealizadoRoute }
+  },
+}
+
 const rotaKpi: RouteObject = {
   path: paths.kpi,
   HydrateFallback: () => null,
@@ -43,7 +52,7 @@ export function criarRotasPublicas({ exibirDesignSystem }: OpcoesRotas): RouteOb
     { path: paths.categorias, element: <CategoriasRoute /> },
     { path: paths.polaridades, element: <PolaridadesRoute /> },
     { path: paths.metodosConsolidacao, element: <MetodosConsolidacaoRoute /> },
-    ...(exibirDesignSystem ? [rotaDesignSystem] : []),
+    ...(exibirDesignSystem ? [rotaDesignSystem, rotaSandboxRealizado] : []),
     { path: '*', element: <NaoEncontradaRoute /> },
   ]
 }

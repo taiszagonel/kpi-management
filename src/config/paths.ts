@@ -1,6 +1,7 @@
 export const paths = {
   inicio: '/',
   designSystem: '/design-system',
+  sandboxRealizado: '/sandbox/realizado-competencia',
   login: '/login',
   kpis: '/cadastros/kpis',
   kpi: '/kpis/:id',

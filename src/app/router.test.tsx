@@ -20,6 +20,7 @@ describe('rotas', () => {
   it.each([
     [paths.inicio, 'Dashboard'],
     [paths.designSystem, 'Design system'],
+    [paths.sandboxRealizado, 'Realizado por competência'],
     [paths.kpis, 'KPIs'],
     [paths.unidades, 'Unidades'],
     [paths.periodicidades, 'Periodicidades'],
@@ -72,6 +73,12 @@ describe('rotas', () => {
 
   it('não expõe o design system em produção', async () => {
     abrir(paths.designSystem, false)
+
+    expect(await screen.findByRole('heading', { name: 'Página não encontrada' })).toBeVisible()
+  })
+
+  it('não expõe a sandbox em produção', async () => {
+    abrir(paths.sandboxRealizado, false)
 
     expect(await screen.findByRole('heading', { name: 'Página não encontrada' })).toBeVisible()
   })
