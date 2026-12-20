@@ -25,7 +25,6 @@ describe('rotas', () => {
     [paths.unidades, 'Unidades'],
     [paths.periodicidades, 'Periodicidades'],
     [paths.categorias, 'Categorias'],
-    [paths.polaridades, 'Polaridades'],
     ['/endereco-inexistente', 'Página não encontrada'],
   ])('mostra em %s o título %s na página e na aba', async (endereco, titulo) => {
     abrir(endereco)
@@ -40,7 +39,6 @@ describe('rotas', () => {
     [paths.unidades, 'Unidades', 'Unidades de medida usadas para registrar e exibir os KPIs.'],
     [paths.periodicidades, 'Periodicidades', 'Frequência com que cada KPI é medido e consolidado.'],
     [paths.categorias, 'Categorias', 'Agrupamentos usados para classificar os KPIs.'],
-    [paths.polaridades, 'Polaridades', 'Sentido em que o resultado de cada KPI é considerado melhor.'],
   ])('CA-01: mostra em %s (%s) a descrição e a seção no cabeçalho', async (endereco, titulo, descricao, secao = 'Cadastros') => {
     abrir(endereco)
 
@@ -96,7 +94,19 @@ describe('rotas', () => {
     expect(await screen.findByRole('link', { name: 'Design system' })).toBeVisible()
   })
 
-  it('leva do grupo Cadastros do menu às páginas de KPIs, unidades, periodicidades, categorias e polaridades', async () => {
+  it('CA-03: não oferece a tela de polaridades', async () => {
+    abrir(paths.inicio)
+    await userEvent.click(await screen.findByRole('button', { name: 'Cadastros' }))
+    expect(screen.queryByRole('link', { name: 'Polaridades' })).not.toBeInTheDocument()
+  })
+
+  it('CA-03: o endereço de polaridades abre a página não encontrada', async () => {
+    abrir('/cadastros/polaridades')
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Página não encontrada' })).toBeVisible()
+  })
+
+  it('leva do grupo Cadastros do menu às páginas de KPIs, unidades, periodicidades e categorias', async () => {
     abrir(paths.inicio)
 
     await userEvent.click(await screen.findByRole('button', { name: 'Cadastros' }))
@@ -111,8 +121,5 @@ describe('rotas', () => {
 
     await userEvent.click(screen.getByRole('link', { name: 'Categorias' }))
     expect(await screen.findByRole('heading', { level: 1, name: 'Categorias' })).toBeVisible()
-
-    await userEvent.click(screen.getByRole('link', { name: 'Polaridades' }))
-    expect(await screen.findByRole('heading', { level: 1, name: 'Polaridades' })).toBeVisible()
   })
 })

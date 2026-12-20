@@ -2,7 +2,7 @@ import { expect, it } from 'vitest'
 import { VALORES_INICIAIS_KPI } from '../schemas/kpi-schema'
 import { criarKpi } from './criar-kpi'
 
-const valores = { ...VALORES_INICIAIS_KPI, codigo: ' F-20 ', meta: '12,5', realizado: '10,5' }
+const valores = { ...VALORES_INICIAIS_KPI, polaridade: 'Quanto mais, melhor' as const, codigo: ' F-20 ', meta: '12,5', realizado: '10,5' }
 
 it('converte meta e defasagem para número e fixa a versão "1"', () => {
   const kpi = criarKpi({ ...valores, defasagem: '2' })

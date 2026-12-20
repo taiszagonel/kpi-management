@@ -9,7 +9,7 @@ const SALDOS = [
 
 describe('resumo por competência (D-15)', () => {
   it('calcula total, média e a competência de maior valor', () => {
-    expect(resumirSaldos(SALDOS)).toEqual({ total: 150, media: 50, maior: SALDOS[0] })
+    expect(resumirSaldos(SALDOS)).toEqual({ total: 150, media: 50, maior: SALDOS[0], menor: SALDOS[1] })
   })
 
   it('soma decimais sem resíduo de ponto flutuante', () => {

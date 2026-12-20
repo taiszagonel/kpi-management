@@ -27,6 +27,12 @@ describe('criarKpiSchema', () => {
     expect(mensagens(validos)).toEqual([])
   })
 
+  it('CA-01: aceita só as duas polaridades', () => {
+    expect(mensagens({ ...validos, polaridade: 'Quanto menos, melhor' })).toEqual([])
+    expect(mensagens({ ...validos, polaridade: undefined })).toEqual(['polaridade: Polaridade é obrigatória'])
+    expect(mensagens({ ...validos, polaridade: 'Outra' })).toHaveLength(1)
+  })
+
   it('CA-03: exige meta numérica', () => {
     expect(mensagens({ ...validos, meta: '' })).toContain('meta: Meta é obrigatória')
     expect(mensagens({ ...validos, meta: 'abc' })).toContain('meta: Meta deve ser um número')

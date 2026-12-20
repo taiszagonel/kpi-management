@@ -54,6 +54,13 @@ describe('KpisCadastro', () => {
     expect(await screen.findAllByRole('option')).toHaveLength(3)
   })
 
+  it('CA-02: oferece só as duas polaridades', async () => {
+    await abrirNovoKpi()
+    await userEvent.click(screen.getByRole('combobox', { name: 'Polaridade' }))
+
+    expect((await screen.findAllByRole('option')).map((opcao) => opcao.textContent)).toEqual(['Quanto mais, melhor', 'Quanto menos, melhor'])
+  })
+
   it('CA-04: salvar vazio mostra os erros; válido fecha a gaveta e inclui a linha', async () => {
     await abrirNovoKpi()
     await salvarKpi()

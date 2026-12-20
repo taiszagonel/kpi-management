@@ -41,14 +41,6 @@ describe('cadastros auxiliares', () => {
     expect(await screen.findByRole('dialog', { name: 'Nova categoria' })).toBeVisible()
   })
 
-  it('CA-07: Polaridades lista os exemplos e abre o formulário em gaveta', async () => {
-    abrir(paths.polaridades)
-
-    expect(await screen.findByRole('cell', { name: 'Quanto mais, melhor' })).toBeVisible()
-    await userEvent.click(screen.getByRole('button', { name: 'Novo cadastro' }))
-    expect(await screen.findByRole('dialog', { name: 'Nova polaridade' })).toBeVisible()
-  })
-
   it('CA-07: Métodos de consolidação lista os exemplos, abre a gaveta e aparece no menu', async () => {
     abrir(paths.metodosConsolidacao)
 

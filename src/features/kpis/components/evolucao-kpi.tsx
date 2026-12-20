@@ -3,10 +3,17 @@ import { GraficoArea } from '@/components/design-system/graficos'
 import { useLancamentos } from '../hooks/use-lancamentos'
 import type { Kpi } from '../types/kpi'
 import type { Lancamento } from '../types/lancamento'
-import { acumuladoPorCompetencia, formatarCompetencia } from '../utils/competencia'
+import { acumuladoPorCompetencia, formatarCompetencia, saldosPorCompetencia } from '../utils/competencia'
 import { formatarValorExato } from '../utils/formatar-kpi'
+import { ehMenorMelhor } from '../utils/polaridade'
+
+function montarPontosPorCompetencia(lancamentos: Lancamento[]) {
+  const saldos = saldosPorCompetencia(lancamentos)
+  return { categorias: saldos.map(({ competencia }) => formatarCompetencia(competencia)), realizados: saldos.map(({ valor }) => valor) }
+}
 
 function montarPontos(kpi: Kpi, lancamentos: Lancamento[]) {
+  if (lancamentos.length > 0 && ehMenorMelhor(kpi.polaridade)) return montarPontosPorCompetencia(lancamentos)
   if (lancamentos.length > 0) {
     const inicial = lancamentos[0].anterior
     const acumulado = acumuladoPorCompetencia(inicial, lancamentos)

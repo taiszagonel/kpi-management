@@ -11,7 +11,7 @@ export function CampoSelecaoFormulario({ nome, rotulo, opcoes }: PropsCampo) {
       control={control}
       name={nome}
       render={({ field }) => (
-        <CampoSelecao rotulo={rotulo} opcoes={opcoes} valor={String(field.value)} aoMudar={field.onChange} orientacao="Selecione" erro={formState.errors[nome]?.message} />
+        <CampoSelecao rotulo={rotulo} opcoes={opcoes} valor={String(field.value ?? '')} aoMudar={field.onChange} orientacao="Selecione" erro={formState.errors[nome]?.message} />
       )}
     />
   )

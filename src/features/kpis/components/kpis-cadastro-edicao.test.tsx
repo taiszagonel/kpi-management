@@ -64,6 +64,31 @@ describe('KpisCadastro: edição e referências (CA-16)', () => {
     expect(colecaoLancamentos.listar()).toMatchObject([{ kpiId: 'kpi-1', competencia: '2026-12', anterior: 1000000, variacao: -100000, novo: 900000 }])
   })
 
+  it('CA-05: editar o realizado substitui o mês atual em quanto menos, melhor', async () => {
+    await clicar('Editar E-02')
+    const realizado = await screen.findByRole('spinbutton', { name: 'Realizado' })
+    await userEvent.clear(realizado)
+    await userEvent.type(realizado, '20')
+    await salvarKpi()
+    await screen.findByRole('cell', { name: 'Tempo médio de atendimento' })
+
+    expect(colecaoKpis.listar().find((kpi) => kpi.codigo === 'E-02')?.realizado).toBe(20)
+    expect(colecaoLancamentos.listar()).toMatchObject([{ kpiId: 'kpi-5', competencia: '2026-12', anterior: 0, novo: 20 }])
+  })
+
+  it('CA-05: trocar a polaridade recalcula o realizado pelos lançamentos', async () => {
+    colecaoLancamentos.adicionar({ id: 'a', kpiId: 'kpi-1', data: '2026-11-01T10:00:00Z', competencia: '2026-11', anterior: 1000000, variacao: 50, novo: 1000050, observacao: '' })
+    colecaoLancamentos.adicionar({ id: 'b', kpiId: 'kpi-1', data: '2026-12-01T10:00:00Z', competencia: '2026-12', anterior: 1000050, variacao: 7, novo: 1000057, observacao: '' })
+    await clicar('Editar F-01')
+    await userEvent.click(await screen.findByRole('combobox', { name: 'Polaridade' }))
+    await userEvent.click(await screen.findByRole('option', { name: 'Quanto menos, melhor' }))
+    await salvarKpi()
+    await screen.findByRole('cell', { name: 'Receita líquida' })
+
+    expect(colecaoKpis.listar().find((kpi) => kpi.codigo === 'F-01')?.realizado).toBe(7)
+    expect(colecaoLancamentos.listar()).toHaveLength(2)
+  })
+
   it('editar aceita manter o próprio código, mas recusa o de outro KPI', async () => {
     await clicar('Editar F-01')
     const codigo = await screen.findByRole('textbox', { name: 'Código' })

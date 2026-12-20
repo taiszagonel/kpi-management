@@ -39,4 +39,21 @@ describe('calcularAtingimentos', () => {
     expect(resultado.metaZero).toBe(1)
     expect(resultado.itens.map(({ kpi }) => kpi.codigo)).toEqual(['OK'])
   })
+
+  it.each([[4, 120], [5, 100], [6, 80], [12, 0]])('CA-01: quanto menos, melhor com meta 5 e realizado %d dá %d%%', (realizado, esperado) => {
+    const kpi = criarKpiTeste({ polaridade: 'Quanto menos, melhor', unidade: 'dias', meta: 5, realizado })
+
+    expect(calcularAtingimentos([kpi]).itens[0].percentual).toBe(esperado)
+  })
+
+  it('CA-01: quanto mais, melhor segue realizado ÷ meta', () => {
+    expect(calcularAtingimentos([criarKpiTeste({ meta: 5, realizado: 4 })]).itens[0].percentual).toBe(80)
+  })
+
+  it('CA-06: deixa de fora o quanto menos, melhor sem lançamento e com realizado 0', () => {
+    const kpi = criarKpiTeste({ polaridade: 'Quanto menos, melhor', meta: 5, realizado: 0 })
+    const resultado = calcularAtingimentos([kpi])
+
+    expect(resultado).toMatchObject({ itens: [], semApuracao: 1 })
+  })
 })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ajusteSchema, converterQuantidade } from './ajuste-schema'
+import { ajusteSchema, converterQuantidade, criarAjusteSchema } from './ajuste-schema'
 
 const validar = (quantidade: string, competencia = '2026-12') => ajusteSchema.safeParse({ quantidade, competencia })
 
@@ -23,5 +23,13 @@ describe('ajusteSchema', () => {
     expect(validar('5').success).toBe(true)
     expect(converterQuantidade('2,5')).toBe(2.5)
     expect(converterQuantidade('2.5')).toBe(2.5)
+  })
+
+  it('CA-03: aceita zero só em quanto menos, melhor', () => {
+    const schema = criarAjusteSchema(true)
+
+    expect(schema.safeParse({ quantidade: '0', competencia: '2026-12' }).success).toBe(true)
+    expect(schema.safeParse({ quantidade: '-1', competencia: '2026-12' }).success).toBe(false)
+    expect(validar('0').success).toBe(false)
   })
 })

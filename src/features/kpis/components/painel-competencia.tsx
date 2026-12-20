@@ -2,7 +2,7 @@ import type { Formatador } from '@/components/design-system/graficos/tipos'
 import type { ValorCompetencia } from '../utils/competencia'
 import { compararComAnterior, formatarMesAbreviado, resumirSaldos } from '../utils/resumo-competencia'
 
-type PropsPainel = { saldos: ValorCompetencia[]; indice: number; formatarValor: Formatador }
+type PropsPainel = { saldos: ValorCompetencia[]; indice: number; formatarValor: Formatador; menorMelhor?: boolean }
 
 /** Em cor neutra: se subir é bom ou ruim depende da polaridade do KPI. */
 function Diferenca({ saldos, indice, formatarValor }: PropsPainel) {
@@ -27,9 +27,10 @@ function Numero({ rotulo, valor }: { rotulo: string; valor: string }) {
 }
 
 /** Primeiro o mês escolhido, depois os números do período inteiro, que não mudam com a escolha. */
-export function PainelCompetencia({ saldos, indice, formatarValor }: PropsPainel) {
+export function PainelCompetencia({ saldos, indice, formatarValor, menorMelhor = false }: PropsPainel) {
   const { competencia, valor } = saldos[indice]
-  const { total, media, maior } = resumirSaldos(saldos)
+  const { total, media, maior, menor } = resumirSaldos(saldos)
+  const destaque = menorMelhor ? { rotulo: 'Menor valor', ...menor } : { rotulo: 'Maior valor', ...maior }
   return (
     <div className="space-y-4 lg:w-64 lg:shrink-0 lg:border-l lg:pl-6">
       <div aria-live="polite">
@@ -38,9 +39,9 @@ export function PainelCompetencia({ saldos, indice, formatarValor }: PropsPainel
         <Diferenca saldos={saldos} indice={indice} formatarValor={formatarValor} />
       </div>
       <dl className="grid grid-cols-2 gap-x-6 gap-y-3 lg:grid-cols-1">
-        <Numero rotulo="Total do período" valor={formatarValor(total)} />
+        {!menorMelhor && <Numero rotulo="Total do período" valor={formatarValor(total)} />}
         <Numero rotulo="Média por competência" valor={formatarValor(media)} />
-        <Numero rotulo={`Maior valor, ${formatarMesAbreviado(maior.competencia)}`} valor={formatarValor(maior.valor)} />
+        <Numero rotulo={`${destaque.rotulo}, ${formatarMesAbreviado(destaque.competencia)}`} valor={formatarValor(destaque.valor)} />
       </dl>
     </div>
   )

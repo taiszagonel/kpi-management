@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { criarKpiTeste } from '@/testing/fabrica-kpi'
 import { colecaoKpis } from '../data/colecao-kpis'
 import { colecaoLancamentos } from '../data/colecao-lancamentos'
@@ -45,5 +45,42 @@ describe('ajustarRealizado', () => {
 
     expect(colecaoKpis.listar().find(({ id }) => id === kpi.id)?.realizado).toBe(-2)
     colecaoKpis.reiniciar()
+  })
+
+  describe('quanto menos, melhor', () => {
+    const kpi = criarKpiTeste({ polaridade: 'Quanto menos, melhor', unidade: 'dias', meta: 5, realizado: 0 })
+    const lancar = (quantidade: number, competencia: string) => {
+      const atual = colecaoKpis.listar().find(({ id }) => id === kpi.id) ?? kpi
+      ajustarRealizado(atual, { quantidade, sentido: 'incrementar', competencia })
+    }
+    const realizado = () => colecaoKpis.listar().find(({ id }) => id === kpi.id)?.realizado
+    beforeEach(() => colecaoKpis.adicionar(kpi))
+    afterEach(() => colecaoKpis.reiniciar())
+
+    it('CA-02: usa a competência mais recente, sem somar os meses', () => {
+      lancar(6, '2026-11')
+      lancar(4, '2026-12')
+      expect(realizado()).toBe(4)
+
+      lancar(9, '2026-10')
+
+      expect(realizado()).toBe(4)
+    })
+
+    it('CA-03: substitui o valor do mês e registra o anterior do mês', () => {
+      lancar(4, '2026-12')
+      lancar(3, '2026-12')
+
+      expect(realizado()).toBe(3)
+      expect(colecaoLancamentos.listar().map(({ anterior, variacao, novo }) => [anterior, variacao, novo])).toEqual([[0, 4, 4], [4, -1, 3]])
+    })
+
+    it('CA-03: grava o primeiro lançamento zero, mas não repete o mesmo valor', () => {
+      lancar(0, '2026-12')
+      lancar(0, '2026-12')
+
+      expect(colecaoLancamentos.listar()).toHaveLength(1)
+      expect(colecaoLancamentos.listar()[0]).toMatchObject({ anterior: 0, novo: 0, variacao: 0 })
+    })
   })
 })

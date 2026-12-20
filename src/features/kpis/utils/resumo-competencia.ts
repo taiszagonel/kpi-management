@@ -13,11 +13,12 @@ export function formatarMesAbreviado(competencia: string) {
   return `${MESES[Number(mes) - 1]}/${ano.slice(2)}`
 }
 
-/** Espera ao menos um saldo. No empate, o maior valor é o da competência mais antiga. */
+/** Espera ao menos um saldo. No empate, o maior e o menor valor são os da competência mais antiga. */
 export function resumirSaldos(saldos: ValorCompetencia[]) {
   const total = arredondar(saldos.reduce((soma, { valor }) => soma + valor, 0))
   const maior = saldos.reduce((atual, saldo) => (saldo.valor > atual.valor ? saldo : atual))
-  return { total, media: arredondar(total / saldos.length), maior }
+  const menor = saldos.reduce((atual, saldo) => (saldo.valor < atual.valor ? saldo : atual))
+  return { total, media: arredondar(total / saldos.length), maior, menor }
 }
 
 /** Diferença para a competência anterior com ajuste, que pode não ser o mês imediatamente anterior. */

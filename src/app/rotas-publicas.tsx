@@ -2,7 +2,6 @@ import type { RouteObject } from 'react-router'
 import { paths } from '@/config/paths'
 import { CategoriasRoute } from './routes/categorias'
 import { MetodosConsolidacaoRoute } from './routes/metodos-consolidacao'
-import { PolaridadesRoute } from './routes/polaridades'
 import { InicioRoute } from './routes/inicio'
 import { KpisRoute } from './routes/kpis'
 import { LoginRoute } from './routes/login'
@@ -50,7 +49,6 @@ export function criarRotasPublicas({ exibirDesignSystem }: OpcoesRotas): RouteOb
     { path: paths.unidades, element: <UnidadesRoute /> },
     { path: paths.periodicidades, element: <PeriodicidadesRoute /> },
     { path: paths.categorias, element: <CategoriasRoute /> },
-    { path: paths.polaridades, element: <PolaridadesRoute /> },
     { path: paths.metodosConsolidacao, element: <MetodosConsolidacaoRoute /> },
     ...(exibirDesignSystem ? [rotaDesignSystem, rotaSandboxRealizado] : []),
     { path: '*', element: <NaoEncontradaRoute /> },

@@ -50,6 +50,13 @@ describe('RelatorioKpi', () => {
     expect(within(secao('Realizado')).getByText('—')).toBeVisible()
   })
 
+  it('CA-06: mostra — sem apuração em quanto menos, melhor', () => {
+    colecaoKpis.atualizar('kpi-5', { realizado: 0 })
+    renderizar('kpi-5')
+
+    expect(within(secao('Realizado')).getByText('—')).toBeVisible()
+  })
+
   it('CA-01: incrementar e decrementar atualizam a tela e o histórico', async () => {
     renderizar()
     expect(screen.getAllByText('Nenhum ajuste registrado ainda.')).toHaveLength(2)

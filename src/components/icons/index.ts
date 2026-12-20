@@ -2,7 +2,6 @@ export {
   ArrowDown as IconeQueda,
   ArrowLeft as IconeVoltar,
   ArrowUp as IconeAlta,
-  ArrowUpDown as IconePolaridades,
   ArrowUpRight as IconeExpandir,
   CalendarClock as IconePeriodicidades,
   CalendarDays as IconeCalendario,

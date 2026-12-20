@@ -4,11 +4,13 @@ const PRECISAO = 1e6
 
 export const arredondar = (valor: number) => Math.round(valor * PRECISAO) / PRECISAO
 
-type Mudanca = { kpiId: string; anterior: number; novo: number; competencia: string }
+type Mudanca = { kpiId: string; anterior: number; novo: number; competencia: string; gravarSemMudanca?: boolean }
 
-/** Grava o lançamento da mudança do realizado; sem mudança, não grava. */
-export function registrarMudanca({ kpiId, anterior, novo, competencia }: Mudanca, observacao: string) {
-  if (anterior === novo) return
+export const lancamentosDoKpi = (kpiId: string) => colecaoLancamentos.listar().filter((lancamento) => lancamento.kpiId === kpiId)
+
+/** Grava o lançamento da mudança do realizado; sem mudança, não grava, salvo com `gravarSemMudanca`. */
+export function registrarMudanca({ kpiId, anterior, novo, competencia, gravarSemMudanca }: Mudanca, observacao: string) {
+  if (anterior === novo && !gravarSemMudanca) return
   colecaoLancamentos.adicionar({
     id: crypto.randomUUID(), kpiId, data: new Date().toISOString(), competencia,
     anterior, variacao: arredondar(novo - anterior), novo, observacao,
@@ -16,5 +18,5 @@ export function registrarMudanca({ kpiId, anterior, novo, competencia }: Mudanca
 }
 
 export function removerLancamentos(kpiId: string) {
-  colecaoLancamentos.listar().filter((lancamento) => lancamento.kpiId === kpiId).forEach(({ id }) => colecaoLancamentos.remover(id))
+  lancamentosDoKpi(kpiId).forEach(({ id }) => colecaoLancamentos.remover(id))
 }

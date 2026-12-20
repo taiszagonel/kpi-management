@@ -1,13 +1,13 @@
 import { IconeAlta, IconeQueda } from '@/components/icons'
 import { Link } from 'react-router'
 import { caminhoKpi } from '@/config/paths'
-import { formatarPercentual, formatarValorKpi, type Atingimento } from '@/features/kpis'
+import { ehMenorMelhor, formatarPercentual, formatarValorKpi, type Atingimento } from '@/features/kpis'
 
 const ESCALA = 125
 const posicao = (percentual: number) => `${(Math.min(percentual, ESCALA) / ESCALA) * 100}%`
 
 export function BlocoAtingimento({ kpi, percentual }: Atingimento) {
-  const Icone = kpi.polaridade === 'Quanto menos, melhor' ? IconeQueda : IconeAlta
+  const Icone = ehMenorMelhor(kpi.polaridade) ? IconeQueda : IconeAlta
   return (
     <li className="border-r border-b">
       <Link to={caminhoKpi(kpi.id)} className="foco-anel hover:bg-accent/50 block p-5 transition-colors">

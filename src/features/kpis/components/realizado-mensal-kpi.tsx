@@ -6,13 +6,14 @@ import { useLancamentos } from '../hooks/use-lancamentos'
 import type { Kpi } from '../types/kpi'
 import { type ValorCompetencia, formatarCompetencia, saldosPorCompetencia } from '../utils/competencia'
 import { formatarValorExato, formatarValorKpi } from '../utils/formatar-kpi'
+import { ehMenorMelhor } from '../utils/polaridade'
 import { resumirSaldos } from '../utils/resumo-competencia'
 import { GraficoCompetencias } from './grafico-competencias'
 import { PainelCompetencia } from './painel-competencia'
 
 const TITULO = 'Realizado por competência'
 
-function ConteudoCompetencias({ saldos, unidade }: { saldos: ValorCompetencia[]; unidade: string }) {
+function ConteudoCompetencias({ saldos, unidade, menorMelhor }: { saldos: ValorCompetencia[]; unidade: string; menorMelhor: boolean }) {
   const [escolhida, setEscolhida] = useState<string>()
   const encontrada = saldos.findIndex(({ competencia }) => competencia === escolhida)
   const indice = encontrada === -1 ? saldos.length - 1 : encontrada
@@ -23,7 +24,7 @@ function ConteudoCompetencias({ saldos, unidade }: { saldos: ValorCompetencia[];
     <div className="relative flex flex-col gap-6 lg:flex-row">
       <GraficoCompetencias saldos={saldos} media={resumirSaldos(saldos).media} indice={indice}
         formatarValor={formatarValor} formatarExato={formatarExato} aoEscolher={setEscolhida} />
-      <PainelCompetencia saldos={saldos} indice={indice} formatarValor={formatarValor} />
+      <PainelCompetencia saldos={saldos} indice={indice} formatarValor={formatarValor} menorMelhor={menorMelhor} />
       <TabelaEquivalente titulo={TITULO} colunas={['Competência', 'Realizado do mês']} linhas={linhas} />
     </div>
   )
@@ -36,7 +37,7 @@ export function RealizadoMensalKpi({ kpi }: { kpi: Kpi }) {
     <Cartao titulo={TITULO} nivelTitulo={2} className="break-inside-avoid">
       {saldos.length === 0
         ? <GraficoVazio mensagem="Nenhum ajuste registrado ainda." />
-        : <ConteudoCompetencias saldos={saldos} unidade={kpi.unidade} />}
+        : <ConteudoCompetencias saldos={saldos} unidade={kpi.unidade} menorMelhor={ehMenorMelhor(kpi.polaridade)} />}
     </Cartao>
   )
 }

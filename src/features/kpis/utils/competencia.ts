@@ -36,3 +36,11 @@ export function acumuladoPorCompetencia(inicial: number, lancamentos: Lancamento
     return [...acumulado, { competencia, valor: arredondar(anterior + valor) }]
   }, [])
 }
+
+/** Valor da competência com lançamento; 0 quando ela ainda não tem nenhum. */
+export const valorDaCompetencia = (lancamentos: Lancamento[], competencia: string) =>
+  saldosPorCompetencia(lancamentos).find((saldo) => saldo.competencia === competencia)?.valor ?? 0
+
+/** Valor da competência mais recente com lançamento; sem lançamentos, `padrao`. */
+export const valorMaisRecente = (lancamentos: Lancamento[], padrao: number) =>
+  saldosPorCompetencia(lancamentos).at(-1)?.valor ?? padrao

@@ -66,7 +66,7 @@ describe('PainelKpis', () => {
 
     expect(cabecalho('KPIs por categoria')).toHaveTextContent('3categorias')
     expect(cabecalho('KPIs por periodicidade')).toHaveTextContent('4KPIs ativos')
-    expect(cabecalho('Realizado / meta')).toHaveTextContent('1 de 4atingiram a meta')
+    expect(cabecalho('Realizado / meta')).toHaveTextContent('0 de 4atingiram a meta')
   })
 
   it('CA-05: avisa os KPIs com meta zero e os tira dos blocos', () => {
@@ -78,6 +78,14 @@ describe('PainelKpis', () => {
     colecaoKpis.atualizar('kpi-2', { meta: 0 })
     rerender(painel)
     expect(screen.getByText('2 KPIs ativos com meta zero')).toBeVisible()
+  })
+
+  it('CA-06: avisa os KPIs quanto menos, melhor sem apuração e os tira dos blocos', () => {
+    colecaoKpis.atualizar('kpi-5', { realizado: 0 })
+    renderizar()
+
+    expect(screen.getByText('1 KPI ativo sem apuração')).toBeVisible()
+    expect(itensDe('Realizado / meta')).toHaveLength(3)
   })
 
   it('CA-07: mostra a mensagem vazia sem KPIs ativos', () => {

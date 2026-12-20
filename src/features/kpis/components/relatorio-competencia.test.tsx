@@ -111,3 +111,63 @@ describe('RelatorioKpi: competência', () => {
     expect(linhas('Histórico de ajustes')[1]).toHaveTextContent('12/2026')
   })
 })
+
+describe('RelatorioKpi: quanto menos, melhor', () => {
+  const lancar = async (valor: string, competencia?: string) => {
+    if (competencia) await escolherCompetencia(competencia)
+    await userEvent.clear(screen.getByRole('textbox', { name: 'Realizado do mês' }))
+    await userEvent.type(screen.getByRole('textbox', { name: 'Realizado do mês' }), valor)
+    await userEvent.click(screen.getByRole('button', { name: 'Registrar ajuste' }))
+  }
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(2026, 11, 20, 10))
+    colecaoKpis.reiniciar()
+    colecaoKpis.atualizar('kpi-5', { meta: 5 })
+    colecaoLancamentos.reiniciar()
+    render(<MemoryRouter><RelatorioKpi id="kpi-5" /></MemoryRouter>)
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+    colecaoKpis.reiniciar()
+  })
+
+  it('CA-02: não soma os meses e mostra 120%', async () => {
+    await lancar('6', '11/2026')
+    await lancar('4', '12/2026')
+    await lancar('9', '10/2026')
+
+    expect(within(secao('Realizado')).getByText('120%')).toBeVisible()
+    expect(colecaoKpis.listar().find(({ id }) => id === 'kpi-5')?.realizado).toBe(4)
+  })
+
+  it('CA-03: não mostra o sentido do ajuste e aceita zero', async () => {
+    expect(screen.queryByRole('radio', { name: 'Incrementar' })).not.toBeInTheDocument()
+
+    await lancar('0')
+
+    expect(within(secao('Realizado')).getByText('200%')).toBeVisible()
+  })
+
+  it('CA-04: a evolução mostra o valor de cada mês, sem Início', async () => {
+    await lancar('6', '11/2026')
+    await lancar('4', '12/2026')
+
+    const evolucao = linhas('Evolução do realizado')
+    expect(evolucao).toHaveLength(2)
+    expect(evolucao[0]).toHaveTextContent(/11\/2026.*6.*5/)
+    expect(evolucao[1]).toHaveTextContent(/12\/2026.*4.*5/)
+    expect(secao('Evolução do realizado')).not.toHaveTextContent('Início')
+  })
+
+  it('CA-07: o painel não soma os meses e mostra o menor valor', async () => {
+    await lancar('6', '11/2026')
+    await lancar('4', '12/2026')
+
+    const card = within(secao('Realizado por competência'))
+    expect(card.queryByText('Total do período')).not.toBeInTheDocument()
+    expect(card.queryByText(/Maior valor/)).not.toBeInTheDocument()
+    expect(card.getByText('Média por competência').parentElement).toHaveTextContent('5')
+    expect(card.getByText('Menor valor, dez/26').parentElement).toHaveTextContent('4')
+  })
+})

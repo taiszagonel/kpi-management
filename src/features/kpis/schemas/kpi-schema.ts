@@ -1,12 +1,12 @@
 import { z } from 'zod'
-import { STATUS_KPI } from '../types/kpi'
+import { POLARIDADES, STATUS_KPI } from '../types/kpi'
 
 const obrigatorio = (rotulo: string) => z.string().trim().min(1, `${rotulo} é obrigatório`)
 const numero = (texto: string) => Number.isFinite(Number(texto.replace(',', '.')))
 
 export const VALORES_INICIAIS_KPI = {
   codigo: '', nome: '', descricao: '', categoria: '', objetivo: '',
-  unidade: '', polaridade: '', consolidacao: '', periodicidade: '', meta: '', realizado: '0', defasagem: '',
+  unidade: '', polaridade: undefined, consolidacao: '', periodicidade: '', meta: '', realizado: '0', defasagem: '',
   responsavel: '', vigencia: '', status: 'Ativo' as (typeof STATUS_KPI)[number], relacionados: [] as string[],
 }
 
@@ -19,7 +19,7 @@ export function criarKpiSchema(codigosExistentes: readonly string[]) {
     categoria: obrigatorio('Categoria'),
     objetivo: obrigatorio('Objetivo estratégico'),
     unidade: obrigatorio('Unidade de medida'),
-    polaridade: obrigatorio('Polaridade'),
+    polaridade: z.enum(POLARIDADES, 'Polaridade é obrigatória'),
     consolidacao: obrigatorio('Método de consolidação'),
     periodicidade: obrigatorio('Periodicidade'),
     meta: z.string().trim().min(1, 'Meta é obrigatória').refine(numero, 'Meta deve ser um número'),

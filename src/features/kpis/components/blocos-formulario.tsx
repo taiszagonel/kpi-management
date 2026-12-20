@@ -1,10 +1,12 @@
 import { useFormContext } from 'react-hook-form'
 import { CampoAreaTexto, CampoTexto } from '@/components/design-system'
 import type { KpiFormulario } from '../schemas/kpi-schema'
-import { STATUS_KPI } from '../types/kpi'
+import { POLARIDADES, STATUS_KPI } from '../types/kpi'
 import { CampoSelecaoFormulario } from './campos-formulario'
 import { Bloco } from './bloco'
 import { useOpcoesAuxiliares } from './use-opcoes-auxiliares'
+
+const OPCOES_POLARIDADE = POLARIDADES.map((polaridade) => ({ valor: polaridade, rotulo: polaridade }))
 
 function useCampo() {
   const { register, formState } = useFormContext<KpiFormulario>()
@@ -27,11 +29,11 @@ export function BlocoIdentificacao() {
 
 export function BlocoMedicao() {
   const campo = useCampo()
-  const { unidades, polaridades, consolidacoes, periodicidades } = useOpcoesAuxiliares()
+  const { unidades, consolidacoes, periodicidades } = useOpcoesAuxiliares()
   return (
     <Bloco titulo="Medição">
       <CampoSelecaoFormulario nome="unidade" rotulo="Unidade de medida" opcoes={unidades} />
-      <CampoSelecaoFormulario nome="polaridade" rotulo="Polaridade" opcoes={polaridades} />
+      <CampoSelecaoFormulario nome="polaridade" rotulo="Polaridade" opcoes={OPCOES_POLARIDADE} />
       <CampoSelecaoFormulario nome="consolidacao" rotulo="Método de consolidação" opcoes={consolidacoes} />
       <CampoSelecaoFormulario nome="periodicidade" rotulo="Periodicidade" opcoes={periodicidades} />
       <CampoTexto rotulo="Meta" type="number" step="any" {...campo('meta')} />
