@@ -1,6 +1,6 @@
 # Plano de implementação — Ajustes de KPIs e select — Cabeçalho do KPI específico
 
-Data: 2026-12-20. Situação: em elaboração, execução não iniciada. Registro futuro: `execution-02-cabecalho-kpi.md`.
+Data: 2026-12-20. Situação: implementado; testes manuais pendentes. Registro futuro: `execution-02-cabecalho-kpi.md`.
 
 Gerado com a skill [implementation-plan](../../skills/implementation-plan/SKILL.md). Índice: [README.md](README.md).
 

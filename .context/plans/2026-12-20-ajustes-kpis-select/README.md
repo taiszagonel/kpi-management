@@ -11,9 +11,9 @@ São quatro ajustes independentes, cada um entregável e testável sozinho.
 | Ordem | Plano | Entrega | Depende de | Situação |
 |---|---|---|---|---|
 | 01 | [plan-01-kpis-fora-de-cadastros.md](plan-01-kpis-fora-de-cadastros.md) | KPIs como item próprio do menu | — | implementado (testes manuais pendentes) |
-| 02 | [plan-02-cabecalho-kpi.md](plan-02-cabecalho-kpi.md) | Novo layout do cabeçalho do KPI | — | em elaboração |
-| 03 | [plan-03-excluir-ajuste.md](plan-03-excluir-ajuste.md) | Exclusão no histórico de ajustes | — (executar após o 02: mesmo E2E) | em elaboração |
-| 04 | [plan-04-altura-select.md](plan-04-altura-select.md) | Altura máxima e rolagem do select | — | em elaboração |
+| 02 | [plan-02-cabecalho-kpi.md](plan-02-cabecalho-kpi.md) | Novo layout do cabeçalho do KPI | — | implementado (testes manuais pendentes) |
+| 03 | [plan-03-excluir-ajuste.md](plan-03-excluir-ajuste.md) | Exclusão no histórico de ajustes | — (executar após o 02: mesmo E2E) | implementado (testes manuais pendentes) |
+| 04 | [plan-04-altura-select.md](plan-04-altura-select.md) | Altura máxima e rolagem do select | — | implementado (testes manuais pendentes) |
 
 ## Cobertura do pedido
 
@@ -29,9 +29,6 @@ São quatro ajustes independentes, cada um entregável e testável sozinho.
 
 | Pendência | Pergunta ao usuário | Planos e critérios bloqueados |
 |---|---|---|
-| P-2 | Recalcular os ajustes seguintes da competência ao excluir um registro? | 03: CA-03.02, CA-03.03 |
-| Coluna "Ações" no PDF | Ocultar na impressão? | 03: CA-03.05 |
-| P-3 | Altura máxima de 240 px em todos os selects? | 04: CA-04.01 |
 | Item 4 | Faltou algum ajuste no pedido? | — |
 
-As respostas são registradas em `decisoes-aprovadas.md`, a partir da D-36 (a D-35 é a P-1, aprovada).
+As respostas são registradas em `decisoes-aprovadas.md`, (D-35 é a P-1; D-36 e D-37 são as do plano 03 e D-38 a P-3 do plano 04, adotadas na execução).

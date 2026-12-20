@@ -1,6 +1,6 @@
 # Plano de implementação — Ajustes de KPIs e select — Altura máxima do select
 
-Data: 2026-12-20. Situação: em elaboração, execução não iniciada. Registro futuro: `execution-04-altura-select.md`.
+Data: 2026-12-20. Situação: implementado (testes manuais pendentes). Registro: [execution-04-altura-select.md](execution-04-altura-select.md).
 
 Gerado com a skill [implementation-plan](../../skills/implementation-plan/SKILL.md). Índice: [README.md](README.md).
 
@@ -34,7 +34,7 @@ Fontes:
 
 | Pendência | Decisão ou pergunta ao usuário | Critérios afetados | Situação |
 |---|---|---|---|
-| P-3 | Altura máxima de 240 px, igual à da seleção múltipla, em todos os selects? | CA-04.01 | Proposto, aguardando confirmação |
+| P-3 | Altura máxima de 240 px, igual à da seleção múltipla, em todos os selects? | CA-04.01 | Adotada na execução (D-38) |
 
 ## 5. Arquitetura e reutilização
 
@@ -53,7 +53,7 @@ Não se aplica: componente de apresentação.
 
 | CA | Origem | Critério (Dado / Quando / Então) | Teste (arquivo › caso) | Nível |
 |---|---|---|---|---|
-| CA-04.01 | Item 5, P-3 | Dado o campo "Competência", quando o abro, então a lista tem no máximo 240 px, rola e permite escolher a 24ª opção | `e2e/campos.spec.ts` › "a lista do select tem altura máxima e rola até a última opção" | E2E — Bloqueado (P-3) |
+| CA-04.01 | Item 5, P-3 | Dado o campo "Competência", quando o abro, então a lista tem no máximo 240 px, rola e permite escolher a 24ª opção | `e2e/campos.spec.ts` › "a lista do select tem altura máxima e rola até a última opção" | E2E |
 | CA-04.02 | Item 5 | Dada uma janela baixa, quando abro o select, então a lista não sai da tela | `e2e/campos.spec.ts` › "a lista do select cabe em janela baixa" | E2E |
 
 O nível é E2E porque o jsdom não calcula layout.

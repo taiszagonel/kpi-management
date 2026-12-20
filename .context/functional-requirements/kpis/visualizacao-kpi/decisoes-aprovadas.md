@@ -81,3 +81,14 @@ Aprovada pelo usuário em 2026-12-20, na revisão do [plano](../../../plans/2026
 | Nº | Assunto | Decisão |
 |---|---|---|
 | D-35 | Menu e endereço | "KPIs" passa a ser item próprio do menu, entre Dashboard e Cadastros, no endereço `/kpis`; `/cadastros/kpis` redireciona para ele e a seção do cabeçalho é "Acompanhamento". |
+
+## Exclusão no histórico de ajustes
+
+Propostas do [plano 03](../../../plans/2026-12-20-ajustes-kpis-select/plan-03-excluir-ajuste.md), adotadas ao pedir a execução do plano em 2026-12-20.
+
+| Nº | Assunto | Decisão |
+|---|---|---|
+| D-36 | Exclusão de ajuste | Cada linha do histórico tem a ação "Excluir", com confirmação. Ao excluir, os ajustes seguintes da mesma competência são refeitos: "Quanto mais, melhor" preserva a variação e recalcula "Valor anterior" e "Novo valor"; "Quanto menos, melhor" preserva o "Novo valor" e recalcula "Valor anterior" e "Variação". Outras competências e KPIs não mudam. |
+| D-37 | Impressão | A coluna "Ações" de qualquer `Tabela` não aparece na impressão nem no PDF. |
+| D-38 | Altura do select | A lista de opções de qualquer `CampoSelecao` tem no máximo 240 px, igual à da seleção múltipla, e rola; também nunca passa da altura disponível na janela. |
+
