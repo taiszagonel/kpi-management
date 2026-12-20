@@ -23,5 +23,7 @@ export const PARES_CONTRASTE: ParContraste[] = [
   ...pares(TEXTO, 'sidebar', ['sidebar-foreground', 'sidebar-muted-foreground']),
   ...pares(TEXTO, 'sidebar-accent', ['sidebar-foreground', 'sidebar-muted-foreground']),
   ...pares(NAO_TEXTO, 'background', ['ring', 'input']),
-  ...pares(NAO_TEXTO, 'card', ['ring', 'input', 'grafico-1', 'grafico-2', 'grafico-3', 'grafico-4', 'grafico-5']),
+  ...pares(NAO_TEXTO, 'card', ['ring', 'input', 'grafico-1', 'grafico-2', 'grafico-3', 'grafico-4', 'grafico-5',
+    'grafico-barra', 'grafico-meta', ...Array.from({ length: 8 }, (_, i) => `categoria-${i + 1}`)]),
+  ...Array.from({ length: 8 }, (_, i) => pares(NAO_TEXTO, `categoria-${i + 1}`, [`categoria-${i + 1}-foreground`])).flat(),
 ]
