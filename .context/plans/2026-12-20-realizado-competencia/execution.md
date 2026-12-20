@@ -34,3 +34,14 @@ CA-01 a CA-09 com teste automatizado. Sem `RF-*` (tela sem spec).
 
 - Etapa 4 (testes manuais no Chrome, DEV/QA, com login feito pelo usuário), `test-report.md`, e verificação visual no tema escuro, na impressão e com 24 competências: não executadas.
 - Nenhum commit feito.
+
+## Alteração visual do card (D-15)
+
+Data: 2026-12-20. Sem plano próprio (uma etapa só) e sem `RF-*` (tela sem spec).
+
+- O `GraficoBarras` deu lugar, neste card, a colunas selecionáveis com eixo Y, linha da média e painel (`grafico-competencias.tsx`, `coluna-competencia.tsx`, `eixo-competencias.tsx`, `painel-competencia.tsx`). O componente compartilhado não mudou.
+- Gráfico e painel usam o valor compacto; a dica e o nome acessível de cada coluna e a tabela equivalente trazem o valor exato.
+- Testes: `resumo-competencia.test.ts` e casos "D-15" de `relatorio-competencia.test.tsx`.
+- Conferência visual (Chromium, dados fictícios): 3, 12 e 24 meses, valores negativos, temas claro e escuro, 375 e 1360 px e mídia de impressão.
+- As três variantes comparadas seguem em `/sandbox/realizado-competencia`, só fora de produção.
+- Pendência: etapa 4 (testes manuais em DEV/QA, com login feito pelo usuário).
