@@ -1,24 +1,41 @@
 import { Cartao } from '@/components/design-system'
-import { GraficoArea } from '@/components/design-system/graficos'
-import { BotaoExportarGrafico } from './botao-exportar-grafico'
+import { GraficoVazio } from '@/components/design-system/graficos/grafico-vazio'
+import { TabelaEquivalente } from '@/components/design-system/graficos/tabela-equivalente'
 import { useLancamentos } from '../hooks/use-lancamentos'
 import type { Kpi } from '../types/kpi'
+import type { PropsTendencia } from '../types/tendencia'
 import { evolucaoPorPeriodo } from '../utils/evolucao-periodos'
+import { formatarValorExato, formatarValorKpi } from '../utils/formatar-kpi'
 import { nomeArquivoGrafico } from '../utils/nome-arquivo-grafico'
-import { formatarValorExato } from '../utils/formatar-kpi'
+import { ehMenorMelhor } from '../utils/polaridade'
+import { BotaoExportarGrafico } from './botao-exportar-grafico'
+import { DestaqueEvolucao } from './destaque-evolucao'
+import { GraficoTendencia } from './grafico-tendencia'
 
-/** Um ponto por período da periodicidade com lançamento, com o realizado do período contra a meta. */
+const TITULO = 'Evolução do realizado'
+
+function ConteudoEvolucao(props: PropsTendencia) {
+  const { pontos, meta, formatarExato } = props
+  const linhas = pontos.map(({ rotulo, realizado }) => ({ rotulo, valores: [formatarExato(realizado), formatarExato(meta)] }))
+  return (
+    <figure aria-label={TITULO}>
+      <DestaqueEvolucao {...props} />
+      <GraficoTendencia {...props} />
+      <TabelaEquivalente titulo={TITULO} colunas={['Período', 'Realizado', 'Meta']} linhas={linhas} />
+    </figure>
+  )
+}
+
+/** Um ponto por período da periodicidade com lançamento, com o realizado do período contra a meta (D-41). */
 export function EvolucaoKpi({ kpi }: { kpi: Kpi }) {
   const pontos = evolucaoPorPeriodo(kpi, useLancamentos(kpi.id))
-  const series = [
-    { id: 'realizado', nome: 'Realizado', valores: pontos.map(({ realizado }) => realizado) },
-    { id: 'meta', nome: 'Meta', valores: pontos.map(() => kpi.meta) },
-  ]
   return (
-    <Cartao titulo="Evolução do realizado" nivelTitulo={2} className="break-inside-avoid"
-      acoes={<BotaoExportarGrafico titulo="Evolução do realizado" nomeArquivo={nomeArquivoGrafico(kpi.codigo, 'Evolução do realizado')} desativado={pontos.length === 0} />}>
-      <GraficoArea titulo="Evolução do realizado" categorias={pontos.map(({ rotulo }) => rotulo)} series={series}
-        formatarValor={(valor) => formatarValorExato(valor, kpi.unidade)} mensagemVazia="Nenhum ajuste registrado ainda." />
+    <Cartao titulo={TITULO} nivelTitulo={2} className="break-inside-avoid"
+      acoes={<BotaoExportarGrafico titulo={TITULO} nomeArquivo={nomeArquivoGrafico(kpi.codigo, TITULO)} desativado={pontos.length === 0} />}>
+      {pontos.length === 0 ? <GraficoVazio mensagem="Nenhum ajuste registrado ainda." /> : (
+        <ConteudoEvolucao pontos={pontos} meta={kpi.meta} menorMelhor={ehMenorMelhor(kpi.polaridade)}
+          formatarValor={(valor) => formatarValorKpi(valor, kpi.unidade)} formatarExato={(valor) => formatarValorExato(valor, kpi.unidade)} />
+      )}
     </Cartao>
   )
 }

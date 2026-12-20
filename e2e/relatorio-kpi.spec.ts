@@ -88,6 +88,17 @@ test('CA-06: exporta o gráfico de evolução como PNG', async ({ page }) => {
   expect(download.suggestedFilename()).toMatch(/^kpi-.*-evolucao-do-realizado-\d{4}-\d{2}-\d{2}\.png$/)
 })
 
+test('D-41: a evolução desenha a linha com o destaque do período e a zona da meta', async ({ page }) => {
+  await page.goto(RELATORIO)
+  await page.getByRole('textbox', { name: 'Realizado do mês' }).fill('4')
+  await page.getByRole('button', { name: 'Registrar ajuste' }).click()
+  const card = page.locator('section', { has: page.getByRole('heading', { name: 'Evolução do realizado' }) })
+
+  await expect(card.getByText(/^Realizado em \d{2}\/\d{4}$/)).toBeVisible()
+  await expect(card.getByText('Zona da meta')).toBeVisible()
+  await expect(card.locator('.recharts-line-dots circle')).toBeVisible()
+})
+
 test('CA-05: a impressão oculta os botões de exportar gráfico', async ({ page }) => {
   await page.goto(RELATORIO)
   await expect(page.getByRole('button', { name: 'Exportar gráfico Realizado por competência' })).toBeVisible()

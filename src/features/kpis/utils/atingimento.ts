@@ -11,10 +11,13 @@ type KpiComRealizado = KpiApurado & { realizado: number }
 const temApuracao = (kpi: KpiApurado): kpi is KpiComRealizado => kpi.realizado !== null
 
 /** "Quanto menos, melhor" premia o que fica abaixo da meta: (2 − realizado ÷ meta), com mínimo de 0%. */
-function calcularPercentual({ realizado, meta, polaridade }: KpiComRealizado) {
+export function percentualAtingimento(realizado: number, meta: number, menorMelhor: boolean) {
   const razao = realizado / meta
-  return arredondar((ehMenorMelhor(polaridade) ? Math.max(0, 2 - razao) : razao) * 100)
+  return arredondar((menorMelhor ? Math.max(0, 2 - razao) : razao) * 100)
 }
+
+const calcularPercentual = ({ realizado, meta, polaridade }: KpiComRealizado) =>
+  percentualAtingimento(realizado, meta, ehMenorMelhor(polaridade))
 
 /** Atingimento em %, dos mais próximos de 100% aos mais distantes (empate pelo código); fora ficam a meta zero e o KPI sem apuração no período, devolvido à parte em `semApuracao`. */
 export function calcularAtingimentos(kpis: readonly KpiApurado[]): ResultadoAtingimento {

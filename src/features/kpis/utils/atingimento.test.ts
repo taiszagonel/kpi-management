@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { criarKpiApuradoTeste } from '@/testing/fabrica-kpi'
-import { calcularAtingimentos } from './atingimento'
+import { calcularAtingimentos, percentualAtingimento } from './atingimento'
 
 const codigos = (kpis: Parameters<typeof calcularAtingimentos>[0]) => calcularAtingimentos(kpis).itens.map(({ kpi }) => kpi.codigo)
 
@@ -54,5 +54,16 @@ describe('calcularAtingimentos', () => {
     const kpi = criarKpiApuradoTeste({ polaridade: 'Quanto menos, melhor', meta: 5, realizado: null })
 
     expect(calcularAtingimentos([kpi])).toMatchObject({ itens: [], semApuracao: [kpi] })
+  })
+})
+
+describe('percentualAtingimento', () => {
+  it('D-41: "Quanto mais, melhor" é realizado ÷ meta', () => {
+    expect(percentualAtingimento(125, 100, false)).toBe(125)
+  })
+
+  it('D-41: "Quanto menos, melhor" é 2 − realizado ÷ meta, com mínimo de 0%', () => {
+    expect(percentualAtingimento(80, 100, true)).toBe(120)
+    expect(percentualAtingimento(250, 100, true)).toBe(0)
   })
 })
