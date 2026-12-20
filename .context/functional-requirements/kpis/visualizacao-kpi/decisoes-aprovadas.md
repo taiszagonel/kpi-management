@@ -93,3 +93,11 @@ Propostas do [plano 03](../../../plans/2026-12-20-ajustes-kpis-select/plan-03-ex
 | D-38 | Altura do select | A lista de opções de qualquer `CampoSelecao` tem no máximo 240 px, igual à da seleção múltipla, e rola; também nunca passa da altura disponível na janela. |
 | D-39 | Realizado acumulado do ano | O card "Realizado" mostra "No período" e "Acumulado em AAAA" (ano vigente) lado a lado, cada um com atingimento e régua; empilhados em telas estreitas. Meta do ano: com consolidação "Soma", meta do período × períodos do ano; com "Média" e "Último valor", a própria meta. Ano sem lançamento segue a D-30. KPI anual mostra só um bloco. |
 | D-40 | Exportar gráfico | Cada card de gráfico do relatório ("Realizado por competência" e "Evolução do realizado") tem, no cabeçalho, um botão só com ícone, com `aria-label` "Exportar gráfico <título>" e dica, que baixa o card como PNG (fundo claro, sem o botão), com todas as competências mesmo quando a faixa rola. Nome: `kpi-<código>-<gráfico>-AAAA-MM-DD.png`. Card sem dados: botão desabilitado. O botão não aparece na impressão. Falha na captura exibe um aviso. |
+
+## Gráfico da evolução
+
+Pedido do usuário em 2026-12-20, após comparar três alternativas na sandbox (`/sandbox/evolucao-realizado`): a "A".
+
+| Nº | Assunto | Decisão |
+|---|---|---|
+| D-41 | Gráfico da evolução | O gráfico de áreas dá lugar a uma linha suave do realizado de cada período, sobre a "Zona da meta" (faixa verde acima da meta, ou abaixo dela em "Quanto menos, melhor") e com a meta tracejada. Acima do gráfico, o período mais recente: valor exato, variação em % sobre o período anterior (em cor neutra, como na D-15; "Primeiro período com ajuste" quando não há anterior ou ele é zero), a situação "Na meta", "Abaixo da meta" ou "Acima da meta" (com ícone e texto; realizado igual à meta conta como na meta) e a meta. O último ponto leva o valor numa pílula; a dica mostra período, realizado, meta, % da meta (omitido com meta zero) e a situação. A legenda com caixas de seleção sai (a meta vem rotulada no gráfico). Eixo com marcas redondas, sem partir de zero (valores positivos nunca ficam abaixo dele). Mantém a D-32 (um ponto por período, sem acumular), a tabela equivalente (Período, Realizado e Meta) e a exportação em PNG (D-40). |
