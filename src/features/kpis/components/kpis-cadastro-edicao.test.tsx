@@ -24,7 +24,19 @@ describe('KpisCadastro: edição e referências (CA-16)', () => {
 
     expect(await screen.findByRole('cell', { name: 'Receita total' })).toBeVisible()
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-    expect(colecaoKpis.listar()).toHaveLength(4)
+    expect(colecaoKpis.listar()).toHaveLength(6)
+  })
+
+  it('CA-06: mantém o realizado ao editar', async () => {
+    await clicar('Editar F-01')
+    const realizado = await screen.findByRole('spinbutton', { name: 'Realizado' })
+    expect(realizado).toHaveValue(1000000)
+    await userEvent.clear(realizado)
+    await userEvent.type(realizado, '900000')
+    await salvarKpi()
+
+    await screen.findByRole('cell', { name: 'Receita líquida' })
+    expect(colecaoKpis.listar().find((kpi) => kpi.codigo === 'F-01')?.realizado).toBe(900000)
   })
 
   it('editar aceita manter o próprio código, mas recusa o de outro KPI', async () => {

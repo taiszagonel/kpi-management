@@ -21,7 +21,7 @@ export function DetalheKpi({ kpi }: { kpi: Kpi }) {
   return (
     <div className="space-y-6">
       <Bloco titulo="Identificação" itens={[['Código', kpi.codigo], ['Nome', kpi.nome], ['Descrição', kpi.descricao], ['Categoria', kpi.categoria], ['Objetivo estratégico', kpi.objetivo]]} />
-      <Bloco titulo="Medição" itens={[['Unidade de medida', kpi.unidade], ['Polaridade', kpi.polaridade], ['Método de consolidação', kpi.consolidacao], ['Periodicidade', kpi.periodicidade], ['Meta', kpi.meta.toLocaleString('pt-BR')], ['Defasagem esperada', kpi.defasagem?.toString()]]} />
+      <Bloco titulo="Medição" itens={[['Unidade de medida', kpi.unidade], ['Polaridade', kpi.polaridade], ['Método de consolidação', kpi.consolidacao], ['Periodicidade', kpi.periodicidade], ['Meta', kpi.meta.toLocaleString('pt-BR')], ['Realizado', kpi.realizado.toLocaleString('pt-BR')], ['Defasagem esperada', kpi.defasagem?.toString()]]} />
       <Bloco titulo="Gestão" itens={[['Responsável pela apuração', kpi.responsavel], ['Início da vigência', kpi.vigencia], ['Status', kpi.status], ['Versão', kpi.versao]]} />
       <Bloco titulo="Relações" itens={[['KPIs relacionados', kpi.relacionados.join(', ')]]} />
     </div>

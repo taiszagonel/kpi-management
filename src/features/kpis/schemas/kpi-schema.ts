@@ -6,7 +6,7 @@ const numero = (texto: string) => Number.isFinite(Number(texto.replace(',', '.')
 
 export const VALORES_INICIAIS_KPI = {
   codigo: '', nome: '', descricao: '', categoria: '', objetivo: '',
-  unidade: '', polaridade: '', consolidacao: '', periodicidade: '', meta: '', defasagem: '',
+  unidade: '', polaridade: '', consolidacao: '', periodicidade: '', meta: '', realizado: '0', defasagem: '',
   responsavel: '', vigencia: '', status: 'Ativo' as (typeof STATUS_KPI)[number], relacionados: [] as string[],
 }
 
@@ -23,6 +23,7 @@ export function criarKpiSchema(codigosExistentes: readonly string[]) {
     consolidacao: obrigatorio('Método de consolidação'),
     periodicidade: obrigatorio('Periodicidade'),
     meta: z.string().trim().min(1, 'Meta é obrigatória').refine(numero, 'Meta deve ser um número'),
+    realizado: z.string().trim().min(1, 'Realizado é obrigatório').refine(numero, 'Realizado deve ser um número'),
     defasagem: z.string().trim().regex(/^\d*$/, 'Defasagem deve ser um número inteiro de meses'),
     responsavel: obrigatorio('Responsável pela apuração'),
     vigencia: obrigatorio('Início da vigência'),

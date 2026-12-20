@@ -35,6 +35,7 @@ export function BlocoMedicao() {
       <CampoSelecaoFormulario nome="consolidacao" rotulo="Método de consolidação" opcoes={consolidacoes} />
       <CampoSelecaoFormulario nome="periodicidade" rotulo="Periodicidade" opcoes={periodicidades} />
       <CampoTexto rotulo="Meta" type="number" step="any" {...campo('meta')} />
+      <CampoTexto rotulo="Realizado" type="number" step="any" {...campo('realizado')} />
       <CampoTexto rotulo="Defasagem esperada" type="number" min={0} ajuda="Opcional." {...campo('defasagem')} />
     </Bloco>
   )

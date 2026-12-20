@@ -15,6 +15,7 @@ export type Kpi = {
   consolidacao: string
   periodicidade: string
   meta: number
+  realizado: number
   defasagem?: number
   responsavel: string
   vigencia: string

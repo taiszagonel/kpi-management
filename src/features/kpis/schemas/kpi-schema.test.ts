@@ -33,6 +33,13 @@ describe('criarKpiSchema', () => {
     expect(mensagens({ ...validos, meta: '1.5' })).toEqual([])
   })
 
+  it('CA-06: exige o realizado numérico, com 0 como valor inicial', () => {
+    expect(VALORES_INICIAIS_KPI.realizado).toBe('0')
+    expect(mensagens({ ...validos, realizado: '' })).toContain('realizado: Realizado é obrigatório')
+    expect(mensagens({ ...validos, realizado: 'abc' })).toContain('realizado: Realizado deve ser um número')
+    expect(mensagens({ ...validos, realizado: '950,5' })).toEqual([])
+  })
+
   it('CA-03: defasagem é opcional e, se preenchida, inteira', () => {
     expect(mensagens({ ...validos, defasagem: '' })).toEqual([])
     expect(mensagens({ ...validos, defasagem: '3' })).toEqual([])

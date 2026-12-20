@@ -24,6 +24,7 @@ describe('KpisCadastro: ações de linha (CA-16)', () => {
 
     ;['Identificação', 'Medição', 'Gestão', 'Relações'].forEach((bloco) => expect(within(gaveta).getByRole('group', { name: bloco })).toBeVisible())
     ;['Margem bruta', 'Trimestral', 'Ana Souza', 'F-01'].forEach((texto) => expect(within(gaveta).getByText(texto)).toBeVisible())
+    expect(within(gaveta).getByText('Realizado')).toBeVisible()
     expect(within(gaveta).queryByRole('button', { name: 'Salvar' })).not.toBeInTheDocument()
     expect(within(gaveta).queryByRole('textbox')).not.toBeInTheDocument()
     await userEvent.click(within(gaveta).getAllByRole('button', { name: 'Fechar' })[1])

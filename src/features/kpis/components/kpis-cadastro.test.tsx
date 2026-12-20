@@ -32,7 +32,7 @@ describe('KpisCadastro', () => {
     const gaveta = await gavetaKpi()
     const campos = {
       Identificação: ['Código', 'Nome', 'Descrição', 'Categoria', 'Objetivo estratégico'],
-      Medição: ['Unidade de medida', 'Polaridade', 'Método de consolidação', 'Periodicidade', 'Meta', 'Defasagem esperada'],
+      Medição: ['Unidade de medida', 'Polaridade', 'Método de consolidação', 'Periodicidade', 'Meta', 'Realizado', 'Defasagem esperada'],
       Gestão: ['Responsável pela apuração', 'Início da vigência', 'Status', 'Versão'],
       Relações: ['KPIs relacionados'],
     }
