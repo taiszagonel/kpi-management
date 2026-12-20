@@ -53,7 +53,7 @@ describe('PainelKpis', () => {
 
     expect(cabecalho('KPIs por categoria')).toHaveTextContent('3categorias')
     expect(cabecalho('KPIs por periodicidade')).toHaveTextContent('4KPIs ativos')
-    expect(cabecalho('Realizado / meta')).toHaveTextContent('2 de 4a até 10% da meta')
+    expect(cabecalho('Realizado / meta')).toHaveTextContent('1 de 4atingiram a meta')
   })
 
   it('CA-05: avisa os KPIs com meta zero e os tira dos blocos', () => {

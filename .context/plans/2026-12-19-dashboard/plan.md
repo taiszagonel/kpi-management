@@ -107,5 +107,5 @@ O usuário avaliou numa sandbox (já removida) três variantes de cada gráfico 
 
 - **Gráficos próprios, sem `recharts`:** `GraficoPizza` e a extensão do `GraficoBarras` (seção 5) foram retirados; o desenho fica na feature `dashboard` (SVG e HTML). Nenhum componente compartilhado mudou, e a rota `/` volta a ser carregada junto com o pacote.
 - **Tokens:** `categoria-1` a `categoria-8` ganham `categoria-N-foreground` (ícone sobre a cor) e nova paleta, validada para daltonismo e contraste ≥ 3:1 nos dois temas; novos `grafico-barra` e `grafico-meta`.
-- **CA-09 (novo):** dado KPIs ativos, então o título de cada gráfico mostra o número principal (categorias, KPIs ativos, "N de M a até 10% da meta") — `painel-kpis.test.tsx` › "CA-09".
+- **CA-09 (novo):** dado KPIs ativos, então o título de cada gráfico mostra o número principal (categorias, KPIs ativos, "N de M atingiram a meta") — `painel-kpis.test.tsx` › "CA-09".
 - CA-03 e CA-05 passam a ser verificados pelo texto de cada gráfico (lista de categorias, colunas e blocos), já que não há mais tabela equivalente; o aviso de meta zero não mudou.
