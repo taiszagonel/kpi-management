@@ -4,6 +4,7 @@ import { BarraLateral } from './barra-lateral/barra-lateral'
 import { GavetaNavegacao } from './barra-lateral/gaveta-navegacao'
 import { useBarraRecolhida } from './barra-lateral/use-barra-recolhida'
 import { criarItensMenu } from './nav-config'
+import { RolarAoTopo } from './rolar-ao-topo'
 
 type PropsAppShell = { children: ReactNode; aoSair?: () => void }
 
@@ -12,6 +13,7 @@ export function AppShell({ children, aoSair }: PropsAppShell) {
   const itens = criarItensMenu()
   return (
     <div className="min-h-dvh md:flex">
+      <RolarAoTopo />
       <aside className="sticky top-0 hidden h-dvh shrink-0 md:block print:hidden">
         <BarraLateral itens={itens} recolhida={recolhida} aoAlternar={alternar} aoSair={aoSair} />
       </aside>
