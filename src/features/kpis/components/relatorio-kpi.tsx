@@ -29,9 +29,9 @@ export function RelatorioKpi({ id }: { id: string }) {
       <ConteudoPagina sobreposto>
         <div className="space-y-4">
           <ResumoKpi kpi={kpi} />
-          <AjusteRealizado kpi={kpi} />
           <RealizadoMensalKpi kpi={kpi} />
           <EvolucaoKpi kpi={kpi} />
+          <AjusteRealizado kpi={kpi} />
           <HistoricoKpi kpi={kpi} />
           <FichaKpi kpi={kpi} />
         </div>
