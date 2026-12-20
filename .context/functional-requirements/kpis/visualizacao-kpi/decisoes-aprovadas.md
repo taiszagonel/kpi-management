@@ -34,3 +34,24 @@ Pedido: o ajuste recebe apenas o valor do mês e a competência, com Incrementar
 | D-13 | Evolução | Um ponto por competência, em ordem de mês, com o acumulado e a meta, a partir de "Início" (saldo sem lançamento). O último ponto é o realizado atual. |
 | D-14 | Histórico | Segue a ordem de registro, com "Valor anterior" e "Novo valor" do momento do ajuste, mesmo em ajustes de meses passados. |
 | D-15 | Card por competência | Pedido do usuário em 2026-12-20, após comparar três variantes na sandbox: colunas com os meses no eixo X, valores no eixo Y e linha da média. Cada mês é selecionável, com o mais recente já escolhido. O painel mostra o mês escolhido (valor e diferença para a competência anterior com ajuste) e, no mesmo estilo, "Total do período", "Média por competência" e "Maior valor". Total e média consideram só as competências com ajuste (D-12). A "Soma até este mês" foi retirada a pedido do usuário, por repetir o total. |
+
+## Polaridade "Quanto menos, melhor"
+
+Aprovadas pelo usuário em 2026-12-20, na revisão do [plano](../../../plans/2026-12-20-polaridade-menor-melhor/plan.md).
+
+Pedido: num KPI em "dias" com a polaridade "Quanto menos, melhor", todo valor abaixo da meta é bom (meta 5 e realizado 4 resultam em 120%), e o realizado não soma os dias dos meses.
+
+As decisões abaixo valem só para essa polaridade. Os KPIs "Quanto mais, melhor" seguem as D-03 e D-08 a D-15 sem mudança.
+
+| Nº | Assunto | Decisão |
+|---|---|---|
+| D-16 | Atingimento | `(2 − realizado ÷ meta) × 100`, com mínimo de 0%. Altera, nessa polaridade, a regra "mesma conta" do [plano do dashboard](../../../plans/2026-12-19-dashboard/plan.md). |
+| D-17 | Alcance | Vale para qualquer unidade de medida, não só "dias". |
+| D-18 | Realizado do KPI | É o valor da competência mais recente, sem somar os meses; lançar um mês anterior não o altera. O método de consolidação segue sem efeito no cálculo (altera a D-03 e a D-11). |
+| D-19 | Mesmo mês | Um novo lançamento substitui o valor da competência. O formulário não mostra o seletor Incrementar / Decrementar (altera a D-07 e a D-08). |
+| D-20 | KPI sem apuração | Sem lançamento e com realizado 0, o atingimento aparece como "—" e o KPI fica fora dos blocos de "Realizado / meta" do dashboard, com aviso. |
+| D-21 | Valor zero | O formulário aceita 0, que resulta em 200%. |
+| D-22 | Evolução e histórico | A evolução mostra o valor de cada competência, sem acumular nem partir de "Início" (altera a D-13). "Valor anterior" e "Novo valor" do histórico são os da competência lançada (altera a D-14). |
+| D-23 | Edição pelo cadastro | O realizado digitado vira o valor da competência atual. Trocar a polaridade de um KPI com lançamentos recalcula o realizado pela regra da nova polaridade, salvo se o realizado também foi editado. |
+| D-24 | Card por competência | Nessa polaridade, o painel oculta o "Total do período", mantém a média e mostra "Menor valor" no lugar de "Maior valor" (altera a D-15). |
+| D-25 | Lista de polaridades | Pedido do usuário em 2026-12-20: a polaridade passa a ser uma lista fixa com "Quanto mais, melhor" e "Quanto menos, melhor", e a tela de cadastro de polaridades é excluída, para que os cálculos não dependam de um texto editável. |
