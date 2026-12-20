@@ -50,10 +50,10 @@ describe('calcularAtingimentos', () => {
     expect(calcularAtingimentos([criarKpiTeste({ meta: 5, realizado: 4 })]).itens[0].percentual).toBe(80)
   })
 
-  it('CA-06: deixa de fora o quanto menos, melhor sem lançamento e com realizado 0', () => {
+  it('CA-06: separa o quanto menos, melhor sem lançamento e com realizado 0', () => {
     const kpi = criarKpiTeste({ polaridade: 'Quanto menos, melhor', meta: 5, realizado: 0 })
     const resultado = calcularAtingimentos([kpi])
 
-    expect(resultado).toMatchObject({ itens: [], semApuracao: 1 })
+    expect(resultado).toMatchObject({ itens: [], semApuracao: [kpi] })
   })
 })

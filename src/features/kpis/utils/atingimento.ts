@@ -13,12 +13,12 @@ function calcularPercentual({ realizado, meta, polaridade }: Kpi) {
   return arredondar((ehMenorMelhor(polaridade) ? Math.max(0, 2 - razao) : razao) * 100)
 }
 
-/** Atingimento em %, dos mais próximos de 100% aos mais distantes (empate pelo código); fora ficam a meta zero e o KPI sem apuração. */
+/** Atingimento em %, dos mais próximos de 100% aos mais distantes (empate pelo código); fora ficam a meta zero e o KPI sem apuração, devolvido à parte em `semApuracao`. */
 export function calcularAtingimentos(kpis: readonly Kpi[]): ResultadoAtingimento {
   const comMeta = kpis.filter((kpi) => kpi.meta !== 0)
   const apurados = comMeta.filter(temApuracao)
   const itens = apurados
     .map((kpi) => ({ kpi, percentual: calcularPercentual(kpi) }))
     .sort((a, b) => distancia(a) - distancia(b) || a.kpi.codigo.localeCompare(b.kpi.codigo))
-  return { itens, metaZero: kpis.length - comMeta.length, semApuracao: comMeta.length - apurados.length }
+  return { itens, metaZero: kpis.length - comMeta.length, semApuracao: comMeta.filter((kpi) => !temApuracao(kpi)) }
 }

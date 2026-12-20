@@ -1,7 +1,7 @@
-import type { Atingimento } from '@/features/kpis'
+import type { ItemAtingimento } from '../types/dashboard'
 import { BlocoAtingimento } from './bloco-atingimento'
 
-export function PainelAtingimento({ itens }: { itens: Atingimento[] }) {
+export function PainelAtingimento({ itens }: { itens: ItemAtingimento[] }) {
   return (
     <>
       <p className="text-legenda text-muted-foreground mb-3 flex items-center gap-2">

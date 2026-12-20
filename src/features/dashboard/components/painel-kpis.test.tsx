@@ -80,12 +80,16 @@ describe('PainelKpis', () => {
     expect(screen.getByText('2 KPIs ativos com meta zero')).toBeVisible()
   })
 
-  it('CA-06: avisa os KPIs quanto menos, melhor sem apuração e os tira dos blocos', () => {
+  it('CA-06: mostra o KPI quanto menos, melhor sem apuração com — e fora da contagem de metas atingidas', () => {
     colecaoKpis.atualizar('kpi-2', { realizado: 0 })
     renderizar()
 
-    expect(screen.getByText('1 KPI ativo sem apuração')).toBeVisible()
-    expect(itensDe('Realizado / meta')).toHaveLength(6)
+    const bloco = itensDe('Realizado / meta').find((item) => item.textContent?.includes('Tempo médio de resolução de dúvidas'))
+
+    expect(bloco).toHaveTextContent('—')
+    expect(itensDe('Realizado / meta')).toHaveLength(7)
+    expect(itensDe('Realizado / meta')[6]).toBe(bloco)
+    expect(screen.queryByText(/sem apuração/)).not.toBeInTheDocument()
   })
 
   it('CA-07: mostra a mensagem vazia sem KPIs ativos', () => {
