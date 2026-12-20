@@ -49,7 +49,7 @@ As decisões abaixo valem só para essa polaridade. Os KPIs "Quanto mais, melhor
 | D-17 | Alcance | Vale para qualquer unidade de medida, não só "dias". |
 | D-18 | Realizado do KPI | É o valor da competência mais recente, sem somar os meses; lançar um mês anterior não o altera. O método de consolidação segue sem efeito no cálculo (altera a D-03 e a D-11). |
 | D-19 | Mesmo mês | Um novo lançamento substitui o valor da competência. O formulário não mostra o seletor Incrementar / Decrementar (altera a D-07 e a D-08). |
-| D-20 | KPI sem apuração | Sem lançamento e com realizado 0, o atingimento aparece como "—" e o KPI fica fora dos blocos de "Realizado / meta" do dashboard, com aviso. |
+| D-20 | KPI sem apuração | Sem lançamento e com realizado 0, o atingimento aparece como "—" e o KPI continua nos blocos de "Realizado / meta" do dashboard, com "—", sempre no fim da lista e fora da contagem de metas atingidas, sem aviso (alterada em 2026-12-20, a pedido do usuário: antes ficava fora dos blocos, com aviso). |
 | D-21 | Valor zero | O formulário aceita 0, que resulta em 200%. |
 | D-22 | Evolução e histórico | A evolução mostra o valor de cada competência, sem acumular nem partir de "Início" (altera a D-13). "Valor anterior" e "Novo valor" do histórico são os da competência lançada (altera a D-14). |
 | D-23 | Edição pelo cadastro | O realizado digitado vira o valor da competência atual. Trocar a polaridade de um KPI com lançamentos recalcula o realizado pela regra da nova polaridade, salvo se o realizado também foi editado. |

@@ -38,7 +38,7 @@ Nenhum componente novo é necessário.
 | P1. Alcance por unidade | D-17: todas as unidades | CA-01 | Decidido |
 | P2. Vários meses | D-18: competência mais recente | CA-02 | Decidido |
 | P3. Mesmo mês | D-19: substitui | CA-03 | Decidido |
-| P4. KPI sem apuração | D-20: "—" e fora dos blocos | CA-06 | Decidido |
+| P4. KPI sem apuração | D-20: "—" e no fim dos blocos | CA-06 | Decidido |
 | P5. Valor zero | D-21: aceito | CA-03 | Decidido |
 | P6. Somas no card "Realizado por competência" (D-15) | Decidido em 2026-12-20: ocultar o total, manter a média e trocar "Maior valor" por "Menor valor" | CA-07 | Decidido |
 
@@ -72,7 +72,7 @@ Salvo indicação, os testes ficam em `src/features/kpis/`, ao lado do arquivo t
 | CA-03 | D-19, D-21 | Dado 4 lançado no mês, quando lança 3 no mesmo mês, então o valor é 3; o seletor de sentido não aparece; 0 é aceito e gravado só nessa polaridade | `ajustar-realizado.test.ts` › "substitui o valor do mês" e "grava o primeiro lançamento zero"; `ajuste-schema.test.ts` › "aceita zero só em quanto menos, melhor"; `relatorio-competencia.test.tsx` › "não mostra o sentido do ajuste" | Unitário + Integração |
 | CA-04 | D-22 | Dado 6 em novembro e 4 em dezembro, então a evolução mostra 6 e 4, sem "Início", e o histórico mostra os valores de cada mês | `relatorio-competencia.test.tsx` › "a evolução mostra o valor de cada mês" | Integração |
 | CA-05 | D-23 | Dado um KPI com lançamentos, quando edita o realizado, então ele vira o valor do mês atual; quando só troca a polaridade, então o realizado é recalculado | `kpis-cadastro-edicao.test.tsx` › "editar o realizado substitui o mês atual" e "trocar a polaridade recalcula o realizado" | Integração |
-| CA-06 | D-20 | Dado um KPI sem lançamento e com realizado 0, então o relatório mostra "—" e o dashboard o deixa fora dos blocos, com aviso | `relatorio-kpi.test.tsx` › "mostra — sem apuração"; `src/features/dashboard/components/painel-kpis.test.tsx` › "avisa os KPIs sem apuração" | Integração |
+| CA-06 | D-20 | Dado um KPI sem lançamento e com realizado 0, então o relatório mostra "—" e o dashboard o mantém nos blocos, com "—" (D-20, alterada em 2026-12-20) | `relatorio-kpi.test.tsx` › "mostra — sem apuração"; `src/features/dashboard/components/painel-kpis.test.tsx` › "mostra o KPI quanto menos, melhor sem apuração com —" | Integração |
 | CA-07 | P6 | Números do painel do card por competência nessa polaridade | `relatorio-competencia.test.tsx` › "o painel não soma os meses" | Integração |
 
 Teste existente que muda: em `painel-kpis.test.tsx`, "1 de 4 atingiram a meta" vira "0 de 4", pois o KPI contado tem 30 para uma meta de 24 (75%).
