@@ -65,6 +65,31 @@ describe('RelatorioKpi: competência', () => {
     expect(card.compareDocumentPosition(secao('Evolução do realizado')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
+  it('D-15: detalha a competência escolhida, com a mais recente já selecionada', async () => {
+    await registrar('Incrementar', '100')
+    await registrar('Incrementar', '30', '11/2026')
+    const card = within(secao('Realizado por competência'))
+    expect(card.getByRole('button', { name: 'dez/26, R$ 100' })).toHaveAttribute('aria-pressed', 'true')
+    expect(card.getByText('em relação a nov/26')).toHaveTextContent('+R$ 70 em relação a nov/26')
+
+    await userEvent.click(card.getByRole('button', { name: 'nov/26, R$ 30' }))
+
+    expect(card.getByRole('button', { name: 'nov/26, R$ 30' })).toHaveAttribute('aria-pressed', 'true')
+    expect(card.getByText('Primeira competência com ajuste')).toBeVisible()
+    expect(card.queryByText('Soma até este mês')).not.toBeInTheDocument()
+  })
+
+  it('D-15: mostra a média no gráfico e o total, a média e o maior valor no painel', async () => {
+    await registrar('Incrementar', '100')
+    await registrar('Decrementar', '20', '11/2026')
+
+    const card = within(secao('Realizado por competência'))
+    expect(card.getByText('Média')).toBeInTheDocument()
+    expect(card.getByText('Total do período').parentElement).toHaveTextContent('R$ 80')
+    expect(card.getByText('Média por competência').parentElement).toHaveTextContent('R$ 40')
+    expect(card.getByText('Maior valor, dez/26').parentElement).toHaveTextContent('R$ 100')
+  })
+
   it('CA-06: a evolução mostra as competências em ordem, mesmo com ajuste retroativo', async () => {
     await registrar('Incrementar', '100')
     await registrar('Incrementar', '50', '10/2026')

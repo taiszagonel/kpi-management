@@ -1,20 +1,42 @@
+import { useState } from 'react'
 import { Cartao } from '@/components/design-system'
-import { GraficoBarras } from '@/components/design-system/graficos'
+import { GraficoVazio } from '@/components/design-system/graficos/grafico-vazio'
+import { TabelaEquivalente } from '@/components/design-system/graficos/tabela-equivalente'
 import { useLancamentos } from '../hooks/use-lancamentos'
 import type { Kpi } from '../types/kpi'
-import { formatarCompetencia, saldosPorCompetencia } from '../utils/competencia'
-import { formatarValorExato } from '../utils/formatar-kpi'
+import { type ValorCompetencia, formatarCompetencia, saldosPorCompetencia } from '../utils/competencia'
+import { formatarValorExato, formatarValorKpi } from '../utils/formatar-kpi'
+import { resumirSaldos } from '../utils/resumo-competencia'
+import { GraficoCompetencias } from './grafico-competencias'
+import { PainelCompetencia } from './painel-competencia'
 
-/** Uma barra por competência com ajuste, com o saldo dos ajustes do mês; a competência mais recente fica em destaque. */
+const TITULO = 'Realizado por competência'
+
+function ConteudoCompetencias({ saldos, unidade }: { saldos: ValorCompetencia[]; unidade: string }) {
+  const [escolhida, setEscolhida] = useState<string>()
+  const encontrada = saldos.findIndex(({ competencia }) => competencia === escolhida)
+  const indice = encontrada === -1 ? saldos.length - 1 : encontrada
+  const formatarValor = (valor: number) => formatarValorKpi(valor, unidade)
+  const formatarExato = (valor: number) => formatarValorExato(valor, unidade)
+  const linhas = saldos.map(({ competencia, valor }) => ({ rotulo: formatarCompetencia(competencia), valores: [formatarExato(valor)] }))
+  return (
+    <div className="relative flex flex-col gap-6 lg:flex-row">
+      <GraficoCompetencias saldos={saldos} media={resumirSaldos(saldos).media} indice={indice}
+        formatarValor={formatarValor} formatarExato={formatarExato} aoEscolher={setEscolhida} />
+      <PainelCompetencia saldos={saldos} indice={indice} formatarValor={formatarValor} />
+      <TabelaEquivalente titulo={TITULO} colunas={['Competência', 'Realizado do mês']} linhas={linhas} />
+    </div>
+  )
+}
+
+/** Uma coluna por competência com ajuste, com o saldo dos ajustes do mês; a mais recente já vem escolhida. */
 export function RealizadoMensalKpi({ kpi }: { kpi: Kpi }) {
   const saldos = saldosPorCompetencia(useLancamentos(kpi.id))
-  const itens = saldos.map(({ competencia, valor }, indice) => ({
-    id: competencia, nome: formatarCompetencia(competencia), valor, destaque: indice === saldos.length - 1,
-  }))
   return (
-    <Cartao titulo="Realizado por competência" nivelTitulo={2} className="break-inside-avoid">
-      <GraficoBarras titulo="Realizado por competência" medida="Realizado do mês" itens={itens}
-        formatarValor={(valor) => formatarValorExato(valor, kpi.unidade)} mensagemVazia="Nenhum ajuste registrado ainda." />
+    <Cartao titulo={TITULO} nivelTitulo={2} className="break-inside-avoid">
+      {saldos.length === 0
+        ? <GraficoVazio mensagem="Nenhum ajuste registrado ainda." />
+        : <ConteudoCompetencias saldos={saldos} unidade={kpi.unidade} />}
     </Cartao>
   )
 }
