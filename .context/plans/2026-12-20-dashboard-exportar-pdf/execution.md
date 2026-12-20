@@ -19,4 +19,5 @@ CA-01 a CA-05 por testes automatizados (35 testes em `src/lib` e `src/features/d
 
 ## Commits
 
-Nenhum ainda.
+- `f2dd75c` feat(dashboard): exporta o dashboard em PDF
+- `d70535e` docs(dashboard): registra o plano e a execução da exportação em PDF
