@@ -1,5 +1,4 @@
-import type { Kpi } from '@/features/kpis'
-import { calcularAtingimentos } from '../utils/atingimento'
+import { calcularAtingimentos, type Kpi } from '@/features/kpis'
 import { avisoMetaZero } from '../utils/formatar'
 import { CartaoGrafico } from './cartao-grafico'
 import { MensagemVazia } from './mensagem-vazia'

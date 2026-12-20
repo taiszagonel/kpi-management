@@ -7,6 +7,7 @@ import { colecaoKpis } from '../data/colecao-kpis'
 import type { KpiFormulario } from '../schemas/kpi-schema'
 import type { Kpi } from '../types/kpi'
 import { converterFormulario, criarKpi } from '../utils/criar-kpi'
+import { registrarMudanca, removerLancamentos } from '../utils/lancamentos'
 import { atualizarReferencias } from '../utils/referencias-kpi'
 import { AcoesLinhaKpi, type AcaoKpi } from './acoes-linha-kpi'
 import { COLUNAS_KPI } from './colunas-kpi'
@@ -27,6 +28,7 @@ export function KpisCadastro({ titulo, descricao }: Props) {
       const dados = converterFormulario(valores)
       colecaoKpis.atualizar(item.id, dados)
       if (dados.codigo !== item.codigo) atualizarReferencias(item.codigo, dados.codigo)
+      registrarMudanca({ kpiId: item.id, anterior: item.realizado, novo: dados.realizado }, 'Edição do cadastro')
     }
     fechar()
   }
@@ -34,6 +36,7 @@ export function KpisCadastro({ titulo, descricao }: Props) {
     if (!estado?.item) return
     colecaoKpis.remover(estado.item.id)
     atualizarReferencias(estado.item.codigo)
+    removerLancamentos(estado.item.id)
   }
   const modoGaveta = estado && estado.modo !== 'excluir' ? estado.modo : null
   return (

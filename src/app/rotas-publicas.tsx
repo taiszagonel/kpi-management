@@ -21,6 +21,15 @@ const rotaDesignSystem: RouteObject = {
   },
 }
 
+const rotaKpi: RouteObject = {
+  path: paths.kpi,
+  HydrateFallback: () => null,
+  lazy: async () => {
+    const { KpiRoute } = await import('./routes/kpi')
+    return { Component: KpiRoute }
+  },
+}
+
 /** Sem menu lateral: o router a monta fora do `RootRoute`. */
 export const rotaLogin: RouteObject = { path: paths.login, element: <LoginRoute /> }
 
@@ -28,6 +37,7 @@ export function criarRotasPublicas({ exibirDesignSystem }: OpcoesRotas): RouteOb
   return [
     { path: paths.inicio, element: <InicioRoute /> },
     { path: paths.kpis, element: <KpisRoute /> },
+    rotaKpi,
     { path: paths.unidades, element: <UnidadesRoute /> },
     { path: paths.periodicidades, element: <PeriodicidadesRoute /> },
     { path: paths.categorias, element: <CategoriasRoute /> },

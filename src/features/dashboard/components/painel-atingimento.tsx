@@ -1,4 +1,4 @@
-import type { Atingimento } from '../types/dashboard'
+import type { Atingimento } from '@/features/kpis'
 import { BlocoAtingimento } from './bloco-atingimento'
 
 export function PainelAtingimento({ itens }: { itens: Atingimento[] }) {

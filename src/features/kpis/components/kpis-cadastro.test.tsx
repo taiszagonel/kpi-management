@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { cadastroUnidades } from '@/features/cadastros-auxiliares'
 import { colecaoKpis } from '../data/colecao-kpis'
@@ -10,7 +11,7 @@ describe('KpisCadastro', () => {
   beforeEach(() => {
     colecaoKpis.reiniciar()
     cadastroUnidades.colecao.reiniciar()
-    render(<KpisCadastro titulo="KPIs" descricao="Indicadores." />)
+    render(<MemoryRouter><KpisCadastro titulo="KPIs" descricao="Indicadores." /></MemoryRouter>)
   })
 
   it('CA-04: o botão Novo cadastro fica no cabeçalho, o cartão não tem título e as colunas não ordenam', () => {

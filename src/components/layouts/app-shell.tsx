@@ -12,11 +12,11 @@ export function AppShell({ children, exibirDesignSystem = false }: PropsAppShell
   const itens = criarItensMenu({ exibirDesignSystem })
   return (
     <div className="min-h-dvh md:flex">
-      <aside className="sticky top-0 hidden h-dvh shrink-0 md:block">
+      <aside className="sticky top-0 hidden h-dvh shrink-0 md:block print:hidden">
         <BarraLateral itens={itens} recolhida={recolhida} aoAlternar={alternar} />
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="bg-card border-b px-2 py-1 md:hidden">
+        <header className="bg-card border-b px-2 py-1 md:hidden print:hidden">
           <GavetaNavegacao itens={itens} />
         </header>
         <main className="@container relative isolate flex-1 overflow-clip">
@@ -24,7 +24,7 @@ export function AppShell({ children, exibirDesignSystem = false }: PropsAppShell
             data-testid="marca-dagua"
             aria-hidden="true"
             versao="colorido"
-            className="pointer-events-none absolute right-4 bottom-0 -z-10 w-96 translate-y-1/4 opacity-10 select-none"
+            className="pointer-events-none absolute print:hidden right-4 bottom-0 -z-10 w-96 translate-y-1/4 opacity-10 select-none"
           />
           {children}
         </main>

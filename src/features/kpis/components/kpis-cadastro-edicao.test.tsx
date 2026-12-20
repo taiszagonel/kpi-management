@@ -1,7 +1,9 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { colecaoKpis } from '../data/colecao-kpis'
+import { colecaoLancamentos } from '../data/colecao-lancamentos'
 import { KpisCadastro } from './kpis-cadastro'
 import { salvarKpi } from './preencher-kpi'
 
@@ -10,7 +12,8 @@ const clicar = (nome: string) => userEvent.click(screen.getByRole('button', { na
 describe('KpisCadastro: edição e referências (CA-16)', () => {
   beforeEach(() => {
     colecaoKpis.reiniciar()
-    render(<KpisCadastro titulo="KPIs" descricao="Indicadores." />)
+    colecaoLancamentos.reiniciar()
+    render(<MemoryRouter><KpisCadastro titulo="KPIs" descricao="Indicadores." /></MemoryRouter>)
   })
 
   it('editar abre o formulário preenchido e salvar atualiza a linha e fecha', async () => {
@@ -37,6 +40,22 @@ describe('KpisCadastro: edição e referências (CA-16)', () => {
 
     await screen.findByRole('cell', { name: 'Receita líquida' })
     expect(colecaoKpis.listar().find((kpi) => kpi.codigo === 'F-01')?.realizado).toBe(900000)
+  })
+
+  it('CA-07: mudar o realizado gera lançamento e não mudar não gera', async () => {
+    await clicar('Editar F-01')
+    await salvarKpi()
+    await screen.findByRole('cell', { name: 'Receita líquida' })
+    expect(colecaoLancamentos.listar()).toHaveLength(0)
+
+    await clicar('Editar F-01')
+    const realizado = await screen.findByRole('spinbutton', { name: 'Realizado' })
+    await userEvent.clear(realizado)
+    await userEvent.type(realizado, '900000')
+    await salvarKpi()
+
+    await screen.findByRole('cell', { name: 'Receita líquida' })
+    expect(colecaoLancamentos.listar()).toMatchObject([{ kpiId: 'kpi-1', anterior: 1000000, variacao: -100000, novo: 900000 }])
   })
 
   it('editar aceita manter o próprio código, mas recusa o de outro KPI', async () => {

@@ -1,5 +1,5 @@
-import type { Kpi } from '@/features/kpis'
-import type { Atingimento, ResultadoAtingimento } from '../types/dashboard'
+import type { Atingimento, ResultadoAtingimento } from '../types/atingimento'
+import type { Kpi } from '../types/kpi'
 
 const META_ATINGIDA = 100
 const arredondar = (valor: number) => Math.round(valor * 100) / 100

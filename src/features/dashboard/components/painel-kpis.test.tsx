@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { cadastroCategorias, cadastroPeriodicidades } from '@/features/cadastros-auxiliares'
 import { colecaoKpis } from '@/features/kpis'
@@ -9,7 +10,8 @@ const cartao = (titulo: string) => screen.getByRole('heading', { level: 2, name:
 const itensDe = (titulo: string) => within(cartao(titulo)).getAllByRole('listitem')
 const textosDe = (titulo: string) => itensDe(titulo).map((item) => item.textContent)
 const inativarTodos = () => colecaoKpis.listar().forEach((kpi) => colecaoKpis.atualizar(kpi.id, { status: 'Inativo' }))
-const renderizar = () => render(<PainelKpis titulo="Dashboard" descricao="Resumo." />)
+const painel = <MemoryRouter><PainelKpis titulo="Dashboard" descricao="Resumo." /></MemoryRouter>
+const renderizar = () => render(painel)
 
 describe('PainelKpis', () => {
   beforeEach(() => {
@@ -34,6 +36,15 @@ describe('PainelKpis', () => {
     expect(bloco).toHaveTextContent('Quanto mais, melhor')
     expect(bloco).toHaveTextContent('R$ 1 mi de R$ 1,2 mi')
     expect(itensDe('Realizado / meta')[0]).toHaveTextContent('Satisfação do cliente')
+  })
+
+  it('CA-02: o card abre o relatório do KPI', () => {
+    renderizar()
+    const card = within(cartao('Realizado / meta')).getByRole('link', { name: /Receita líquida/ })
+
+    expect(card).toHaveAttribute('href', '/kpis/kpi-1')
+    card.focus()
+    expect(card).toHaveFocus()
   })
 
   it('CA-03: ao passar o mouse numa categoria, o centro da meia-lua mostra o percentual dela', async () => {
@@ -63,7 +74,7 @@ describe('PainelKpis', () => {
     expect(screen.getByText('1 KPI ativo com meta zero')).toBeVisible()
     expect(itensDe('Realizado / meta')).toHaveLength(3)
     colecaoKpis.atualizar('kpi-2', { meta: 0 })
-    rerender(<PainelKpis titulo="Dashboard" descricao="Resumo." />)
+    rerender(painel)
     expect(screen.getByText('2 KPIs ativos com meta zero')).toBeVisible()
   })
 
