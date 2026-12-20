@@ -2,6 +2,7 @@ export const paths = {
   inicio: '/',
   designSystem: '/design-system',
   sandboxRealizado: '/sandbox/realizado-competencia',
+  sandboxEvolucao: '/sandbox/evolucao-realizado',
   login: '/login',
   kpis: '/kpis',
   kpisAntigo: '/cadastros/kpis',

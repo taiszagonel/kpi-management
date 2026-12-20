@@ -1,15 +1,14 @@
 import { Botao } from '@/components/design-system'
 import { IconeTemaClaro, IconeTemaEscuro } from '@/components/icons'
-import { CENARIOS } from '../dados/cenarios'
 
-type PropsControles = { cenario: string; escuro: boolean; aoTrocarCenario: (id: string) => void; aoAlternarTema: () => void }
+type PropsControles = { cenarios: { id: string; nome: string }[]; cenario: string; escuro: boolean; aoTrocarCenario: (id: string) => void; aoAlternarTema: () => void }
 
-export function ControlesSandbox({ cenario, escuro, aoTrocarCenario, aoAlternarTema }: PropsControles) {
+export function ControlesSandbox({ cenarios, cenario, escuro, aoTrocarCenario, aoAlternarTema }: PropsControles) {
   const IconeTema = escuro ? IconeTemaClaro : IconeTemaEscuro
   return (
     <div className="my-6 flex flex-wrap items-center justify-between gap-3">
       <div role="group" aria-label="Dados de exemplo" className="flex flex-wrap gap-1">
-        {CENARIOS.map(({ id, nome }) => (
+        {cenarios.map(({ id, nome }) => (
           <Botao key={id} tamanho="pequeno" variante={id === cenario ? 'secundario' : 'fantasma'} aria-pressed={id === cenario}
             onClick={() => aoTrocarCenario(id)}>{nome}</Botao>
         ))}

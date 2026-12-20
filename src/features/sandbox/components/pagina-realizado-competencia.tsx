@@ -24,7 +24,7 @@ export function PaginaRealizadoCompetencia() {
     <>
       <h1 className="text-titulo-pagina">Realizado por competência</h1>
       <p className="text-corpo text-muted-foreground">Três opções para o card do relatório do KPI, com dados fictícios.</p>
-      <ControlesSandbox cenario={idCenario} escuro={escuro} aoTrocarCenario={setIdCenario} aoAlternarTema={() => setEscuro(!escuro)} />
+      <ControlesSandbox cenarios={CENARIOS} cenario={idCenario} escuro={escuro} aoTrocarCenario={setIdCenario} aoAlternarTema={() => setEscuro(!escuro)} />
       <div data-testid="area-sandbox" className={cn('bg-background text-foreground grid gap-10', escuro && 'dark rounded-painel p-4 sm:p-6')}>
         {VARIANTES.map((variante) => (
           <MolduraVariante key={variante.nome} {...variante} saldos={saldos} formatarValor={formatarReais} />

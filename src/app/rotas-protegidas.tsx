@@ -26,6 +26,15 @@ const rotaSandboxRealizado: RouteObject = {
   },
 }
 
+const rotaSandboxEvolucao: RouteObject = {
+  path: paths.sandboxEvolucao,
+  HydrateFallback: () => null,
+  lazy: async () => {
+    const { SandboxEvolucaoRoute } = await import('./routes/sandbox-evolucao')
+    return { Component: SandboxEvolucaoRoute }
+  },
+}
+
 const rotaKpi: RouteObject = {
   path: paths.kpi,
   HydrateFallback: () => null,
@@ -43,7 +52,7 @@ export function criarRotasProtegidas({ exibirDesignSystem }: OpcoesRotas): Route
     rotaKpi,
     { path: paths.unidades, element: <UnidadesRoute /> },
     { path: paths.categorias, element: <CategoriasRoute /> },
-    ...(exibirDesignSystem ? [rotaDesignSystem, rotaSandboxRealizado] : []),
+    ...(exibirDesignSystem ? [rotaDesignSystem, rotaSandboxRealizado, rotaSandboxEvolucao] : []),
     { path: '*', element: <NaoEncontradaRoute /> },
   ]
 }
