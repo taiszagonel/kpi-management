@@ -91,4 +91,4 @@ Propostas do [plano 03](../../../plans/2026-12-20-ajustes-kpis-select/plan-03-ex
 | D-36 | Exclusão de ajuste | Cada linha do histórico tem a ação "Excluir", com confirmação. Ao excluir, os ajustes seguintes da mesma competência são refeitos: "Quanto mais, melhor" preserva a variação e recalcula "Valor anterior" e "Novo valor"; "Quanto menos, melhor" preserva o "Novo valor" e recalcula "Valor anterior" e "Variação". Outras competências e KPIs não mudam. |
 | D-37 | Impressão | A coluna "Ações" de qualquer `Tabela` não aparece na impressão nem no PDF. |
 | D-38 | Altura do select | A lista de opções de qualquer `CampoSelecao` tem no máximo 240 px, igual à da seleção múltipla, e rola; também nunca passa da altura disponível na janela. |
-
+| D-39 | Realizado acumulado do ano | O card "Realizado" mostra "No período" e "Acumulado em AAAA" (ano vigente) lado a lado, cada um com atingimento e régua; empilhados em telas estreitas. Meta do ano: com consolidação "Soma", meta do período × períodos do ano; com "Média" e "Último valor", a própria meta. Ano sem lançamento segue a D-30. KPI anual mostra só um bloco. |
