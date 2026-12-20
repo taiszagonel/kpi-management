@@ -2,7 +2,7 @@ import type { Consolidacao, Kpi, KpiApurado } from '../types/kpi'
 import type { Lancamento } from '../types/lancamento'
 import { type ValorCompetencia, competenciaAtual, saldosPorCompetencia } from './competencia'
 import { arredondar } from './lancamentos'
-import { dentroDoPeriodo, periodoDe } from './periodo'
+import { dentroDoPeriodo, periodoDe, periodosPorAno } from './periodo'
 import { ehMenorMelhor } from './polaridade'
 
 const CONSOLIDADORES: Record<Consolidacao, (saldos: ValorCompetencia[]) => number> = {
@@ -23,4 +23,13 @@ export function apurar(kpi: Kpi, lancamentos: readonly Lancamento[], competencia
   const doKpi = lancamentos.filter(({ kpiId }) => kpiId === kpi.id)
   const saldos = saldosPorCompetencia(doKpi).filter((saldo) => dentroDoPeriodo(periodo, saldo.competencia))
   return { ...kpi, periodo: periodo.rotulo, realizado: consolidar(kpi, saldos) }
+}
+
+/** "Soma" acumula os períodos do ano, então a meta do ano é a do período vezes quantos períodos cabem nele; "Média" e "Último valor" mantêm a meta. */
+const metaDoAno = ({ consolidacao, meta, periodicidade }: Kpi) => (consolidacao === 'Soma' ? meta * periodosPorAno(periodicidade) : meta)
+
+/** Realizado acumulado no ano de `competencia`, como um KPI de periodicidade anual; `null` quando o KPI já é anual, pois o período já é o ano. */
+export function apurarAno(kpi: Kpi, lancamentos: readonly Lancamento[], competencia = competenciaAtual()): KpiApurado | null {
+  if (kpi.periodicidade === 'Anual') return null
+  return apurar({ ...kpi, periodicidade: 'Anual', meta: metaDoAno(kpi) }, lancamentos, competencia)
 }

@@ -3,7 +3,7 @@ import { IconeExportar, IconeVoltar } from '@/components/icons'
 import { CabecalhoPagina } from '@/components/layouts/cabecalho-pagina'
 import { ConteudoPagina } from '@/components/layouts/conteudo-pagina'
 import { paths } from '@/config/paths'
-import { useKpiApurado } from '../hooks/use-kpis-apurados'
+import { useKpiAno, useKpiApurado } from '../hooks/use-kpis-apurados'
 import { AjusteRealizado } from './ajuste-realizado'
 import { EvolucaoKpi } from './evolucao-kpi'
 import { FichaKpi } from './ficha-kpi'
@@ -22,13 +22,14 @@ const acoes = (
 
 export function RelatorioKpi({ id }: { id: string }) {
   const kpi = useKpiApurado(id)
+  const ano = useKpiAno(id)
   if (!kpi) return <KpiNaoEncontrado />
   return (
     <>
       <CabecalhoPagina secao={`KPI ${kpi.codigo}`} titulo={kpi.nome} descricao={kpi.descricao} acoes={acoes} disposicao="empilhada" />
       <ConteudoPagina sobreposto>
         <div className="space-y-4">
-          <ResumoKpi kpi={kpi} />
+          <ResumoKpi kpi={kpi} ano={ano} />
           <RealizadoMensalKpi kpi={kpi} />
           <EvolucaoKpi kpi={kpi} />
           <AjusteRealizado kpi={kpi} />

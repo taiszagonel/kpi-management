@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { criarKpiTeste } from '@/testing/fabrica-kpi'
 import type { Lancamento } from '../types/lancamento'
-import { apurar } from './apurar'
+import { apurar, apurarAno } from './apurar'
 
 const lancar = (kpiId: string, competencia: string, variacao: number): Lancamento =>
   ({ id: `${kpiId}-${competencia}-${variacao}`, kpiId, data: '2026-12-01T00:00:00Z', competencia, anterior: 0, variacao, novo: variacao, observacao: '' })
@@ -36,5 +36,29 @@ describe('apurar', () => {
   it('CA-04: sem lançamento no período, "mais" vale 0 e "menos" fica sem apuração', () => {
     expect(apurar(criarKpiTeste(), [], '2026-12').realizado).toBe(0)
     expect(apurar(criarKpiTeste({ polaridade: 'Quanto menos, melhor' }), [], '2026-12').realizado).toBeNull()
+  })
+})
+
+describe('apurarAno', () => {
+  const lancamentos = (kpiId: string) => [lancar(kpiId, '2025-12', 99), lancar(kpiId, '2026-01', 2), lancar(kpiId, '2026-06', 4), lancar(kpiId, '2026-12', 3)]
+
+  it('CA-02: acumula só o ano vigente e a meta de "Soma" cobre todos os períodos do ano', () => {
+    const kpi = criarKpiTeste({ meta: 10, periodicidade: 'Trimestral' })
+
+    expect(apurarAno(kpi, lancamentos(kpi.id), '2026-11')).toMatchObject({ realizado: 9, meta: 40, periodo: '2026', periodicidade: 'Anual' })
+  })
+
+  it('CA-02: "Média" e "Último valor" mantêm a meta do período', () => {
+    const media = criarKpiTeste({ meta: 10, consolidacao: 'Média' })
+    const ultimo = criarKpiTeste({ meta: 10, consolidacao: 'Último valor' })
+
+    expect(apurarAno(media, lancamentos(media.id), '2026-12')).toMatchObject({ realizado: 3, meta: 10 })
+    expect(apurarAno(ultimo, lancamentos(ultimo.id), '2026-12')).toMatchObject({ realizado: 3, meta: 10 })
+  })
+
+  it('CA-03: ano sem lançamento segue a regra do período e KPI anual não tem acumulado', () => {
+    expect(apurarAno(criarKpiTeste(), [], '2026-12')?.realizado).toBe(0)
+    expect(apurarAno(criarKpiTeste({ polaridade: 'Quanto menos, melhor' }), [], '2026-12')?.realizado).toBeNull()
+    expect(apurarAno(criarKpiTeste({ periodicidade: 'Anual' }), [], '2026-12')).toBeNull()
   })
 })

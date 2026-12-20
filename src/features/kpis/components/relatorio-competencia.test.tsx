@@ -143,7 +143,7 @@ describe('RelatorioKpi: quanto menos, melhor', () => {
 
     await lancar('0')
 
-    expect(within(secao('Realizado')).getByText('200%')).toBeVisible()
+    expect(within(secao('Realizado')).getAllByText('200%')[0]).toBeVisible()
   })
 
   it('CA-04: a evolução mostra o valor de cada mês, sem Início', async () => {

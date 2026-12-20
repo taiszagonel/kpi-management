@@ -7,7 +7,6 @@ import { aplicarRealizadosExemplo } from '@/testing/realizados-exemplo'
 import { colecaoLancamentos } from '../data/colecao-lancamentos'
 import { RelatorioKpi } from './relatorio-kpi'
 
-const normal = (texto: string | null) => (texto ?? '').replace(/\s/g, ' ')
 const renderizar = (id = 'kpi-1') => render(<MemoryRouter><RelatorioKpi id={id} /></MemoryRouter>)
 const secao = (titulo: string) => screen.getByRole('heading', { name: titulo }).closest('section') as HTMLElement
 const informar = async (quantidade: string) => {
@@ -33,21 +32,31 @@ describe('RelatorioKpi', () => {
     vi.useRealTimers()
   })
 
-  it('CA-08: mostra resumo com o período, e a ficha', () => {
+  it('CA-04: mostra o período e o acumulado do ano lado a lado, e a ficha', () => {
     renderizar()
-    const resumo = secao('Realizado')
+    const resumo = within(secao('Realizado'))
 
     expect(screen.getByRole('heading', { level: 1, name: 'Dúvidas respondidas' })).toBeVisible()
-    ;['3 un.', 'de 4 un. de meta em 12/2026', '1 un.', 'abaixo da meta', 'Quanto mais, melhor', 'Ativo'].forEach((texto) => expect(within(resumo).getByText(texto)).toBeVisible())
-    expect(within(resumo).getAllByText('75%')[0]).toBeVisible()
+    ;['No período', 'de 4 un. de meta em 12/2026', 'Acumulado em 2026', 'de 48 un. de meta em 2026', '3 un.', 'abaixo da meta', '6%'].forEach((texto) => expect(resumo.getAllByText(texto)[0]).toBeVisible())
+    expect(resumo.getAllByText('75%')[0]).toBeVisible()
+    ;['Quanto mais, melhor', 'Ativo'].forEach((texto) => expect(resumo.getByText(texto)).toBeVisible())
     ;['Identificação', 'Medição', 'Gestão', 'Relações'].forEach((bloco) => expect(within(secao('Ficha do KPI')).getByRole('heading', { name: bloco })).toBeVisible())
+  })
+
+  it('CA-04: KPI anual mostra um bloco só, sem acumulado', () => {
+    colecaoKpis.atualizar('kpi-1', { periodicidade: 'Anual', meta: 40 })
+    renderizar()
+    const resumo = within(secao('Realizado'))
+
+    expect(resumo.getByText('de 40 un. de meta em 2026')).toBeVisible()
+    expect(resumo.queryByText(/Acumulado em/)).not.toBeInTheDocument()
   })
 
   it('CA-03: mostra — com meta zero', () => {
     colecaoKpis.atualizar('kpi-1', { meta: 0 })
     renderizar()
 
-    expect(within(secao('Realizado')).getByText('—')).toBeVisible()
+    expect(within(secao('Realizado')).getAllByText('—')[0]).toBeVisible()
   })
 
   it('CA-06: mostra — sem apuração em quanto menos, melhor', () => {
@@ -55,15 +64,16 @@ describe('RelatorioKpi', () => {
     renderizar('kpi-2')
     const resumo = within(secao('Realizado'))
 
-    expect(resumo.getByText('sem apuração no período')).toBeVisible()
+    expect(resumo.getAllByText('sem apuração no período')).toHaveLength(2)
     expect(resumo.getAllByText('—').length).toBeGreaterThanOrEqual(2)
   })
 
   it('CA-01: incrementar e decrementar atualizam a tela e o histórico', async () => {
     renderizar()
     await ajustar('Incrementar', '1')
-    expect(normal(within(secao('Realizado')).getByText('Realizado').nextSibling?.textContent ?? '')).toBe('4 un.')
+    expect(within(secao('Realizado')).getAllByText('4 un.')).toHaveLength(2)
     expect(within(secao('Realizado')).getByText('100%')).toBeVisible()
+    expect(within(secao('Realizado')).getByText('8%')).toBeVisible()
     await ajustar('Decrementar', '0,5')
 
     const linhas = within(secao('Histórico de ajustes')).getAllByRole('row')

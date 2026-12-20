@@ -34,12 +34,12 @@ describe('HistoricoKpi', () => {
   })
 
   it('CA-03.02: exclui o ajuste e atualiza o realizado', async () => {
-    expect(within(secao('Realizado')).getByText('3 un.')).toBeVisible()
+    expect(within(secao('Realizado')).getAllByText('3 un.')[0]).toBeVisible()
     await abrirExclusao()
 
     await userEvent.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Excluir' }))
 
     expect(within(secao('Histórico de ajustes')).queryByRole('button', { name: 'Excluir ajuste de 12/2026' })).not.toBeInTheDocument()
-    expect(within(secao('Realizado')).getByText('0 un.')).toBeVisible()
+    expect(within(secao('Realizado')).getAllByText('0 un.')[0]).toBeVisible()
   })
 })

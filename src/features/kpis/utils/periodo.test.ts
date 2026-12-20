@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dentroDoPeriodo, periodoDe } from './periodo'
+import { dentroDoPeriodo, periodoDe, periodosPorAno } from './periodo'
 
 describe('periodoDe', () => {
   it('CA-01: o período é o mês, trimestre, semestre ou ano de calendário da competência', () => {
@@ -15,5 +15,11 @@ describe('periodoDe', () => {
 
     expect(['2026-09', '2026-10', '2026-12', '2027-01'].map((competencia) => dentroDoPeriodo(periodo, competencia)))
       .toEqual([false, true, true, false])
+  })
+})
+
+describe('periodosPorAno', () => {
+  it('CA-01: quantos períodos da periodicidade cabem no ano', () => {
+    expect(['Mensal', 'Trimestral', 'Semestral', 'Anual'].map((periodicidade) => periodosPorAno(periodicidade as never))).toEqual([12, 4, 2, 1])
   })
 })

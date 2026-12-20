@@ -8,6 +8,11 @@ const MESES_POR_PERIODICIDADE: Record<Periodicidade, number> = { Mensal: 1, Trim
 export const NOME_PERIODO: Record<Periodicidade, string> = { Mensal: 'mês', Trimestral: 'trimestre', Semestral: 'semestre', Anual: 'ano' }
 const SUFIXO: Record<Periodicidade, string> = { Mensal: '', Trimestral: 'tri', Semestral: 'sem', Anual: '' }
 
+const MESES_NO_ANO = 12
+
+/** Quantos períodos da periodicidade cabem no ano (12, 4, 2 ou 1). */
+export const periodosPorAno = (periodicidade: Periodicidade) => MESES_NO_ANO / MESES_POR_PERIODICIDADE[periodicidade]
+
 const doisDigitos = (numero: number) => String(numero).padStart(2, '0')
 
 function montarRotulo(periodicidade: Periodicidade, competencia: string, indice: number) {
