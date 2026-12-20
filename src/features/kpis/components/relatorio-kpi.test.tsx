@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { colecaoKpis } from '../data/colecao-kpis'
+import { aplicarRealizadosExemplo } from '@/testing/realizados-exemplo'
 import { colecaoLancamentos } from '../data/colecao-lancamentos'
 import { RelatorioKpi } from './relatorio-kpi'
 
@@ -24,6 +25,7 @@ const ajustar = async (sentido: string, quantidade: string, observacao = '') => 
 describe('RelatorioKpi', () => {
   beforeEach(() => {
     colecaoKpis.reiniciar()
+    aplicarRealizadosExemplo()
     colecaoLancamentos.reiniciar()
   })
   afterEach(() => vi.restoreAllMocks())
@@ -46,7 +48,7 @@ describe('RelatorioKpi', () => {
 
   it('CA-04: incrementar e decrementar atualizam a tela e o histórico', async () => {
     renderizar()
-    expect(screen.getAllByText('Nenhum ajuste registrado ainda.')).toHaveLength(2)
+    expect(screen.getAllByText('Nenhum ajuste registrado ainda.')).toHaveLength(1)
 
     await ajustar('Incrementar', '200000,5', 'Fechamento')
     expect(normal(within(secao('Realizado')).getByText('Realizado').nextSibling?.textContent ?? '')).toBe('R$ 1.200.000,5')
@@ -58,6 +60,23 @@ describe('RelatorioKpi', () => {
     expect(linhas[1]).toHaveTextContent('R$ 1.200.000,5R$ -0,5R$ 1.200.000')
     expect(linhas[2]).toHaveTextContent('Fechamento')
     expect(within(secao('Evolução do realizado')).getByRole('table')).toBeInTheDocument()
+  })
+
+  it('mostra o realizado atual na evolução mesmo sem ajustes', () => {
+    renderizar()
+
+    const linhas = within(secao('Evolução do realizado')).getAllByRole('row')
+    expect(linhas).toHaveLength(3)
+    expect(linhas[1]).toHaveTextContent('Início')
+    expect(linhas[2]).toHaveTextContent('Atual')
+    expect(linhas[2]).toHaveTextContent(/1\.000\.000/)
+  })
+
+  it('mantém a evolução vazia sem ajustes quando o realizado é zero', () => {
+    colecaoKpis.atualizar('kpi-1', { realizado: 0 })
+    renderizar()
+
+    expect(within(secao('Evolução do realizado')).getByText('Nenhum ajuste registrado ainda.')).toBeVisible()
   })
 
   it('CA-04: mostra o novo realizado antes de registrar e troca o sinal ao decrementar', async () => {

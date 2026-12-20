@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { cadastroCategorias, cadastroPeriodicidades } from '@/features/cadastros-auxiliares'
 import { colecaoKpis } from '@/features/kpis'
+import { aplicarRealizadosExemplo } from '@/testing/realizados-exemplo'
 import { PainelKpis } from './painel-kpis'
 
 const cartao = (titulo: string) => screen.getByRole('heading', { level: 2, name: titulo }).closest('section') as HTMLElement
@@ -16,6 +17,7 @@ const renderizar = () => render(painel)
 describe('PainelKpis', () => {
   beforeEach(() => {
     colecaoKpis.reiniciar()
+    aplicarRealizadosExemplo()
     cadastroCategorias.colecao.reiniciar()
     cadastroPeriodicidades.colecao.reiniciar()
   })

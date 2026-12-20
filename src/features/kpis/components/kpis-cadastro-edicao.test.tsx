@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { colecaoKpis } from '../data/colecao-kpis'
+import { aplicarRealizadosExemplo } from '@/testing/realizados-exemplo'
 import { colecaoLancamentos } from '../data/colecao-lancamentos'
 import { KpisCadastro } from './kpis-cadastro'
 import { salvarKpi } from './preencher-kpi'
@@ -12,6 +13,7 @@ const clicar = (nome: string) => userEvent.click(screen.getByRole('button', { na
 describe('KpisCadastro: edição e referências (CA-16)', () => {
   beforeEach(() => {
     colecaoKpis.reiniciar()
+    aplicarRealizadosExemplo()
     colecaoLancamentos.reiniciar()
     render(<MemoryRouter><KpisCadastro titulo="KPIs" descricao="Indicadores." /></MemoryRouter>)
   })
