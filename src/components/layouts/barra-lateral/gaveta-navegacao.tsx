@@ -8,7 +8,7 @@ import type { ItemNavegacao } from './tipos'
 const ESTILO_GAVETA =
   'bg-sidebar top-0 left-0 h-dvh w-72 max-w-[85vw] translate-x-0 translate-y-0 gap-0 rounded-none border-0 p-0 sm:max-w-[85vw] data-[state=open]:zoom-in-100 data-[state=closed]:zoom-out-100'
 
-export function GavetaNavegacao({ itens }: { itens: ItemNavegacao[] }) {
+export function GavetaNavegacao({ itens, aoSair }: { itens: ItemNavegacao[]; aoSair?: () => void }) {
   const [aberta, definirAberta] = useState(false)
   return (
     <Dialog open={aberta} onOpenChange={definirAberta}>
@@ -19,7 +19,7 @@ export function GavetaNavegacao({ itens }: { itens: ItemNavegacao[] }) {
       </DialogTrigger>
       <DialogContent showCloseButton={false} aria-describedby={undefined} className={ESTILO_GAVETA}>
         <DialogTitle className="sr-only">Menu de navegação</DialogTitle>
-        <BarraLateral itens={itens} recolhida={false} aoNavegar={() => definirAberta(false)} />
+        <BarraLateral itens={itens} recolhida={false} aoNavegar={() => definirAberta(false)} aoSair={aoSair} />
       </DialogContent>
     </Dialog>
   )

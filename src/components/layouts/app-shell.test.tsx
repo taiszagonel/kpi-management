@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
-import { afterEach, expect, it } from 'vitest'
+import { afterEach, expect, it, vi } from 'vitest'
 import { AppShell } from './app-shell'
 
 afterEach(() => localStorage.clear())
@@ -35,4 +35,16 @@ it('mostra a marca da empresa como fundo decorativo do conteúdo, atrás dele', 
   expect(marca).toBeInTheDocument()
   expect(marca).toHaveAttribute('aria-hidden', 'true')
   expect(screen.getAllByRole('img', { name: 'FI Group' })).toHaveLength(1)
+})
+
+it('CA-05: mostra "Sair" só quando recebe a ação e a dispara ao clicar', async () => {
+  const aoSair = vi.fn()
+  const { unmount } = render(<MemoryRouter><AppShell>conteúdo</AppShell></MemoryRouter>)
+  expect(screen.queryByRole('button', { name: 'Sair' })).not.toBeInTheDocument()
+  unmount()
+  render(<MemoryRouter><AppShell aoSair={aoSair}>conteúdo</AppShell></MemoryRouter>)
+
+  await userEvent.click(screen.getByRole('button', { name: 'Sair' }))
+
+  expect(aoSair).toHaveBeenCalledOnce()
 })

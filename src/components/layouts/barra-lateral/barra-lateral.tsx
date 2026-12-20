@@ -1,12 +1,13 @@
 import { cn } from '@/lib/utils'
+import { BotaoSair } from './botao-sair'
 import { GrupoNavegacao } from './grupo-navegacao'
 import { ItemNavegacao } from './item-navegacao'
 import { TopoBarra } from './topo-barra'
 import type { ItemNavegacao as Item } from './tipos'
 
-type PropsBarra = { itens: Item[]; recolhida: boolean; nome?: string; aoAlternar?: () => void; aoNavegar?: () => void }
+type PropsBarra = { itens: Item[]; recolhida: boolean; nome?: string; aoAlternar?: () => void; aoNavegar?: () => void; aoSair?: () => void }
 
-export function BarraLateral({ itens, recolhida, nome = 'Principal', aoAlternar, aoNavegar }: PropsBarra) {
+export function BarraLateral({ itens, recolhida, nome = 'Principal', aoAlternar, aoNavegar, aoSair }: PropsBarra) {
   return (
     <nav
       aria-label={nome}
@@ -28,6 +29,7 @@ export function BarraLateral({ itens, recolhida, nome = 'Principal', aoAlternar,
           </li>
         ))}
       </ul>
+      {aoSair && <div className="mt-auto w-full"><BotaoSair recolhida={recolhida} aoSair={aoSair} /></div>}
     </nav>
   )
 }

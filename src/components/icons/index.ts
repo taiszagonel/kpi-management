@@ -7,6 +7,7 @@ export {
   Eye as IconeMostrarSenha,
   FileDown as IconeExportar,
   Leaf as IconeFolha,
+  LogOut as IconeSair,
   Minus as IconeDecrementar,
   Plus as IconeIncrementar,
   Lightbulb as IconeIdeia,

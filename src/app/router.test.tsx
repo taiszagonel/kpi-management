@@ -6,8 +6,10 @@ import { describe, expect, it } from 'vitest'
 import { AppProvider } from '@/app/provider'
 import { criarRotas } from '@/app/router'
 import { paths } from '@/config/paths'
+import { iniciarSessao } from '@/features/autenticacao'
 
-function abrir(endereco: string, exibirDesignSystem = true) {
+function abrir(endereco: string, exibirDesignSystem = true, comSessao = true) {
+  if (comSessao) iniciarSessao()
   const router = createMemoryRouter(criarRotas({ exibirDesignSystem }), { initialEntries: [endereco] })
   render(
     <AppProvider>
@@ -60,7 +62,7 @@ describe('rotas', () => {
   })
 
   it('CA-01: abre o login com título na página e na aba, sem o menu lateral', async () => {
-    abrir(paths.login)
+    abrir(paths.login, true, false)
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Acesse sua conta' })).toBeVisible()
     await waitFor(() => expect(document.title).toBe('Login | FI KPI'))

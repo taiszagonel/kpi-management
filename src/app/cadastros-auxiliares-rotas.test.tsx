@@ -6,8 +6,10 @@ import { describe, expect, it } from 'vitest'
 import { AppProvider } from '@/app/provider'
 import { criarRotas } from '@/app/router'
 import { paths } from '@/config/paths'
+import { iniciarSessao } from '@/features/autenticacao'
 
 function abrir(endereco: string, exibirDesignSystem = true) {
+  iniciarSessao()
   const router = createMemoryRouter(criarRotas({ exibirDesignSystem }), { initialEntries: [endereco] })
   render(
     <AppProvider>

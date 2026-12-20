@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
-import { afterAll, afterEach, beforeAll, vi } from 'vitest'
+import { afterAll, afterEach, beforeAll, beforeEach, vi } from 'vitest'
+import { SENHA_TESTE, USUARIO_TESTE } from './credenciais-teste'
 import { server } from './mocks/server'
 
 beforeAll(() => {
@@ -15,8 +16,13 @@ beforeAll(() => {
   globalThis.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} }
   server.listen({ onUnhandledFrame: 'error' })
 })
+beforeEach(() => {
+  vi.stubEnv('VITE_POC_USUARIO', USUARIO_TESTE)
+  vi.stubEnv('VITE_POC_SENHA', SENHA_TESTE)
+})
 afterEach(() => {
   cleanup()
+  localStorage.clear()
   server.resetHandlers()
 })
 afterAll(() => server.close())
