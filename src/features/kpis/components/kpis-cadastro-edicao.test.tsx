@@ -39,13 +39,13 @@ describe('KpisCadastro: edição e referências (CA-16)', () => {
   it('CA-06: mantém o realizado ao editar', async () => {
     await clicar('Editar E-01')
     const realizado = await screen.findByRole('spinbutton', { name: 'Realizado' })
-    expect(realizado).toHaveValue(100)
+    expect(realizado).toHaveValue(3)
     await userEvent.clear(realizado)
-    await userEvent.type(realizado, '90')
+    await userEvent.type(realizado, '2')
     await salvarKpi()
 
     await screen.findByRole('cell', { name: 'Dúvidas respondidas' })
-    expect(colecaoKpis.listar().find((kpi) => kpi.codigo === 'E-01')?.realizado).toBe(90)
+    expect(colecaoKpis.listar().find((kpi) => kpi.codigo === 'E-01')?.realizado).toBe(2)
   })
 
   it('CA-08: mudar o realizado gera lançamento na competência atual e não mudar não gera', async () => {
@@ -57,11 +57,11 @@ describe('KpisCadastro: edição e referências (CA-16)', () => {
     await clicar('Editar E-01')
     const realizado = await screen.findByRole('spinbutton', { name: 'Realizado' })
     await userEvent.clear(realizado)
-    await userEvent.type(realizado, '90')
+    await userEvent.type(realizado, '2')
     await salvarKpi()
 
     await screen.findByRole('cell', { name: 'Dúvidas respondidas' })
-    expect(colecaoLancamentos.listar()).toMatchObject([{ kpiId: 'kpi-1', competencia: '2026-12', anterior: 100, variacao: -10, novo: 90 }])
+    expect(colecaoLancamentos.listar()).toMatchObject([{ kpiId: 'kpi-1', competencia: '2026-12', anterior: 3, variacao: -1, novo: 2 }])
   })
 
   it('CA-05: editar o realizado substitui o mês atual em quanto menos, melhor', async () => {

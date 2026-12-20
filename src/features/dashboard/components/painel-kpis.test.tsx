@@ -25,7 +25,7 @@ describe('PainelKpis', () => {
   it('CA-02: os três gráficos contam só os KPIs ativos', () => {
     renderizar()
 
-    expect(textosDe('KPIs por categoria')).toEqual(['Resultado4 · 50%', 'Eficiência3 · 38%', 'Qualidade1 · 13%'])
+    expect(textosDe('KPIs por categoria')).toEqual(['Resultado6 · 75%', 'Eficiência1 · 13%', 'Qualidade1 · 13%'])
     expect(textosDe('KPIs por periodicidade')).toEqual(['Mensal5', 'Trimestral2', 'Semestral1'])
     expect(itensDe('Realizado / meta')).toHaveLength(8)
   })
@@ -34,10 +34,10 @@ describe('PainelKpis', () => {
     renderizar()
     const bloco = itensDe('Realizado / meta').find((item) => item.textContent?.includes('Dúvidas respondidas'))
 
-    expect(bloco).toHaveTextContent('83%')
+    expect(bloco).toHaveTextContent('75%')
     expect(bloco).toHaveTextContent('Quanto mais, melhor')
-    expect(bloco).toHaveTextContent('100 un. de 120 un.')
-    expect(itensDe('Realizado / meta')[0]).toHaveTextContent('Satisfação do cliente')
+    expect(bloco).toHaveTextContent('3 un. de 4 un.')
+    expect(itensDe('Realizado / meta')[0]).toHaveTextContent('Volume de treinamentos')
   })
 
   it('CA-02: o card abre o relatório do KPI', () => {
@@ -54,7 +54,7 @@ describe('PainelKpis', () => {
     const centro = within(cartao('KPIs por categoria'))
 
     await userEvent.hover(itensDe('KPIs por categoria')[0])
-    expect(centro.getByText('50%')).toBeInTheDocument()
+    expect(centro.getByText('75%')).toBeInTheDocument()
     expect(centro.getAllByText('Resultado')).toHaveLength(2)
     await userEvent.unhover(itensDe('KPIs por categoria')[0])
     expect(centro.getByText('KPIs ativos')).toBeInTheDocument()
@@ -66,7 +66,7 @@ describe('PainelKpis', () => {
 
     expect(cabecalho('KPIs por categoria')).toHaveTextContent('3categorias')
     expect(cabecalho('KPIs por periodicidade')).toHaveTextContent('8KPIs ativos')
-    expect(cabecalho('Realizado / meta')).toHaveTextContent('0 de 8atingiram a meta')
+    expect(cabecalho('Realizado / meta')).toHaveTextContent('6 de 8atingiram a meta')
   })
 
   it('CA-05: avisa os KPIs com meta zero e os tira dos blocos', () => {

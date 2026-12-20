@@ -96,9 +96,9 @@ describe('RelatorioKpi: competência', () => {
 
     const evolucao = linhas('Evolução do realizado')
     expect(evolucao).toHaveLength(3)
-    expect(evolucao[0]).toHaveTextContent(/Início.*100.*120/)
-    expect(evolucao[1]).toHaveTextContent(/10\/2026.*150/)
-    expect(evolucao[2]).toHaveTextContent(/12\/2026.*250/)
+    expect(evolucao[0]).toHaveTextContent(/Início.*3.*4/)
+    expect(evolucao[1]).toHaveTextContent(/10\/2026.*53/)
+    expect(evolucao[2]).toHaveTextContent(/12\/2026.*153/)
   })
 
   it('CA-07: o histórico mostra a competência ao lado de data e hora', async () => {

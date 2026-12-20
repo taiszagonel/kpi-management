@@ -25,7 +25,7 @@ describe('KpisCadastro', () => {
   it('lista os KPIs de exemplo com código, categoria, periodicidade, meta, responsável e status', () => {
     const linha = within(screen.getByRole('table', { name: 'KPIs' })).getByRole('row', { name: /E-01/ })
 
-    ;['Dúvidas respondidas', 'Eficiência', 'Mensal', '120', 'Taís Zagonel', 'Ativo'].forEach((texto) => expect(within(linha).getByText(texto)).toBeVisible())
+    ;['Dúvidas respondidas', 'Resultado', 'Mensal', '4', 'Taís Zagonel', 'Ativo'].forEach((texto) => expect(within(linha).getByText(texto)).toBeVisible())
   })
 
   it('CA-01: a gaveta mostra os quatro blocos com seus campos', async () => {
