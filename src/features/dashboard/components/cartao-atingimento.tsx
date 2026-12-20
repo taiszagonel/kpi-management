@@ -1,4 +1,4 @@
-import { calcularAtingimentos, type Kpi } from '@/features/kpis'
+import { calcularAtingimentos, type KpiApurado } from '@/features/kpis'
 import { avisoMetaZero } from '../utils/formatar'
 import { CartaoGrafico } from './cartao-grafico'
 import { MensagemVazia } from './mensagem-vazia'
@@ -6,7 +6,7 @@ import { PainelAtingimento } from './painel-atingimento'
 
 const META_ATINGIDA = 100
 
-export function CartaoAtingimento({ kpis }: { kpis: readonly Kpi[] }) {
+export function CartaoAtingimento({ kpis }: { kpis: readonly KpiApurado[] }) {
   const { itens: apurados, metaZero, semApuracao } = calcularAtingimentos(kpis)
   const itens = [...apurados, ...semApuracao.map((kpi) => ({ kpi, percentual: null }))]
   const atingidos = apurados.filter(({ percentual }) => percentual >= META_ATINGIDA).length

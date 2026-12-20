@@ -2,9 +2,9 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { cadastroCategorias, cadastroPeriodicidades } from '@/features/cadastros-auxiliares'
+import { cadastroCategorias } from '@/features/cadastros-auxiliares'
 import { colecaoKpis } from '@/features/kpis'
-import { aplicarRealizadosExemplo } from '@/testing/realizados-exemplo'
+import { aplicarRealizadosExemplo, lancarExemplo } from '@/testing/realizados-exemplo'
 import { PainelKpis } from './painel-kpis'
 
 const cartao = (titulo: string) => screen.getByRole('heading', { level: 2, name: titulo }).closest('section') as HTMLElement
@@ -19,7 +19,6 @@ describe('PainelKpis', () => {
     colecaoKpis.reiniciar()
     aplicarRealizadosExemplo()
     cadastroCategorias.colecao.reiniciar()
-    cadastroPeriodicidades.colecao.reiniciar()
   })
 
   it('CA-02: os três gráficos contam só os KPIs ativos', () => {
@@ -81,7 +80,7 @@ describe('PainelKpis', () => {
   })
 
   it('CA-06: mostra o KPI quanto menos, melhor sem apuração com — e fora da contagem de metas atingidas', () => {
-    colecaoKpis.atualizar('kpi-2', { realizado: 0 })
+    aplicarRealizadosExemplo(['kpi-2'])
     renderizar()
 
     const bloco = itensDe('Realizado / meta').find((item) => item.textContent?.includes('Tempo médio de resolução de dúvidas'))
@@ -90,6 +89,18 @@ describe('PainelKpis', () => {
     expect(itensDe('Realizado / meta')).toHaveLength(8)
     expect(itensDe('Realizado / meta')[7]).toBe(bloco)
     expect(screen.queryByText(/sem apuração/)).not.toBeInTheDocument()
+  })
+
+  it('CA-09: "Realizado / meta" usa só o realizado do período atual', () => {
+    lancarExemplo('kpi-1', 10, 1)
+    lancarExemplo('kpi-7', 10, 3)
+    renderizar()
+    const blocos = itensDe('Realizado / meta')
+    const bloco = (nome: string) => blocos.find((item) => item.textContent?.includes(nome))
+
+    expect(bloco('Dúvidas respondidas')).toHaveTextContent('75%')
+    expect(bloco('Dúvidas respondidas')).toHaveTextContent('3 un. de 4 un.')
+    expect(bloco('Volume de treinamentos')).toHaveTextContent('100%')
   })
 
   it('CA-07: mostra a mensagem vazia sem KPIs ativos', () => {

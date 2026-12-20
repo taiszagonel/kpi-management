@@ -1,7 +1,5 @@
 import {
   cadastroCategorias,
-  cadastroMetodosConsolidacao,
-  cadastroPeriodicidades,
   cadastroUnidades,
   type ConfiguracaoCadastroAuxiliar,
 } from '@/features/cadastros-auxiliares'
@@ -15,7 +13,5 @@ export function useOpcoesAuxiliares() {
   return {
     categorias: useOpcoes(cadastroCategorias),
     unidades: useOpcoes(cadastroUnidades),
-    consolidacoes: useOpcoes(cadastroMetodosConsolidacao),
-    periodicidades: useOpcoes(cadastroPeriodicidades),
   }
 }

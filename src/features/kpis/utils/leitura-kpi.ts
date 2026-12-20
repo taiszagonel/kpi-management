@@ -1,4 +1,4 @@
-import type { Kpi } from '../types/kpi'
+import type { KpiApurado } from '../types/kpi'
 import { calcularAtingimentos } from './atingimento'
 import { formatarPercentual, formatarValorExato } from './formatar-kpi'
 
@@ -7,7 +7,10 @@ const ESCALA = 125
 
 export const posicaoNaEscala = (percentual: number) => (Math.min(Math.max(percentual, 0), ESCALA) / ESCALA) * 100
 
-function descreverDiferenca(kpi: Kpi) {
+const SEM_APURACAO = '—'
+
+function descreverDiferenca(kpi: KpiApurado) {
+  if (kpi.realizado === null) return { valor: SEM_APURACAO, texto: 'sem apuração no período' }
   const diferenca = kpi.realizado - kpi.meta
   const valor = formatarValorExato(Math.abs(diferenca), kpi.unidade)
   if (diferenca === 0) return { valor, texto: 'na meta' }
@@ -15,12 +18,13 @@ function descreverDiferenca(kpi: Kpi) {
 }
 
 /** Textos e medidas do resumo; com meta zero, `percentual` é nulo e o atingimento aparece como "—". */
-export function lerKpi(kpi: Kpi) {
+export function lerKpi(kpi: KpiApurado) {
   const percentual = calcularAtingimentos([kpi]).itens[0]?.percentual ?? null
   return {
     percentual,
     atingimento: percentual === null ? '—' : formatarPercentual(percentual),
-    realizado: formatarValorExato(kpi.realizado, kpi.unidade),
+    periodo: kpi.periodo,
+    realizado: kpi.realizado === null ? SEM_APURACAO : formatarValorExato(kpi.realizado, kpi.unidade),
     meta: formatarValorExato(kpi.meta, kpi.unidade),
     diferenca: descreverDiferenca(kpi),
   }

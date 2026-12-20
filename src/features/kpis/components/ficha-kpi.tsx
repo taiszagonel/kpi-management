@@ -1,5 +1,5 @@
 import { Cartao } from '@/components/design-system'
-import type { Kpi } from '../types/kpi'
+import type { KpiApurado } from '../types/kpi'
 import { type GrupoFicha, grupoGestao, grupoIdentificacao, grupoMedicao, grupoRelacoes } from '../utils/grupos-ficha'
 
 function Coluna({ titulo, Icone, itens }: GrupoFicha) {
@@ -21,7 +21,7 @@ function Coluna({ titulo, Icone, itens }: GrupoFicha) {
   )
 }
 
-export function FichaKpi({ kpi }: { kpi: Kpi }) {
+export function FichaKpi({ kpi }: { kpi: KpiApurado }) {
   return (
     <Cartao titulo="Ficha do KPI" nivelTitulo={2}>
       <div className="@container">

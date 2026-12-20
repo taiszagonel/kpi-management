@@ -23,7 +23,6 @@ describe('rotas', () => {
     [paths.sandboxRealizado, 'Realizado por competência'],
     [paths.kpis, 'KPIs'],
     [paths.unidades, 'Unidades'],
-    [paths.periodicidades, 'Periodicidades'],
     [paths.categorias, 'Categorias'],
     ['/endereco-inexistente', 'Página não encontrada'],
   ])('mostra em %s o título %s na página e na aba', async (endereco, titulo) => {
@@ -37,7 +36,6 @@ describe('rotas', () => {
     [paths.inicio, 'Dashboard', 'Distribuição dos KPIs ativos e o realizado em relação à meta.', 'Acompanhamento'],
     [paths.kpis, 'KPIs', 'Indicadores acompanhados pela empresa, com unidade e periodicidade.'],
     [paths.unidades, 'Unidades', 'Unidades de medida usadas para registrar e exibir os KPIs.'],
-    [paths.periodicidades, 'Periodicidades', 'Frequência com que cada KPI é medido e consolidado.'],
     [paths.categorias, 'Categorias', 'Agrupamentos usados para classificar os KPIs.'],
   ])('CA-01: mostra em %s (%s) a descrição e a seção no cabeçalho', async (endereco, titulo, descricao, secao = 'Cadastros') => {
     abrir(endereco)
@@ -100,13 +98,22 @@ describe('rotas', () => {
     expect(screen.queryByRole('link', { name: 'Polaridades' })).not.toBeInTheDocument()
   })
 
+  it('CA-11: não oferece periodicidades nem métodos de consolidação, e os endereços abrem a página não encontrada', async () => {
+    abrir('/cadastros/periodicidades')
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Página não encontrada' })).toBeVisible()
+    await userEvent.click(screen.getByRole('button', { name: 'Cadastros' }))
+    expect(screen.queryByRole('link', { name: 'Periodicidades' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Métodos de consolidação' })).not.toBeInTheDocument()
+  })
+
   it('CA-03: o endereço de polaridades abre a página não encontrada', async () => {
     abrir('/cadastros/polaridades')
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Página não encontrada' })).toBeVisible()
   })
 
-  it('leva do grupo Cadastros do menu às páginas de KPIs, unidades, periodicidades e categorias', async () => {
+  it('leva do grupo Cadastros do menu às páginas de KPIs, unidades e categorias', async () => {
     abrir(paths.inicio)
 
     await userEvent.click(await screen.findByRole('button', { name: 'Cadastros' }))
@@ -115,9 +122,6 @@ describe('rotas', () => {
 
     await userEvent.click(screen.getByRole('link', { name: 'Unidades' }))
     expect(await screen.findByRole('heading', { level: 1, name: 'Unidades' })).toBeVisible()
-
-    await userEvent.click(screen.getByRole('link', { name: 'Periodicidades' }))
-    expect(await screen.findByRole('heading', { level: 1, name: 'Periodicidades' })).toBeVisible()
 
     await userEvent.click(screen.getByRole('link', { name: 'Categorias' }))
     expect(await screen.findByRole('heading', { level: 1, name: 'Categorias' })).toBeVisible()

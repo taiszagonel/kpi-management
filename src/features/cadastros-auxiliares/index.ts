@@ -1,6 +1,4 @@
 export { CadastroAuxiliar } from './components/cadastro-auxiliar'
 export { cadastroUnidades } from './cadastros/unidades'
-export { cadastroPeriodicidades } from './cadastros/periodicidades'
 export { cadastroCategorias } from './cadastros/categorias'
-export { cadastroMetodosConsolidacao } from './cadastros/metodos-consolidacao'
 export type { CadastroAuxiliar as ConfiguracaoCadastroAuxiliar, ItemAuxiliar } from './types/cadastro-auxiliar'

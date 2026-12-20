@@ -15,12 +15,12 @@ export function BlocoAtingimento({ kpi, percentual }: ItemAtingimento) {
         <p className="truncate font-semibold" title={kpi.nome}>{kpi.nome}</p>
         <p className="text-legenda text-muted-foreground flex items-center gap-1">
           <Icone aria-hidden className="size-3!" />
-          {kpi.polaridade}
+          {kpi.polaridade} · {kpi.periodo}
         </p>
         <p className="mt-4 flex items-baseline justify-between gap-2">
           <span className="text-indicador">{percentual === null ? '—' : formatarPercentual(percentual)}</span>
           <span className="text-nota text-muted-foreground text-right">
-            {formatarValorKpi(kpi.realizado, kpi.unidade)} de {formatarValorKpi(kpi.meta, kpi.unidade)}
+            {kpi.realizado === null ? '—' : formatarValorKpi(kpi.realizado, kpi.unidade)} de {formatarValorKpi(kpi.meta, kpi.unidade)}
           </span>
         </p>
         <div aria-hidden="true" className="bg-foreground/8 relative mt-3 h-2 rounded-r-sm">

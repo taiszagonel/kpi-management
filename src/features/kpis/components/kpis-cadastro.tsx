@@ -7,7 +7,6 @@ import { colecaoKpis } from '../data/colecao-kpis'
 import type { KpiFormulario } from '../schemas/kpi-schema'
 import type { Kpi } from '../types/kpi'
 import { converterFormulario, criarKpi } from '../utils/criar-kpi'
-import { aplicarEdicaoRealizado } from '../utils/editar-realizado'
 import { removerLancamentos } from '../utils/lancamentos'
 import { atualizarReferencias } from '../utils/referencias-kpi'
 import { AcoesLinhaKpi, type AcaoKpi } from './acoes-linha-kpi'
@@ -29,7 +28,6 @@ export function KpisCadastro({ titulo, descricao }: Props) {
       const dados = converterFormulario(valores)
       colecaoKpis.atualizar(item.id, dados)
       if (dados.codigo !== item.codigo) atualizarReferencias(item.codigo, dados.codigo)
-      aplicarEdicaoRealizado(item, dados)
     }
     fechar()
   }

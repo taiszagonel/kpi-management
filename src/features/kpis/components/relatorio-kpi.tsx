@@ -3,7 +3,7 @@ import { IconeExportar, IconeVoltar } from '@/components/icons'
 import { CabecalhoPagina } from '@/components/layouts/cabecalho-pagina'
 import { ConteudoPagina } from '@/components/layouts/conteudo-pagina'
 import { paths } from '@/config/paths'
-import { useKpi } from '../hooks/use-kpi'
+import { useKpiApurado } from '../hooks/use-kpis-apurados'
 import { AjusteRealizado } from './ajuste-realizado'
 import { EvolucaoKpi } from './evolucao-kpi'
 import { FichaKpi } from './ficha-kpi'
@@ -21,7 +21,7 @@ const acoes = (
 )
 
 export function RelatorioKpi({ id }: { id: string }) {
-  const kpi = useKpi(id)
+  const kpi = useKpiApurado(id)
   if (!kpi) return <KpiNaoEncontrado />
   return (
     <>

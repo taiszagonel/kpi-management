@@ -1,6 +1,6 @@
 import type { Kpi } from '../types/kpi'
 
-const base = { versao: '1', defasagem: undefined, relacionados: [] as string[], vigencia: '2026-01-01', status: 'Ativo' as const, realizado: 0 }
+const base = { versao: '1', defasagem: undefined, relacionados: [] as string[], vigencia: '2026-01-01', status: 'Ativo' as const }
 
 export const KPIS_EXEMPLO: Kpi[] = [
   {

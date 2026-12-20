@@ -39,7 +39,7 @@ export function PainelCompetencia({ saldos, indice, formatarValor, menorMelhor =
         <Diferenca saldos={saldos} indice={indice} formatarValor={formatarValor} />
       </div>
       <dl className="grid grid-cols-2 gap-x-6 gap-y-3 lg:grid-cols-1">
-        {!menorMelhor && <Numero rotulo="Total do período" valor={formatarValor(total)} />}
+        {!menorMelhor && <Numero rotulo="Total lançado" valor={formatarValor(total)} />}
         <Numero rotulo="Média por competência" valor={formatarValor(media)} />
         <Numero rotulo={`${destaque.rotulo}, ${formatarMesAbreviado(destaque.competencia)}`} valor={formatarValor(destaque.valor)} />
       </dl>

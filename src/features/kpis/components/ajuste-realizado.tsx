@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
-import { Controller, useForm } from 'react-hook-form'
+import { Controller, useForm, useWatch } from 'react-hook-form'
 import { cn } from '@/lib/utils'
 import { Botao, CampoSelecao, Cartao } from '@/components/design-system'
 import { type AjusteFormulario, converterQuantidade, criarAjusteSchema } from '../schemas/ajuste-schema'
@@ -8,6 +8,7 @@ import type { Kpi } from '../types/kpi'
 import { ajustarRealizado, type SentidoAjuste } from '../utils/ajustar-realizado'
 import { competenciaAtual, formatarCompetencia, listarCompetencias } from '../utils/competencia'
 import { ehMenorMelhor } from '../utils/polaridade'
+import { AvisoPeriodo } from './aviso-periodo'
 import { CampoGrande } from './campo-grande'
 import { SeletorSentido } from './seletor-sentido'
 
@@ -18,6 +19,7 @@ export function AjusteRealizado({ kpi }: { kpi: Kpi }) {
   const menorMelhor = ehMenorMelhor(kpi.polaridade)
   const [sentido, definirSentido] = useState<SentidoAjuste>('incrementar')
   const { register, handleSubmit, reset, control, formState } = useForm<AjusteFormulario>({ resolver: zodResolver(criarAjusteSchema(menorMelhor)), defaultValues: valoresIniciais() })
+  const competencia = useWatch({ control, name: 'competencia' })
   const registrar = handleSubmit(({ quantidade, competencia }) => {
     ajustarRealizado(kpi, { quantidade: converterQuantidade(quantidade), sentido, competencia })
     reset({ quantidade: '', competencia })
@@ -33,6 +35,7 @@ export function AjusteRealizado({ kpi }: { kpi: Kpi }) {
           )} />
           <Botao type="submit" tamanho="grande">Registrar ajuste</Botao>
         </div>
+        <AvisoPeriodo periodicidade={kpi.periodicidade} competencia={competencia} />
       </form>
     </Cartao>
   )

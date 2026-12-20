@@ -7,7 +7,16 @@ export const POLARIDADES = ['Quanto mais, melhor', 'Quanto menos, melhor'] as co
 
 export type Polaridade = (typeof POLARIDADES)[number]
 
-/** Categoria, unidade, consolidação e periodicidade guardam o texto do cadastro auxiliar. */
+/** Listas fixas: o período e o realizado do KPI são calculados a partir delas. */
+export const PERIODICIDADES = ['Mensal', 'Trimestral', 'Semestral', 'Anual'] as const
+
+export type Periodicidade = (typeof PERIODICIDADES)[number]
+
+export const CONSOLIDACOES = ['Soma', 'Média', 'Último valor'] as const
+
+export type Consolidacao = (typeof CONSOLIDACOES)[number]
+
+/** Categoria e unidade guardam o texto do cadastro auxiliar. */
 export type Kpi = {
   id: string
   codigo: string
@@ -17,10 +26,10 @@ export type Kpi = {
   objetivo: string
   unidade: string
   polaridade: Polaridade
-  consolidacao: string
-  periodicidade: string
+  consolidacao: Consolidacao
+  periodicidade: Periodicidade
+  /** Vale para o período da periodicidade (mês, trimestre, semestre ou ano). */
   meta: number
-  realizado: number
   defasagem?: number
   responsavel: string
   vigencia: string
@@ -28,3 +37,6 @@ export type Kpi = {
   versao: string
   relacionados: string[]
 }
+
+/** KPI com o realizado do período atual: `null` só em "Quanto menos, melhor" sem lançamento no período. */
+export type KpiApurado = Kpi & { realizado: number | null; periodo: string }

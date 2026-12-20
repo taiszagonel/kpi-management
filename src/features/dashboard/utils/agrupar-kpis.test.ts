@@ -19,10 +19,10 @@ describe('agruparPor', () => {
     ])
   })
 
-  it('CA-04: agrupa por periodicidade na ordem do cadastro e põe valores fora do cadastro no fim', () => {
+  it('CA-04: agrupa por periodicidade na ordem da lista e põe valores fora da lista no fim', () => {
     const kpis = [
       criarKpiTeste({ periodicidade: 'Anual' }),
-      criarKpiTeste({ periodicidade: 'Semanal' }),
+      criarKpiTeste({ periodicidade: 'Semanal' as never }),
       criarKpiTeste({ periodicidade: 'Mensal' }),
     ]
 

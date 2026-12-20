@@ -1,6 +1,6 @@
 import type { ComponentType, SVGProps } from 'react'
 import { IconeCategorias, IconeExpandir, IconePessoas, IconeUnidades } from '@/components/icons'
-import type { Kpi } from '../types/kpi'
+import type { Kpi, KpiApurado } from '../types/kpi'
 import { formatarValorExato } from './formatar-kpi'
 
 export type GrupoFicha = { titulo: string; Icone: ComponentType<SVGProps<SVGSVGElement>>; itens: [string, string][] }
@@ -13,12 +13,12 @@ export const grupoIdentificacao = (kpi: Kpi): GrupoFicha => ({
   itens: [['Código', kpi.codigo], ['Nome', kpi.nome], ['Descrição', kpi.descricao], ['Categoria', kpi.categoria], ['Objetivo estratégico', kpi.objetivo]],
 })
 
-export const grupoMedicao = (kpi: Kpi): GrupoFicha => ({
+export const grupoMedicao = (kpi: KpiApurado): GrupoFicha => ({
   titulo: 'Medição', Icone: IconeUnidades,
   itens: [
     ['Unidade de medida', kpi.unidade], ['Polaridade', kpi.polaridade], ['Método de consolidação', kpi.consolidacao],
-    ['Periodicidade', kpi.periodicidade], ['Meta', formatarValorExato(kpi.meta, kpi.unidade)],
-    ['Realizado', formatarValorExato(kpi.realizado, kpi.unidade)], ['Defasagem esperada', formatarDefasagem(kpi.defasagem)],
+    ['Periodicidade', kpi.periodicidade], ['Meta por período', formatarValorExato(kpi.meta, kpi.unidade)],
+    [`Realizado em ${kpi.periodo}`, kpi.realizado === null ? '—' : formatarValorExato(kpi.realizado, kpi.unidade)], ['Defasagem esperada', formatarDefasagem(kpi.defasagem)],
   ],
 })
 

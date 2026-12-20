@@ -9,12 +9,28 @@ export type ColecaoEmMemoria<T extends { id: string }> = {
   assinar: (ouvinte: () => void) => () => void
 }
 
-/** Lista na memória do navegador, sem persistência: recarregar a página volta aos itens iniciais. */
-export function criarColecaoEmMemoria<T extends { id: string }>(iniciais: readonly T[]): ColecaoEmMemoria<T> {
-  let itens: readonly T[] = iniciais
+const PREFIXO_CHAVE = 'fi-kpi:'
+
+/** Lista gravada na chave; `null` quando não há nada ou o conteúdo não é uma lista. */
+function lerGravado<T>(chave: string): readonly T[] | null {
+  try {
+    const gravado: unknown = JSON.parse(localStorage.getItem(PREFIXO_CHAVE + chave) ?? 'null')
+    return Array.isArray(gravado) ? gravado : null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Lista na memória do navegador. Sem `chave`, recarregar a página volta aos itens iniciais;
+ * com `chave`, a lista é gravada no `localStorage` a cada mudança e retomada na próxima visita.
+ */
+export function criarColecaoEmMemoria<T extends { id: string }>(iniciais: readonly T[], chave?: string): ColecaoEmMemoria<T> {
+  let itens: readonly T[] = (chave && lerGravado<T>(chave)) || iniciais
   const ouvintes = new Set<() => void>()
   const definir = (novos: readonly T[]) => {
     itens = novos
+    if (chave) localStorage.setItem(PREFIXO_CHAVE + chave, JSON.stringify(novos))
     ouvintes.forEach((ouvinte) => ouvinte())
   }
   const existe = (id: string) => itens.some((item) => item.id === id)

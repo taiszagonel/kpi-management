@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 const LARGURA_MAXIMA_CONTEUDO = 1152
-const CADASTROS = ['/cadastros/kpis', '/cadastros/unidades', '/cadastros/periodicidades']
+const CADASTROS = ['/cadastros/kpis', '/cadastros/unidades', '/cadastros/categorias']
 
 for (const largura of [1280, 1920]) {
   test(`CA-03: cabeçalho colado ao menu e conteúdo limitado em ${largura}px`, async ({ page }) => {

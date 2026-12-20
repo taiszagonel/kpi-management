@@ -25,7 +25,7 @@ describe('KpisCadastro', () => {
   it('lista os KPIs de exemplo com código, categoria, periodicidade, meta, responsável e status', () => {
     const linha = within(screen.getByRole('table', { name: 'KPIs' })).getByRole('row', { name: /E-01/ })
 
-    ;['Dúvidas respondidas', 'Resultado', 'Mensal', '4', 'Taís Zagonel', 'Ativo'].forEach((texto) => expect(within(linha).getByText(texto)).toBeVisible())
+    ;['Dúvidas respondidas', 'Resultado', 'Mensal', '4 (mês)', 'Taís Zagonel', 'Ativo'].forEach((texto) => expect(within(linha).getByText(texto)).toBeVisible())
   })
 
   it('CA-01: a gaveta mostra os quatro blocos com seus campos', async () => {
@@ -33,7 +33,7 @@ describe('KpisCadastro', () => {
     const gaveta = await gavetaKpi()
     const campos = {
       Identificação: ['Código', 'Nome', 'Descrição', 'Categoria', 'Objetivo estratégico'],
-      Medição: ['Unidade de medida', 'Polaridade', 'Método de consolidação', 'Periodicidade', 'Meta', 'Realizado', 'Defasagem esperada'],
+      Medição: ['Unidade de medida', 'Polaridade', 'Método de consolidação', 'Periodicidade', 'Meta', 'Defasagem esperada'],
       Gestão: ['Responsável pela apuração', 'Início da vigência', 'Status', 'Versão'],
       Relações: ['KPIs relacionados'],
     }
@@ -61,6 +61,20 @@ describe('KpisCadastro', () => {
     expect((await screen.findAllByRole('option')).map((opcao) => opcao.textContent)).toEqual(['Quanto mais, melhor', 'Quanto menos, melhor'])
   })
 
+  it('CA-06: oferece só as listas fixas de periodicidade e consolidação, sem o campo Realizado', async () => {
+    await abrirNovoKpi()
+    const opcoes = async (rotulo: string) => {
+      await userEvent.click(screen.getByRole('combobox', { name: rotulo }))
+      const textos = (await screen.findAllByRole('option')).map((opcao) => opcao.textContent)
+      await userEvent.keyboard('{Escape}')
+      return textos
+    }
+
+    expect(await opcoes('Periodicidade')).toEqual(['Mensal', 'Trimestral', 'Semestral', 'Anual'])
+    expect(await opcoes('Método de consolidação')).toEqual(['Soma', 'Média', 'Último valor'])
+    expect(screen.queryByLabelText('Realizado')).not.toBeInTheDocument()
+  })
+
   it('CA-04: salvar vazio mostra os erros; válido fecha a gaveta e inclui a linha', async () => {
     await abrirNovoKpi()
     await salvarKpi()
@@ -70,7 +84,7 @@ describe('KpisCadastro', () => {
     await salvarKpi()
 
     const linha = await screen.findByRole('row', { name: /F-10/ })
-    expect(within(linha).getByText('12,5')).toBeVisible()
+    expect(within(linha).getByText('12,5 (mês)')).toBeVisible()
     expect(within(linha).getByText('Ativo')).toBeVisible()
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })

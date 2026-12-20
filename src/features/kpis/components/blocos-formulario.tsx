@@ -1,12 +1,17 @@
-import { useFormContext } from 'react-hook-form'
+import { useFormContext, useWatch } from 'react-hook-form'
 import { CampoAreaTexto, CampoTexto } from '@/components/design-system'
 import type { KpiFormulario } from '../schemas/kpi-schema'
-import { POLARIDADES, STATUS_KPI } from '../types/kpi'
+import { CONSOLIDACOES, PERIODICIDADES, POLARIDADES, STATUS_KPI } from '../types/kpi'
+import { NOME_PERIODO } from '../utils/periodo'
 import { CampoSelecaoFormulario } from './campos-formulario'
 import { Bloco } from './bloco'
 import { useOpcoesAuxiliares } from './use-opcoes-auxiliares'
 
-const OPCOES_POLARIDADE = POLARIDADES.map((polaridade) => ({ valor: polaridade, rotulo: polaridade }))
+const comoOpcoes = (valores: readonly string[]) => valores.map((valor) => ({ valor, rotulo: valor }))
+const OPCOES_POLARIDADE = comoOpcoes(POLARIDADES)
+const OPCOES_CONSOLIDACAO = comoOpcoes(CONSOLIDACOES)
+const OPCOES_PERIODICIDADE = comoOpcoes(PERIODICIDADES)
+const AJUDA_META_SEM_PERIODICIDADE = 'A meta vale para cada período da periodicidade.'
 
 function useCampo() {
   const { register, formState } = useFormContext<KpiFormulario>()
@@ -29,15 +34,16 @@ export function BlocoIdentificacao() {
 
 export function BlocoMedicao() {
   const campo = useCampo()
-  const { unidades, consolidacoes, periodicidades } = useOpcoesAuxiliares()
+  const { unidades } = useOpcoesAuxiliares()
+  const periodicidade = useWatch<KpiFormulario, 'periodicidade'>({ name: 'periodicidade' })
+  const ajudaMeta = periodicidade ? `Meta para cada ${NOME_PERIODO[periodicidade]}.` : AJUDA_META_SEM_PERIODICIDADE
   return (
     <Bloco titulo="Medição">
       <CampoSelecaoFormulario nome="unidade" rotulo="Unidade de medida" opcoes={unidades} />
       <CampoSelecaoFormulario nome="polaridade" rotulo="Polaridade" opcoes={OPCOES_POLARIDADE} />
-      <CampoSelecaoFormulario nome="consolidacao" rotulo="Método de consolidação" opcoes={consolidacoes} />
-      <CampoSelecaoFormulario nome="periodicidade" rotulo="Periodicidade" opcoes={periodicidades} />
-      <CampoTexto rotulo="Meta" type="number" step="any" {...campo('meta')} />
-      <CampoTexto rotulo="Realizado" type="number" step="any" {...campo('realizado')} />
+      <CampoSelecaoFormulario nome="consolidacao" rotulo="Método de consolidação" opcoes={OPCOES_CONSOLIDACAO} />
+      <CampoSelecaoFormulario nome="periodicidade" rotulo="Periodicidade" opcoes={OPCOES_PERIODICIDADE} />
+      <CampoTexto rotulo="Meta" type="number" step="any" ajuda={ajudaMeta} {...campo('meta')} />
       <CampoTexto rotulo="Defasagem esperada" type="number" min={0} ajuda="Opcional." {...campo('defasagem')} />
     </Bloco>
   )

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { criarKpiTeste } from '@/testing/fabrica-kpi'
+import { criarKpiApuradoTeste } from '@/testing/fabrica-kpi'
 import { calcularAtingimentos } from './atingimento'
 
 const codigos = (kpis: Parameters<typeof calcularAtingimentos>[0]) => calcularAtingimentos(kpis).itens.map(({ kpi }) => kpi.codigo)
@@ -7,10 +7,10 @@ const codigos = (kpis: Parameters<typeof calcularAtingimentos>[0]) => calcularAt
 describe('calcularAtingimentos', () => {
   it('CA-05: ordena pela distância até 100%, para cima ou para baixo', () => {
     const kpis = [
-      criarKpiTeste({ codigo: 'A', meta: 100, realizado: 50 }),
-      criarKpiTeste({ codigo: 'B', meta: 100, realizado: 98 }),
-      criarKpiTeste({ codigo: 'C', meta: 100, realizado: 103 }),
-      criarKpiTeste({ codigo: 'D', meta: 100, realizado: 150 }),
+      criarKpiApuradoTeste({ codigo: 'A', meta: 100, realizado: 50 }),
+      criarKpiApuradoTeste({ codigo: 'B', meta: 100, realizado: 98 }),
+      criarKpiApuradoTeste({ codigo: 'C', meta: 100, realizado: 103 }),
+      criarKpiApuradoTeste({ codigo: 'D', meta: 100, realizado: 150 }),
     ]
 
     expect(codigos(kpis)).toEqual(['B', 'C', 'A', 'D'])
@@ -19,41 +19,40 @@ describe('calcularAtingimentos', () => {
 
   it('CA-05: desempata pelo código', () => {
     const kpis = [
-      criarKpiTeste({ codigo: 'Z', meta: 10, realizado: 9 }),
-      criarKpiTeste({ codigo: 'M', meta: 10, realizado: 11 }),
-      criarKpiTeste({ codigo: 'B', meta: 10, realizado: 9 }),
+      criarKpiApuradoTeste({ codigo: 'Z', meta: 10, realizado: 9 }),
+      criarKpiApuradoTeste({ codigo: 'M', meta: 10, realizado: 11 }),
+      criarKpiApuradoTeste({ codigo: 'B', meta: 10, realizado: 9 }),
     ]
 
     expect(codigos(kpis)).toEqual(['B', 'M', 'Z'])
   })
 
   it('CA-05: trata realizado zero como 0%', () => {
-    const { itens } = calcularAtingimentos([criarKpiTeste({ meta: 80, realizado: 0 })])
+    const { itens } = calcularAtingimentos([criarKpiApuradoTeste({ meta: 80, realizado: 0 })])
 
     expect(itens.map(({ percentual }) => percentual)).toEqual([0])
   })
 
   it('CA-05: exclui meta zero e conta quantos ficaram de fora', () => {
-    const resultado = calcularAtingimentos([criarKpiTeste({ meta: 0, realizado: 5 }), criarKpiTeste({ codigo: 'OK' })])
+    const resultado = calcularAtingimentos([criarKpiApuradoTeste({ meta: 0, realizado: 5 }), criarKpiApuradoTeste({ codigo: 'OK' })])
 
     expect(resultado.metaZero).toBe(1)
     expect(resultado.itens.map(({ kpi }) => kpi.codigo)).toEqual(['OK'])
   })
 
-  it.each([[4, 120], [5, 100], [6, 80], [12, 0]])('CA-01: quanto menos, melhor com meta 5 e realizado %d dá %d%%', (realizado, esperado) => {
-    const kpi = criarKpiTeste({ polaridade: 'Quanto menos, melhor', unidade: 'dias', meta: 5, realizado })
+  it.each([[4, 120], [5, 100], [6, 80], [12, 0]])('CA-05: quanto menos, melhor com meta 5 e realizado %d dá %d%%', (realizado, esperado) => {
+    const kpi = criarKpiApuradoTeste({ polaridade: 'Quanto menos, melhor', unidade: 'dias', meta: 5, realizado })
 
     expect(calcularAtingimentos([kpi]).itens[0].percentual).toBe(esperado)
   })
 
-  it('CA-01: quanto mais, melhor segue realizado ÷ meta', () => {
-    expect(calcularAtingimentos([criarKpiTeste({ meta: 5, realizado: 4 })]).itens[0].percentual).toBe(80)
+  it('CA-05: quanto mais, melhor usa o realizado do período ÷ meta', () => {
+    expect(calcularAtingimentos([criarKpiApuradoTeste({ meta: 4, realizado: 3 })]).itens[0].percentual).toBe(75)
   })
 
-  it('CA-06: separa o quanto menos, melhor sem lançamento e com realizado 0', () => {
-    const kpi = criarKpiTeste({ polaridade: 'Quanto menos, melhor', meta: 5, realizado: 0 })
-    const resultado = calcularAtingimentos([kpi])
+  it('CA-05: separa o quanto menos, melhor sem apuração no período', () => {
+    const kpi = criarKpiApuradoTeste({ polaridade: 'Quanto menos, melhor', meta: 5, realizado: null })
 
-    expect(resultado).toMatchObject({ itens: [], semApuracao: [kpi] })
+    expect(calcularAtingimentos([kpi])).toMatchObject({ itens: [], semApuracao: [kpi] })
   })
 })

@@ -39,11 +39,11 @@ describe('criarKpiSchema', () => {
     expect(mensagens({ ...validos, meta: '1.5' })).toEqual([])
   })
 
-  it('CA-06: exige o realizado numérico, com 0 como valor inicial', () => {
-    expect(VALORES_INICIAIS_KPI.realizado).toBe('0')
-    expect(mensagens({ ...validos, realizado: '' })).toContain('realizado: Realizado é obrigatório')
-    expect(mensagens({ ...validos, realizado: 'abc' })).toContain('realizado: Realizado deve ser um número')
-    expect(mensagens({ ...validos, realizado: '950,5' })).toEqual([])
+  it('CA-06: o KPI não tem realizado e aceita só as periodicidades e os métodos da lista fixa', () => {
+    expect(VALORES_INICIAIS_KPI).not.toHaveProperty('realizado')
+    expect(mensagens({ ...validos, periodicidade: 'Semanal' })).toContain('periodicidade: Periodicidade é obrigatória')
+    expect(mensagens({ ...validos, consolidacao: 'Mediana' })).toContain('consolidacao: Método de consolidação é obrigatório')
+    expect(['Mensal', 'Trimestral', 'Semestral', 'Anual'].map((periodicidade) => mensagens({ ...validos, periodicidade }))).toEqual([[], [], [], []])
   })
 
   it('CA-03: defasagem é opcional e, se preenchida, inteira', () => {

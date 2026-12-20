@@ -6,9 +6,7 @@ export const paths = {
   kpis: '/cadastros/kpis',
   kpi: '/kpis/:id',
   unidades: '/cadastros/unidades',
-  periodicidades: '/cadastros/periodicidades',
   categorias: '/cadastros/categorias',
-  metodosConsolidacao: '/cadastros/metodos-consolidacao',
 } as const
 
 export const caminhoKpi = (id: string) => paths.kpi.replace(':id', encodeURIComponent(id))

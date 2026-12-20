@@ -2,7 +2,6 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { aplicarRealizadosExemplo } from '@/testing/realizados-exemplo'
 import { colecaoKpis } from '../data/colecao-kpis'
 import { colecaoLancamentos } from '../data/colecao-lancamentos'
 import { RelatorioKpi } from './relatorio-kpi'
@@ -26,7 +25,6 @@ describe('RelatorioKpi: competência', () => {
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(new Date(2026, 11, 20, 10))
     colecaoKpis.reiniciar()
-    aplicarRealizadosExemplo()
     colecaoLancamentos.reiniciar()
     render(<MemoryRouter><RelatorioKpi id="kpi-1" /></MemoryRouter>)
   })
@@ -85,20 +83,20 @@ describe('RelatorioKpi: competência', () => {
 
     const card = within(secao('Realizado por competência'))
     expect(card.getByText('Média')).toBeInTheDocument()
-    expect(card.getByText('Total do período').parentElement).toHaveTextContent('80 un.')
+    expect(card.getByText('Total lançado').parentElement).toHaveTextContent('80 un.')
     expect(card.getByText('Média por competência').parentElement).toHaveTextContent('40 un.')
     expect(card.getByText('Maior valor, dez/26').parentElement).toHaveTextContent('100 un.')
   })
 
-  it('CA-06: a evolução mostra as competências em ordem, mesmo com ajuste retroativo', async () => {
+  it('CA-10: a evolução mostra um ponto por período, em ordem e sem acumular, mesmo com ajuste retroativo', async () => {
     await registrar('Incrementar', '100')
     await registrar('Incrementar', '50', '10/2026')
 
     const evolucao = linhas('Evolução do realizado')
-    expect(evolucao).toHaveLength(3)
-    expect(evolucao[0]).toHaveTextContent(/Início.*3.*4/)
-    expect(evolucao[1]).toHaveTextContent(/10\/2026.*53/)
-    expect(evolucao[2]).toHaveTextContent(/12\/2026.*153/)
+    expect(evolucao).toHaveLength(2)
+    expect(evolucao[0]).toHaveTextContent(/10\/2026.*50.*4/)
+    expect(evolucao[1]).toHaveTextContent(/12\/2026.*100.*4/)
+    expect(secao('Evolução do realizado')).not.toHaveTextContent('Início')
   })
 
   it('CA-07: o histórico mostra a competência ao lado de data e hora', async () => {
@@ -132,13 +130,12 @@ describe('RelatorioKpi: quanto menos, melhor', () => {
     colecaoKpis.reiniciar()
   })
 
-  it('CA-02: não soma os meses e mostra 120%', async () => {
+  it('CA-02: o período mensal usa só o mês atual e mostra 120%', async () => {
     await lancar('6', '11/2026')
     await lancar('4', '12/2026')
     await lancar('9', '10/2026')
 
     expect(within(secao('Realizado')).getByText('120%')).toBeVisible()
-    expect(colecaoKpis.listar().find(({ id }) => id === 'kpi-2')?.realizado).toBe(4)
   })
 
   it('CA-03: não mostra o sentido do ajuste e aceita zero', async () => {
