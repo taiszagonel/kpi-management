@@ -55,3 +55,21 @@ As decisões abaixo valem só para essa polaridade. Os KPIs "Quanto mais, melhor
 | D-23 | Edição pelo cadastro | O realizado digitado vira o valor da competência atual. Trocar a polaridade de um KPI com lançamentos recalcula o realizado pela regra da nova polaridade, salvo se o realizado também foi editado. |
 | D-24 | Card por competência | Nessa polaridade, o painel oculta o "Total do período", mantém a média e mostra "Menor valor" no lugar de "Maior valor" (altera a D-15). |
 | D-25 | Lista de polaridades | Pedido do usuário em 2026-12-20: a polaridade passa a ser uma lista fixa com "Quanto mais, melhor" e "Quanto menos, melhor", e a tela de cadastro de polaridades é excluída, para que os cálculos não dependam de um texto editável. |
+
+## Meta e realizado por periodicidade
+
+Aprovadas pelo usuário em 2026-12-20, na revisão do [plano](../../../plans/2026-12-20-realizado-por-periodicidade/plan.md).
+
+Pedido: a meta vale para o período da periodicidade do KPI. Ex.: "Dúvidas respondidas", Mensal, meta 4: o usuário deve ter ao menos 4 dúvidas respondidas por mês; num KPI Trimestral de meta 3, são 3 nos três meses.
+
+| Nº | Assunto | Decisão |
+|---|---|---|
+| D-26 | Período | A meta vale para o período de calendário que contém o mês atual: Mensal (1 mês), Trimestral (jan–mar, abr–jun, jul–set, out–dez), Semestral (jan–jun, jul–dez) e Anual. O realizado é apurado só com os lançamentos das competências desse período e volta a 0 quando um novo período começa. |
+| D-27 | Consolidação | O método passa a valer, dentro do período, sobre o valor de cada competência com lançamento: Soma = total; Média = média só das competências com lançamento; Último valor = o da competência mais recente com lançamento (altera D-03, D-11 e D-18). |
+| D-28 | Listas fixas | Periodicidade e método de consolidação passam a ser listas fixas (Mensal, Trimestral, Semestral, Anual; Soma, Média, Último valor) e as duas telas de cadastro saem do menu, como a de polaridades (D-25), porque o cálculo depende do texto. |
+| D-29 | Campo "Realizado" | Sai do formulário do KPI; o realizado só muda por "Ajustar realizado" e é sempre calculado pelos lançamentos (substitui D-05, D-10 e D-23). |
+| D-30 | Período sem lançamento | "Quanto mais, melhor" mostra realizado 0 (0%); "Quanto menos, melhor" mostra "—", como na D-20, agora por período. |
+| D-31 | Ajuste | "Valor anterior" e "Novo valor" do histórico são os da competência lançada, nas duas polaridades (altera D-14). O formulário informa a que período a competência escolhida pertence. Lançar um mês de outro período não altera o realizado do período atual. |
+| D-32 | Evolução | Um ponto por período com lançamento, com o realizado consolidado do período contra a meta, sem acumular (altera D-13 e D-22). O card "Realizado por competência" segue mensal; o "Total do período" passa a se chamar "Total lançado". |
+| D-33 | Defasagem e meta | A defasagem segue informativa. Alterar a meta ou a periodicidade recalcula também os períodos passados, sem guardar versões. |
+| D-34 | Persistência | Sem backend, KPIs, lançamentos e cadastros auxiliares são gravados no `localStorage` do navegador; conteúdo inválido volta aos dados de exemplo. |
