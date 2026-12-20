@@ -1,4 +1,6 @@
 import { colecaoLancamentos } from '../data/colecao-lancamentos'
+import type { Kpi } from '../types/kpi'
+import { ehMenorMelhor } from './polaridade'
 
 const PRECISAO = 1e6
 
@@ -19,4 +21,23 @@ export function registrarMudanca({ kpiId, anterior, novo, competencia, gravarSem
 
 export function removerLancamentos(kpiId: string) {
   lancamentosDoKpi(kpiId).forEach(({ id }) => colecaoLancamentos.remover(id))
+}
+
+/** Refaz anterior, variação e novo dos lançamentos seguintes: "Quanto menos, melhor" preserva o novo valor; a outra polaridade, a variação. */
+function refazSeguintes(lancamentos: ReturnType<typeof lancamentosDoKpi>, menorMelhor: boolean) {
+  lancamentos.reduce((anterior, lancamento) => {
+    const variacao = menorMelhor ? arredondar(lancamento.novo - anterior) : lancamento.variacao
+    const novo = menorMelhor ? lancamento.novo : arredondar(anterior + variacao)
+    colecaoLancamentos.atualizar(lancamento.id, { anterior, variacao, novo })
+    return novo
+  }, 0)
+}
+
+/** Exclui o lançamento e refaz os seguintes da mesma competência do KPI. */
+export function excluirLancamento({ id: kpiId, polaridade }: Pick<Kpi, 'id' | 'polaridade'>, id: string) {
+  const alvo = colecaoLancamentos.listar().find((lancamento) => lancamento.id === id)
+  if (!alvo) return
+  colecaoLancamentos.remover(id)
+  const restantes = lancamentosDoKpi(kpiId).filter(({ competencia }) => competencia === alvo.competencia)
+  refazSeguintes(restantes, ehMenorMelhor(polaridade))
 }

@@ -25,7 +25,7 @@ export function Tabela<T>({ legenda, colunas, linhas, chaveLinha, nomeLinha, det
           <tr>
             {detalhe && <th scope="col"><span className="sr-only">Expandir</span></th>}
             {colunas.map((coluna) => <th key={coluna.id} scope="col" className={CABECALHO}>{coluna.cabecalho}</th>)}
-            {acaoLinha && <th scope="col" className={`${CABECALHO} text-right`}>Ações</th>}
+            {acaoLinha && <th scope="col" className={`${CABECALHO} text-right print:hidden`}>Ações</th>}
           </tr>
         </thead>
         <tbody>

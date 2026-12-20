@@ -29,7 +29,7 @@ export function LinhaTabela<T>({ linha, colunas, detalhe, acaoLinha, nome }: Pro
           </td>
         )}
         {colunas.map((coluna) => <td key={coluna.id} className={`${CELULA} ${coluna.className ?? ''}`}>{coluna.celula(linha)}</td>)}
-        {acaoLinha && <td className={`${CELULA} text-right`}>{acaoLinha(linha)}</td>}
+        {acaoLinha && <td className={`${CELULA} text-right print:hidden`}>{acaoLinha(linha)}</td>}
       </tr>
       {aberta && detalhe && (
         <tr className="bg-linha-destacada"><td colSpan={total} className="px-2 pb-4">{detalhe(linha)}</td></tr>
