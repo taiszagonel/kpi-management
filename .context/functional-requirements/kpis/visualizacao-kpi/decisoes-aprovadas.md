@@ -73,3 +73,11 @@ Pedido: a meta vale para o período da periodicidade do KPI. Ex.: "Dúvidas resp
 | D-32 | Evolução | Um ponto por período com lançamento, com o realizado consolidado do período contra a meta, sem acumular (altera D-13 e D-22). O card "Realizado por competência" segue mensal; o "Total do período" passa a se chamar "Total lançado". |
 | D-33 | Defasagem e meta | A defasagem segue informativa. Alterar a meta ou a periodicidade recalcula também os períodos passados, sem guardar versões. |
 | D-34 | Persistência | Sem backend, KPIs, lançamentos e cadastros auxiliares são gravados no `localStorage` do navegador; conteúdo inválido volta aos dados de exemplo. |
+
+## KPIs fora de Cadastros
+
+Aprovada pelo usuário em 2026-12-20, na revisão do [plano](../../../plans/2026-12-20-ajustes-kpis-select/plan-01-kpis-fora-de-cadastros.md).
+
+| Nº | Assunto | Decisão |
+|---|---|---|
+| D-35 | Menu e endereço | "KPIs" passa a ser item próprio do menu, entre Dashboard e Cadastros, no endereço `/kpis`; `/cadastros/kpis` redireciona para ele e a seção do cabeçalho é "Acompanhamento". |
