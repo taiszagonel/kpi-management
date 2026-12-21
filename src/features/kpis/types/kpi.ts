@@ -30,6 +30,8 @@ export type Kpi = {
   periodicidade: Periodicidade
   /** Opcional; vale para o período da periodicidade (mês, trimestre, semestre ou ano). */
   meta?: number
+  /** Percentual de 0 a 100 na meta final do usuário; KPIs que contam somam no máximo 100. */
+  peso: number
   defasagem?: number
   responsavel: string
   vigencia: string

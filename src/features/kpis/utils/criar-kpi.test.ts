@@ -17,3 +17,8 @@ it('deixa a defasagem indefinida quando em branco', () => {
 it('CA-01.01: cria o KPI sem meta quando o campo está vazio', () => {
   expect(criarKpi({ ...valores, meta: '' }).meta).toBeUndefined()
 })
+
+it('CA-02.01: converte o peso para número e o peso vazio em 0', () => {
+  expect(criarKpi({ ...valores, peso: '12,5' }).peso).toBe(12.5)
+  expect(criarKpi({ ...valores, peso: '' }).peso).toBe(0)
+})

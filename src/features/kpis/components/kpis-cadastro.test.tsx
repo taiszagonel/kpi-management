@@ -34,7 +34,7 @@ describe('KpisCadastro', () => {
   it('lista os KPIs de exemplo com código, categoria, periodicidade, meta, responsável e status', () => {
     const linha = within(screen.getByRole('table', { name: 'KPIs' })).getByRole('row', { name: /E-01/ })
 
-    ;['Dúvidas respondidas', 'Resultado', 'Mensal', '4 (mês)', 'Taís Zagonel', 'Ativo'].forEach((texto) => expect(within(linha).getByText(texto)).toBeVisible())
+    ;['Dúvidas respondidas', 'Resultado', 'Mensal', '4 (mês)', '15%', 'Taís Zagonel', 'Ativo'].forEach((texto) => expect(within(linha).getByText(texto)).toBeVisible())
   })
 
   it('CA-01: a gaveta mostra os quatro blocos com seus campos', async () => {
@@ -43,7 +43,7 @@ describe('KpisCadastro', () => {
     const campos = {
       Identificação: ['Código', 'Nome', 'Descrição', 'Categoria', 'Objetivo estratégico'],
       Medição: ['Unidade de medida', 'Polaridade', 'Método de consolidação', 'Periodicidade', 'Meta', 'Defasagem esperada'],
-      Gestão: ['Responsável pela apuração', 'Início da vigência', 'Status', 'Versão'],
+      Gestão: ['Responsável pela apuração', 'Início da vigência', 'Peso (%)', 'Status', 'Versão'],
       Relações: ['KPIs relacionados'],
     }
 
@@ -96,6 +96,18 @@ describe('KpisCadastro', () => {
     expect(within(linha).getByText('12,5 (mês)')).toBeVisible()
     expect(within(linha).getByText('Ativo')).toBeVisible()
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('CA-02.02: cadastra o KPI com peso e mostra na lista', async () => {
+    colecaoKpis.atualizar('kpi-8', { peso: 5 })
+    await abrirNovoKpi()
+    await preencherKpi('F-10')
+    await userEvent.type(screen.getByRole('spinbutton', { name: 'Peso (%)' }), '10')
+    await salvarKpi()
+
+    const linha = await screen.findByRole('row', { name: /F-10/ })
+    expect(within(linha).getByText('10%')).toBeVisible()
+    expect(colecaoKpis.listar().find((kpi) => kpi.codigo === 'F-10')?.peso).toBe(10)
   })
 
   it('CA-05: código repetido mostra o erro e não inclui', async () => {

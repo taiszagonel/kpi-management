@@ -11,6 +11,7 @@ import { removerLancamentos } from '../utils/lancamentos'
 import { atualizarReferencias } from '../utils/referencias-kpi'
 import { AcoesLinhaKpi, type AcaoKpi } from './acoes-linha-kpi'
 import { COLUNAS_KPI } from './colunas-kpi'
+import { DistribuirPesos } from './distribuir-pesos'
 import { GavetaKpi } from './gaveta-kpi'
 
 type Estado = { modo: AcaoKpi | 'novo'; item?: Kpi }
@@ -20,6 +21,7 @@ type Props = { titulo: string; descricao: string }
 export function KpisCadastro({ titulo, descricao }: Props) {
   const kpis = useColecaoEmMemoria(colecaoKpis)
   const [estado, definirEstado] = useState<Estado | null>(null)
+  const [distribuindo, definirDistribuindo] = useState(false)
   const fechar = () => definirEstado(null)
   const salvar = (valores: KpiFormulario) => {
     const { item } = estado ?? {}
@@ -44,7 +46,12 @@ export function KpisCadastro({ titulo, descricao }: Props) {
         secao="Acompanhamento"
         titulo={titulo}
         descricao={descricao}
-        acoes={<Botao onClick={() => definirEstado({ modo: 'novo' })}>Novo cadastro</Botao>}
+        acoes={(
+          <>
+            <Botao variante="secundario" onClick={() => definirDistribuindo(true)}>Distribuir pesos</Botao>
+            <Botao onClick={() => definirEstado({ modo: 'novo' })}>Novo cadastro</Botao>
+          </>
+        )}
       />
       <ConteudoPagina sobreposto>
         <Cartao>
@@ -58,6 +65,7 @@ export function KpisCadastro({ titulo, descricao }: Props) {
           />
         </Cartao>
       </ConteudoPagina>
+      <DistribuirPesos aberta={distribuindo} aoFechar={() => definirDistribuindo(false)} />
       <GavetaKpi modo={modoGaveta} kpi={estado?.item} aoFechar={fechar} aoSalvar={salvar} />
       <DialogoConfirmacao
         aberto={estado?.modo === 'excluir'}

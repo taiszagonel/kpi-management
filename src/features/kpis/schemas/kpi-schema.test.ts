@@ -17,8 +17,8 @@ const validos = {
   vigencia: '2026-01-01',
 }
 
-const mensagens = (valores: object, codigos: string[] = []) => {
-  const resultado = criarKpiSchema(codigos).safeParse(valores)
+const mensagens = (valores: object, codigos: string[] = [], somaOutros = 0) => {
+  const resultado = criarKpiSchema(codigos, somaOutros).safeParse(valores)
   return resultado.success ? [] : resultado.error.issues.map((erro) => `${erro.path.join('.')}: ${erro.message}`)
 }
 
@@ -58,6 +58,25 @@ describe('criarKpiSchema', () => {
 
   it('CA-05: recusa código já cadastrado, sem diferenciar maiúsculas', () => {
     expect(mensagens({ ...validos, codigo: 'f-01' }, ['F-01'])).toContain('codigo: Código já cadastrado')
+  })
+
+  it('CA-02.01: aceita peso de 0 a 100 com decimais', () => {
+    ;['', '0', '12,5', '100', '33.3'].forEach((peso) => expect(mensagens({ ...validos, peso })).toEqual([]))
+  })
+
+  it('CA-02.01: recusa peso fora de 0 a 100', () => {
+    ;['-1', '100,1', 'abc'].forEach((peso) => expect(mensagens({ ...validos, peso })).toEqual(['peso: Peso deve estar entre 0 e 100']))
+  })
+
+  it('CA-02.03: recusa peso que leva a soma acima de 100%', () => {
+    expect(mensagens({ ...validos, peso: '15' }, [], 90)).toEqual(['peso: A soma dos pesos passa de 100%. Disponível: 10%'])
+    expect(mensagens({ ...validos, peso: '10' }, [], 90)).toEqual([])
+    expect(mensagens({ ...validos, peso: '15' }, [], 89.5)).toEqual(['peso: A soma dos pesos passa de 100%. Disponível: 10,5%'])
+  })
+
+  it('CA-02.04: a soma não bloqueia o KPI que não conta (inativo, stand-by ou sem meta)', () => {
+    ;[{ status: 'Inativo' }, { status: 'Stand-by' }, { meta: '' }].forEach((parcial) =>
+      expect(mensagens({ ...validos, peso: '50', ...parcial }, [], 90)).toEqual([]))
   })
 
   it('exige os campos obrigatórios', () => {

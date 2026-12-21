@@ -2,6 +2,7 @@ import type { ComponentType, SVGProps } from 'react'
 import { IconeCategorias, IconeExpandir, IconePessoas, IconeUnidades } from '@/components/icons'
 import type { Kpi, KpiApurado } from '../types/kpi'
 import { formatarValorExato } from './formatar-kpi'
+import { formatarPeso, lerPeso } from './pesos'
 
 export type GrupoFicha = { titulo: string; Icone: ComponentType<SVGProps<SVGSVGElement>>; itens: [string, string][] }
 
@@ -24,7 +25,7 @@ export const grupoMedicao = (kpi: KpiApurado): GrupoFicha => ({
 
 export const grupoGestao = (kpi: Kpi): GrupoFicha => ({
   titulo: 'Gestão', Icone: IconePessoas,
-  itens: [['Responsável pela apuração', kpi.responsavel], ['Início da vigência', formatarData(kpi.vigencia)], ['Status', kpi.status], ['Versão', kpi.versao]],
+  itens: [['Responsável pela apuração', kpi.responsavel], ['Início da vigência', formatarData(kpi.vigencia)], ['Peso', formatarPeso(lerPeso(kpi))], ['Status', kpi.status], ['Versão', kpi.versao]],
 })
 
 export const grupoRelacoes = (kpi: Kpi): GrupoFicha => ({

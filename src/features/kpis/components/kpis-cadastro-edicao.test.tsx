@@ -45,6 +45,29 @@ describe('KpisCadastro: edição e referências (CA-16)', () => {
     expect(colecaoKpis.listar().find(({ id }) => id === 'kpi-1')?.meta).toBeUndefined()
   })
 
+  it('CA-02.02: edita o peso do KPI', async () => {
+    await clicar('Editar E-01')
+    const peso = await screen.findByRole('spinbutton', { name: 'Peso (%)' })
+    expect(peso).toHaveValue(15)
+    await userEvent.clear(peso)
+    await userEvent.type(peso, '10')
+    await salvarKpi()
+
+    await screen.findByRole('cell', { name: 'Dúvidas respondidas' })
+    expect(colecaoKpis.listar().find(({ id }) => id === 'kpi-1')?.peso).toBe(10)
+  })
+
+  it('CA-02.03: impede salvar com a soma dos pesos acima de 100%', async () => {
+    await clicar('Editar E-01')
+    const peso = await screen.findByRole('spinbutton', { name: 'Peso (%)' })
+    await userEvent.clear(peso)
+    await userEvent.type(peso, '20')
+    await salvarKpi()
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('A soma dos pesos passa de 100%. Disponível: 15%')
+    expect(colecaoKpis.listar().find(({ id }) => id === 'kpi-1')?.peso).toBe(15)
+  })
+
   it('CA-06: o formulário de edição não tem o campo Realizado e salvar não grava lançamentos', async () => {
     await clicar('Editar E-01')
     const gaveta = await screen.findByRole('dialog', { name: 'Editar E-01' })

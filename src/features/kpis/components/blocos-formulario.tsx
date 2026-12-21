@@ -55,6 +55,7 @@ export function BlocoGestao() {
     <Bloco titulo="Gestão">
       <CampoTexto rotulo="Responsável pela apuração" {...campo('responsavel')} />
       <CampoTexto rotulo="Início da vigência" type="date" {...campo('vigencia')} />
+      <CampoTexto rotulo="Peso (%)" type="number" step="any" min={0} max={100} ajuda="Opcional. Peso do KPI na meta final." {...campo('peso')} />
       <CampoSelecaoFormulario nome="status" rotulo="Status" opcoes={STATUS_KPI.map((status) => ({ valor: status, rotulo: status }))} />
       <CampoTexto rotulo="Versão" value="1" readOnly />
     </Bloco>

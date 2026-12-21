@@ -66,6 +66,12 @@ describe('RelatorioKpi', () => {
     expect(within(secao('Medição')).getByText('Meta por período').nextElementSibling).toHaveTextContent('—')
   })
 
+  it('CA-02.02: mostra o peso na ficha', () => {
+    renderizar()
+
+    expect(within(secao('Gestão')).getByText('Peso').nextElementSibling).toHaveTextContent('15%')
+  })
+
   it('CA-01.04: resume o KPI sem meta só com o realizado', () => {
     colecaoKpis.atualizar('kpi-1', { meta: undefined })
     renderizar()
