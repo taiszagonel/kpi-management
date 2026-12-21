@@ -47,10 +47,10 @@ export function KpisCadastro({ titulo, descricao }: Props) {
         titulo={titulo}
         descricao={descricao}
         acoes={(
-          <>
+          <div className="flex flex-wrap gap-3">
             <Botao variante="secundario" onClick={() => definirDistribuindo(true)}>Distribuir pesos</Botao>
             <Botao onClick={() => definirEstado({ modo: 'novo' })}>Novo cadastro</Botao>
-          </>
+          </div>
         )}
       />
       <ConteudoPagina sobreposto>
