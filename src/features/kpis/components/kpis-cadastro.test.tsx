@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it } from 'vitest'
@@ -12,6 +12,15 @@ describe('KpisCadastro', () => {
     colecaoKpis.reiniciar()
     cadastroUnidades.colecao.reiniciar()
     render(<MemoryRouter><KpisCadastro titulo="KPIs" descricao="Indicadores." /></MemoryRouter>)
+  })
+
+  it('CA-01.03: mostra — na coluna Meta do KPI sem meta', () => {
+    cleanup()
+    colecaoKpis.atualizar('kpi-1', { meta: undefined })
+    render(<MemoryRouter><KpisCadastro titulo="KPIs" descricao="Indicadores." /></MemoryRouter>)
+    const linha = within(screen.getByRole('table', { name: 'KPIs' })).getByRole('row', { name: /E-01/ })
+
+    expect(within(linha).getByText('—')).toBeVisible()
   })
 
   it('CA-04: o botão Novo cadastro fica no cabeçalho, o cartão não tem título e as colunas não ordenam', () => {
@@ -79,7 +88,7 @@ describe('KpisCadastro', () => {
     await abrirNovoKpi()
     await salvarKpi()
 
-    expect((await screen.findAllByRole('alert')).length).toBeGreaterThanOrEqual(12)
+    expect((await screen.findAllByRole('alert')).length).toBeGreaterThanOrEqual(11)
     await preencherKpi('F-10')
     await salvarKpi()
 

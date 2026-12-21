@@ -14,12 +14,14 @@ export function BlocoRealizado({ kpi, rotulo, largo = false, className }: Props)
       <div className={cn('flex flex-col gap-4', largo && 'gap-6 @2xl:flex-row @2xl:items-end @2xl:justify-between')}>
         <div className="min-w-0">
           <p className={cn('text-titulo-pagina font-light tracking-tight break-words tabular-nums', largo && '@lg:text-titulo-destaque')}>{realizado}</p>
-          <p className="text-corpo text-muted-foreground mt-2">de {meta} de meta em {periodo}</p>
+          <p className="text-corpo text-muted-foreground mt-2">{meta === null ? `em ${periodo}` : `de ${meta} de meta em ${periodo}`}</p>
         </div>
-        <div className={cn(largo && '@2xl:text-right')}>
-          <p className="text-indicador leading-none">{atingimento}</p>
-          <p className="text-corpo mt-2"><strong className="font-semibold">{diferenca.valor}</strong> {diferenca.texto}</p>
-        </div>
+        {diferenca && (
+          <div className={cn(largo && '@2xl:text-right')}>
+            <p className="text-indicador leading-none">{atingimento}</p>
+            <p className="text-corpo mt-2"><strong className="font-semibold">{diferenca.valor}</strong> {diferenca.texto}</p>
+          </div>
+        )}
       </div>
       {percentual !== null && <ReguaAtingimento percentual={percentual} />}
     </div>

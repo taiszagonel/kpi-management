@@ -20,7 +20,7 @@ export function BlocoAtingimento({ kpi, percentual }: ItemAtingimento) {
         <p className="mt-4 flex items-baseline justify-between gap-2">
           <span className="text-indicador">{percentual === null ? '—' : formatarPercentual(percentual)}</span>
           <span className="text-nota text-muted-foreground text-right">
-            {kpi.realizado === null ? '—' : formatarValorKpi(kpi.realizado, kpi.unidade)} de {formatarValorKpi(kpi.meta, kpi.unidade)}
+            {kpi.realizado === null ? '—' : formatarValorKpi(kpi.realizado, kpi.unidade)} de {formatarValorKpi(kpi.meta ?? 0, kpi.unidade)}
           </span>
         </p>
         <div aria-hidden="true" className="bg-foreground/8 relative mt-3 h-2 rounded-r-sm">

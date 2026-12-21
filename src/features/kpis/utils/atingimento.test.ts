@@ -40,6 +40,13 @@ describe('calcularAtingimentos', () => {
     expect(resultado.itens.map(({ kpi }) => kpi.codigo)).toEqual(['OK'])
   })
 
+  it('CA-01.05: deixa de fora o KPI sem meta', () => {
+    const resultado = calcularAtingimentos([criarKpiApuradoTeste({ codigo: 'SM', meta: undefined, realizado: 5 }), criarKpiApuradoTeste({ codigo: 'OK' })])
+
+    expect(resultado.itens.map(({ kpi }) => kpi.codigo)).toEqual(['OK'])
+    expect(resultado.semApuracao).toEqual([])
+  })
+
   it.each([[4, 120], [5, 100], [6, 80], [12, 0]])('CA-05: quanto menos, melhor com meta 5 e realizado %d dá %d%%', (realizado, esperado) => {
     const kpi = criarKpiApuradoTeste({ polaridade: 'Quanto menos, melhor', unidade: 'dias', meta: 5, realizado })
 

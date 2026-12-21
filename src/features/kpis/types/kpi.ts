@@ -28,8 +28,8 @@ export type Kpi = {
   polaridade: Polaridade
   consolidacao: Consolidacao
   periodicidade: Periodicidade
-  /** Vale para o período da periodicidade (mês, trimestre, semestre ou ano). */
-  meta: number
+  /** Opcional; vale para o período da periodicidade (mês, trimestre, semestre ou ano). */
+  meta?: number
   defasagem?: number
   responsavel: string
   vigencia: string

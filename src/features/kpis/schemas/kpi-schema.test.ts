@@ -33,8 +33,12 @@ describe('criarKpiSchema', () => {
     expect(mensagens({ ...validos, polaridade: 'Outra' })).toHaveLength(1)
   })
 
-  it('CA-03: exige meta numérica', () => {
-    expect(mensagens({ ...validos, meta: '' })).toContain('meta: Meta é obrigatória')
+  it('CA-01.01: aceita a meta vazia', () => {
+    expect(mensagens({ ...validos, meta: '' })).toEqual([])
+    expect(mensagens({ ...validos, meta: '  ' })).toEqual([])
+  })
+
+  it('CA-01.01: recusa meta não numérica', () => {
     expect(mensagens({ ...validos, meta: 'abc' })).toContain('meta: Meta deve ser um número')
     expect(mensagens({ ...validos, meta: '1.5' })).toEqual([])
   })
@@ -57,6 +61,6 @@ describe('criarKpiSchema', () => {
   })
 
   it('exige os campos obrigatórios', () => {
-    expect(mensagens(VALORES_INICIAIS_KPI)).toHaveLength(12)
+    expect(mensagens(VALORES_INICIAIS_KPI)).toHaveLength(11)
   })
 })

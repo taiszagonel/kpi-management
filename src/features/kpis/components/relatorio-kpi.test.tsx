@@ -59,6 +59,23 @@ describe('RelatorioKpi', () => {
     expect(within(secao('Realizado')).getAllByText('—')[0]).toBeVisible()
   })
 
+  it('CA-01.03: mostra — na meta da ficha do KPI sem meta', () => {
+    colecaoKpis.atualizar('kpi-1', { meta: undefined })
+    renderizar()
+
+    expect(within(secao('Medição')).getByText('Meta por período').nextElementSibling).toHaveTextContent('—')
+  })
+
+  it('CA-01.04: resume o KPI sem meta só com o realizado', () => {
+    colecaoKpis.atualizar('kpi-1', { meta: undefined })
+    renderizar()
+    const resumo = within(secao('Realizado'))
+
+    expect(resumo.getAllByText(/^em /)[0]).toBeVisible()
+    expect(resumo.queryByText(/de meta/)).not.toBeInTheDocument()
+    expect(resumo.queryByText(/da meta$/)).not.toBeInTheDocument()
+  })
+
   it('CA-06: mostra — sem apuração em quanto menos, melhor', () => {
     aplicarRealizadosExemplo(['kpi-2'])
     renderizar('kpi-2')

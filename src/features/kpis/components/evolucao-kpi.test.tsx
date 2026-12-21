@@ -53,6 +53,17 @@ describe('EvolucaoKpi', () => {
     expect(card.queryByText(/Realizado em/)).not.toBeInTheDocument()
   })
 
+  it('CA-01.04: mostra a evolução sem a meta quando o KPI não tem meta', () => {
+    lancarExemplo('k-evolucao', 2, 1)
+    renderizar(criar({ meta: undefined }))
+    const card = within(destaque())
+
+    expect(card.getAllByText('2 un.')[0]).toBeVisible()
+    expect(card.queryByText(/Meta/)).not.toBeInTheDocument()
+    expect(card.queryByText('Na meta')).not.toBeInTheDocument()
+    expect(card.getAllByRole('row')[0]).toHaveTextContent('PeríodoRealizado')
+  })
+
   it('D-32: a tabela equivalente traz o período, o realizado e a meta', () => {
     lancarExemplo('k-evolucao', 2, 1)
     renderizar(criar())

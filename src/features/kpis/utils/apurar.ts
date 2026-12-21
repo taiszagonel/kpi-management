@@ -26,7 +26,7 @@ export function apurar(kpi: Kpi, lancamentos: readonly Lancamento[], competencia
 }
 
 /** "Soma" acumula os períodos do ano, então a meta do ano é a do período vezes quantos períodos cabem nele; "Média" e "Último valor" mantêm a meta. */
-const metaDoAno = ({ consolidacao, meta, periodicidade }: Kpi) => (consolidacao === 'Soma' ? meta * periodosPorAno(periodicidade) : meta)
+const metaDoAno = ({ consolidacao, meta, periodicidade }: Kpi) => (consolidacao === 'Soma' && meta !== undefined ? meta * periodosPorAno(periodicidade) : meta)
 
 /** Realizado acumulado no ano de `competencia`, como um KPI de periodicidade anual; `null` quando o KPI já é anual, pois o período já é o ano. */
 export function apurarAno(kpi: Kpi, lancamentos: readonly Lancamento[], competencia = competenciaAtual()): KpiApurado | null {

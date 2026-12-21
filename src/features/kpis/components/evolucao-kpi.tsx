@@ -16,12 +16,12 @@ const TITULO = 'Evolução do realizado'
 
 function ConteudoEvolucao(props: PropsTendencia) {
   const { pontos, meta, formatarExato } = props
-  const linhas = pontos.map(({ rotulo, realizado }) => ({ rotulo, valores: [formatarExato(realizado), formatarExato(meta)] }))
+  const linhas = pontos.map(({ rotulo, realizado }) => ({ rotulo, valores: meta === undefined ? [formatarExato(realizado)] : [formatarExato(realizado), formatarExato(meta)] }))
   return (
     <figure aria-label={TITULO}>
       <DestaqueEvolucao {...props} />
       <GraficoTendencia {...props} />
-      <TabelaEquivalente titulo={TITULO} colunas={['Período', 'Realizado', 'Meta']} linhas={linhas} />
+      <TabelaEquivalente titulo={TITULO} colunas={meta === undefined ? ['Período', 'Realizado'] : ['Período', 'Realizado', 'Meta']} linhas={linhas} />
     </figure>
   )
 }

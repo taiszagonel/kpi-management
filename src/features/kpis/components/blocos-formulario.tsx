@@ -11,7 +11,7 @@ const comoOpcoes = (valores: readonly string[]) => valores.map((valor) => ({ val
 const OPCOES_POLARIDADE = comoOpcoes(POLARIDADES)
 const OPCOES_CONSOLIDACAO = comoOpcoes(CONSOLIDACOES)
 const OPCOES_PERIODICIDADE = comoOpcoes(PERIODICIDADES)
-const AJUDA_META_SEM_PERIODICIDADE = 'A meta vale para cada período da periodicidade.'
+const AJUDA_META_SEM_PERIODICIDADE = 'Opcional. A meta vale para cada período da periodicidade.'
 
 function useCampo() {
   const { register, formState } = useFormContext<KpiFormulario>()
@@ -36,7 +36,7 @@ export function BlocoMedicao() {
   const campo = useCampo()
   const { unidades } = useOpcoesAuxiliares()
   const periodicidade = useWatch<KpiFormulario, 'periodicidade'>({ name: 'periodicidade' })
-  const ajudaMeta = periodicidade ? `Meta para cada ${NOME_PERIODO[periodicidade]}.` : AJUDA_META_SEM_PERIODICIDADE
+  const ajudaMeta = periodicidade ? `Opcional. Meta para cada ${NOME_PERIODO[periodicidade]}.` : AJUDA_META_SEM_PERIODICIDADE
   return (
     <Bloco titulo="Medição">
       <CampoSelecaoFormulario nome="unidade" rotulo="Unidade de medida" opcoes={unidades} />

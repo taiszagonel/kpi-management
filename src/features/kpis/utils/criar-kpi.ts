@@ -9,7 +9,7 @@ export function converterFormulario(valores: KpiFormulario): Omit<Kpi, 'id' | 'v
   return {
     ...demais,
     codigo: valores.codigo.trim(),
-    meta: paraNumero(meta),
+    meta: meta === '' ? undefined : paraNumero(meta),
     defasagem: defasagem === '' ? undefined : Number(defasagem),
   }
 }

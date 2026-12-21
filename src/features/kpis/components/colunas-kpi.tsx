@@ -2,7 +2,7 @@ import { Etiqueta, type ColunaTabela } from '@/components/design-system'
 import type { Kpi } from '../types/kpi'
 import { NOME_PERIODO } from '../utils/periodo'
 
-const formatarMeta = ({ meta, periodicidade }: Kpi) => `${meta.toLocaleString('pt-BR')} (${NOME_PERIODO[periodicidade]})`
+const formatarMeta = ({ meta, periodicidade }: Kpi) => (meta === undefined ? '—' : `${meta.toLocaleString('pt-BR')} (${NOME_PERIODO[periodicidade]})`)
 
 export const COLUNAS_KPI: ColunaTabela<Kpi>[] = [
   { id: 'codigo', cabecalho: 'Código', celula: (kpi) => kpi.codigo },

@@ -22,7 +22,7 @@ export function criarKpiSchema(codigosExistentes: readonly string[]) {
     polaridade: z.enum(POLARIDADES, 'Polaridade é obrigatória'),
     consolidacao: z.enum(CONSOLIDACOES, 'Método de consolidação é obrigatório'),
     periodicidade: z.enum(PERIODICIDADES, 'Periodicidade é obrigatória'),
-    meta: z.string().trim().min(1, 'Meta é obrigatória').refine(numero, 'Meta deve ser um número'),
+    meta: z.string().trim().refine((texto) => texto === '' || numero(texto), 'Meta deve ser um número'),
     defasagem: z.string().trim().regex(/^\d*$/, 'Defasagem deve ser um número inteiro de meses'),
     responsavel: obrigatorio('Responsável pela apuração'),
     vigencia: obrigatorio('Início da vigência'),

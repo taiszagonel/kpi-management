@@ -13,3 +13,7 @@ it('converte meta e defasagem para número e fixa a versão "1"', () => {
 it('deixa a defasagem indefinida quando em branco', () => {
   expect(criarKpi({ ...valores, defasagem: '' }).defasagem).toBeUndefined()
 })
+
+it('CA-01.01: cria o KPI sem meta quando o campo está vazio', () => {
+  expect(criarKpi({ ...valores, meta: '' }).meta).toBeUndefined()
+})

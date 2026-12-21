@@ -9,7 +9,7 @@ export const posicaoNaEscala = (percentual: number) => (Math.min(Math.max(percen
 
 const SEM_APURACAO = '—'
 
-function descreverDiferenca(kpi: KpiApurado) {
+function descreverDiferenca(kpi: KpiApurado & { meta: number }) {
   if (kpi.realizado === null) return { valor: SEM_APURACAO, texto: 'sem apuração no período' }
   const diferenca = kpi.realizado - kpi.meta
   const valor = formatarValorExato(Math.abs(diferenca), kpi.unidade)
@@ -17,7 +17,7 @@ function descreverDiferenca(kpi: KpiApurado) {
   return { valor, texto: diferenca > 0 ? 'acima da meta' : 'abaixo da meta' }
 }
 
-/** Textos e medidas do resumo; com meta zero, `percentual` é nulo e o atingimento aparece como "—". */
+/** Textos e medidas do resumo; com meta zero, `percentual` é nulo e o atingimento aparece como "—"; sem meta, `meta` e `diferenca` são nulos. */
 export function lerKpi(kpi: KpiApurado) {
   const percentual = calcularAtingimentos([kpi]).itens[0]?.percentual ?? null
   return {
@@ -25,7 +25,7 @@ export function lerKpi(kpi: KpiApurado) {
     atingimento: percentual === null ? '—' : formatarPercentual(percentual),
     periodo: kpi.periodo,
     realizado: kpi.realizado === null ? SEM_APURACAO : formatarValorExato(kpi.realizado, kpi.unidade),
-    meta: formatarValorExato(kpi.meta, kpi.unidade),
-    diferenca: descreverDiferenca(kpi),
+    meta: kpi.meta === undefined ? null : formatarValorExato(kpi.meta, kpi.unidade),
+    diferenca: kpi.meta === undefined ? null : descreverDiferenca({ ...kpi, meta: kpi.meta }),
   }
 }

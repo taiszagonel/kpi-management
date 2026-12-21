@@ -24,10 +24,12 @@ export function DestaqueEvolucao({ pontos, meta, menorMelhor, formatarExato }: P
         <p className="text-indicador tabular-nums">{formatarExato(ultimo.realizado)}</p>
         <Variacao pontos={pontos} />
       </div>
-      <div className="text-right">
-        <StatusMeta atingiu={atingiuMeta(ultimo.realizado, meta, menorMelhor)} menorMelhor={menorMelhor} />
-        <p className="text-nota text-muted-foreground tabular-nums">{`Meta ${formatarExato(meta)}`}</p>
-      </div>
+      {meta !== undefined && (
+        <div className="text-right">
+          <StatusMeta atingiu={atingiuMeta(ultimo.realizado, meta, menorMelhor)} menorMelhor={menorMelhor} />
+          <p className="text-nota text-muted-foreground tabular-nums">{`Meta ${formatarExato(meta)}`}</p>
+        </div>
+      )}
     </div>
   )
 }

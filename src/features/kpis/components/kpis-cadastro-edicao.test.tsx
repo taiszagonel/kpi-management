@@ -34,6 +34,17 @@ describe('KpisCadastro: edição e referências (CA-16)', () => {
     expect(colecaoKpis.listar()).toHaveLength(8)
   })
 
+  it('CA-01.02: edita um KPI sem meta mantendo a meta vazia', async () => {
+    colecaoKpis.atualizar('kpi-1', { meta: undefined })
+    await clicar('Editar E-01')
+    const gaveta = await screen.findByRole('dialog', { name: 'Editar E-01' })
+    expect(within(gaveta).getByRole('spinbutton', { name: 'Meta' })).toHaveValue(null)
+    await salvarKpi()
+
+    await screen.findByRole('cell', { name: 'Dúvidas respondidas' })
+    expect(colecaoKpis.listar().find(({ id }) => id === 'kpi-1')?.meta).toBeUndefined()
+  })
+
   it('CA-06: o formulário de edição não tem o campo Realizado e salvar não grava lançamentos', async () => {
     await clicar('Editar E-01')
     const gaveta = await screen.findByRole('dialog', { name: 'Editar E-01' })

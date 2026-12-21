@@ -17,7 +17,7 @@ export const grupoMedicao = (kpi: KpiApurado): GrupoFicha => ({
   titulo: 'Medição', Icone: IconeUnidades,
   itens: [
     ['Unidade de medida', kpi.unidade], ['Polaridade', kpi.polaridade], ['Método de consolidação', kpi.consolidacao],
-    ['Periodicidade', kpi.periodicidade], ['Meta por período', formatarValorExato(kpi.meta, kpi.unidade)],
+    ['Periodicidade', kpi.periodicidade], ['Meta por período', kpi.meta === undefined ? '—' : formatarValorExato(kpi.meta, kpi.unidade)],
     [`Realizado em ${kpi.periodo}`, kpi.realizado === null ? '—' : formatarValorExato(kpi.realizado, kpi.unidade)], ['Defasagem esperada', formatarDefasagem(kpi.defasagem)],
   ],
 })
