@@ -8,12 +8,13 @@ type Props<T> = {
   colunas: ColunaTabela<T>[]
   detalhe?: (linha: T) => ReactNode
   acaoLinha?: (linha: T) => ReactNode
+  alinharAcoes?: 'direita' | 'centro'
   nome: string
 }
 
 const CELULA = 'text-corpo py-3 pr-4 align-middle tabular-nums'
 
-export function LinhaTabela<T>({ linha, colunas, detalhe, acaoLinha, nome }: Props<T>) {
+export function LinhaTabela<T>({ linha, colunas, detalhe, acaoLinha, alinharAcoes, nome }: Props<T>) {
   const [aberta, setAberta] = useState(false)
   const Seta = aberta ? IconeLinhaAberta : IconeLinhaFechada
   const total = colunas.length + (detalhe ? 1 : 0) + (acaoLinha ? 1 : 0)
@@ -29,7 +30,7 @@ export function LinhaTabela<T>({ linha, colunas, detalhe, acaoLinha, nome }: Pro
           </td>
         )}
         {colunas.map((coluna) => <td key={coluna.id} className={`${CELULA} ${coluna.className ?? ''}`}>{coluna.celula(linha)}</td>)}
-        {acaoLinha && <td className={`${CELULA} text-right print:hidden`}>{acaoLinha(linha)}</td>}
+        {acaoLinha && <td className={`${CELULA} ${alinharAcoes === 'centro' ? 'text-center' : 'text-right'} print:hidden`}>{acaoLinha(linha)}</td>}
       </tr>
       {aberta && detalhe && (
         <tr className="bg-linha-destacada"><td colSpan={total} className="px-2 pb-4">{detalhe(linha)}</td></tr>
