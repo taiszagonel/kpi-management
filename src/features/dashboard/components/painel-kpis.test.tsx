@@ -103,6 +103,31 @@ describe('PainelKpis', () => {
     expect(bloco('Volume de treinamentos')).toHaveTextContent('100%')
   })
 
+  it('CA-03.01: mostra a meta final de Taís Zagonel', () => {
+    renderizar()
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Meta final — Taís Zagonel' })).toBeVisible()
+  })
+
+  it('CA-03.06: detalha a meta final por KPI', () => {
+    renderizar()
+    const meta = within(cartao('Meta final — Taís Zagonel'))
+    const linha = meta.getByRole('row', { name: /Dúvidas respondidas/ })
+
+    expect(meta.getByText('Abaixo de 80%')).toBeVisible()
+    expect(within(linha).getAllByRole('cell').map((celula) => celula.textContent)).toEqual(['E-01', 'Dúvidas respondidas', '15%', '6,25%', '0,94%'])
+  })
+
+  it('CA-03.04: pede para completar os pesos', () => {
+    colecaoKpis.atualizar('kpi-1', { peso: 0 })
+    renderizar()
+    const meta = within(cartao('Meta final — Taís Zagonel'))
+
+    expect(meta.getByText('Os pesos somam 85%. Complete 100% para calcular a meta final.')).toBeVisible()
+    expect(meta.getByRole('link', { name: 'Distribuir pesos' })).toHaveAttribute('href', '/kpis')
+    expect(meta.queryByRole('table')).not.toBeInTheDocument()
+  })
+
   it('CA-07: mostra a mensagem vazia sem KPIs ativos', () => {
     inativarTodos()
     renderizar()
