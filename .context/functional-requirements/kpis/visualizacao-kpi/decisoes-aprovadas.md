@@ -101,3 +101,23 @@ Pedido do usuário em 2026-12-20, após comparar três alternativas na sandbox (
 | Nº | Assunto | Decisão |
 |---|---|---|
 | D-41 | Gráfico da evolução | O gráfico de áreas dá lugar a uma linha suave do realizado de cada período, sobre a "Zona da meta" (faixa verde acima da meta, ou abaixo dela em "Quanto menos, melhor") e com a meta tracejada. Acima do gráfico, o período mais recente: valor exato, variação em % sobre o período anterior (em cor neutra, como na D-15; "Primeiro período com ajuste" quando não há anterior ou ele é zero), a situação "Na meta", "Abaixo da meta" ou "Acima da meta" (com ícone e texto; realizado igual à meta conta como na meta) e a meta. O último ponto leva o valor numa pílula; a dica mostra período, realizado, meta, % da meta (omitido com meta zero) e a situação. A legenda com caixas de seleção sai (a meta vem rotulada no gráfico). Eixo com marcas redondas, sem partir de zero (valores positivos nunca ficam abaixo dele). Mantém a D-32 (um ponto por período, sem acumular), a tabela equivalente (Período, Realizado e Meta) e a exportação em PNG (D-40). |
+
+## Meta opcional, peso e meta final
+
+Aprovadas pelo usuário em 2026-12-21, na revisão dos [planos](../../../plans/2026-12-21-peso-meta-kpi/README.md).
+
+Pedido: a meta do KPI passa a ser opcional; cada KPI tem um peso, visível no cadastro, na edição e na visualização; o usuário tem uma meta final, a soma ponderada dos atingimentos dos seus KPIs, que deve ser de ao menos 80%.
+
+| Nº | Assunto | Decisão |
+|---|---|---|
+| D-42 | Usuário | Na POC há um só usuário, fixo: Taís Zagonel. Todos os KPIs compõem a meta final dele. O cadastro de usuários fica pendente, fora desta entrega. |
+| D-43 | Peso | Percentual (0 a 100, aceita decimais), no cadastro, na edição, na lista e na ficha do relatório. KPI sem peso informado tem peso 0. |
+| D-44 | Meta final | Atingimento ponderado = Σ (atingimento × peso) ÷ 100. A meta final é atingida com resultado de ao menos 80%. |
+| D-45 | Sem teto | Atingimentos acima de 100% (inclusive até 200% em "Quanto menos, melhor") contam cheios. |
+| D-46 | KPI sem meta | Não conta para a meta final nem para a soma dos pesos. Fica fora do atingimento do dashboard, como a meta zero. |
+| D-47 | KPIs que contam | Só KPIs "Ativo", com meta e com peso diferente de zero, na meta final e na soma dos pesos. |
+| D-48 | Período | Usa o atingimento acumulado no ano vigente de cada KPI (regra da D-39), sem misturar periodicidades. Sem lançamento no ano, "Quanto mais, melhor" tem realizado 0 e conta 0% (D-30); "Quanto menos, melhor" sem apuração segue a D-52. |
+| D-49 | Exibição | Só no dashboard, por enquanto, com o nome fixo do usuário. |
+| D-50 | Soma acima de 100% | Salvar um KPI (cadastro, edição ou distribuição de pesos) que leve a soma dos que contam acima de 100% é impedido, com mensagem no campo "Peso" e o peso ainda disponível. |
+| D-51 | Soma abaixo de 100% | A meta final só é calculada com a soma exatamente em 100%. Abaixo disso, o dashboard mostra a soma atual e pede que os pesos sejam completados, com acesso a "Distribuir pesos" em `/kpis`. |
+| D-52 | "Quanto menos, melhor" sem apuração | KPI que conta (ativo, com meta e peso) sem lançamento no ano vigente entra na meta final com atingimento 0%, pois o peso já está reservado nos 100%. No dashboard de atingimento continua a D-20. |
