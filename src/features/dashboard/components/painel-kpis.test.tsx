@@ -115,7 +115,16 @@ describe('PainelKpis', () => {
     const linha = meta.getByRole('row', { name: /Dúvidas respondidas/ })
 
     expect(meta.getByText('Abaixo de 80%')).toBeVisible()
-    expect(within(linha).getAllByRole('cell').map((celula) => celula.textContent)).toEqual(['E-01', 'Dúvidas respondidas', '15%', '6,25%', '0,94%'])
+    expect(within(linha).getAllByRole('cell').map((celula) => celula.textContent)).toEqual(['E-01', 'Dúvidas respondidas', '15%', '6,25%', '0,94%', ''])
+  })
+
+  it('CA-03.07: a coluna Ações leva ao KPI da linha', () => {
+    renderizar()
+    const meta = within(cartao('Meta final — Taís Zagonel'))
+    const linha = meta.getByRole('row', { name: /Dúvidas respondidas/ })
+
+    expect(meta.getByRole('columnheader', { name: 'Ações' })).toBeVisible()
+    expect(within(linha).getByRole('link', { name: 'Visualizar E-01' })).toHaveAttribute('href', '/kpis/kpi-1')
   })
 
   it('CA-03.04: pede para completar os pesos', () => {
