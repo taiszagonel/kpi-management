@@ -127,6 +127,22 @@ describe('PainelKpis', () => {
     expect(within(linha).getByRole('link', { name: 'Visualizar E-01' })).toHaveAttribute('href', '/kpis/kpi-1')
   })
 
+  it('CA-03.08: colore o atingimento por faixa (≥100% verde, >50% amarelo, demais vermelho)', () => {
+    renderizar()
+    const meta = within(cartao('Meta final — Taís Zagonel'))
+    const celulas = meta.getAllByRole('row').slice(1).map((linha) => within(linha).getAllByRole('cell')[3].firstElementChild as HTMLElement)
+    const classes = { 'text-sucesso': 0, 'text-alerta': 0, 'text-destructive': 0 }
+
+    celulas.forEach((celula) => {
+      const percentual = Number.parseFloat(celula.textContent!.replace(',', '.'))
+      const esperada = percentual >= 100 ? 'text-sucesso' : percentual > 50 ? 'text-alerta' : 'text-destructive'
+      expect(celula).toHaveClass(esperada)
+      classes[esperada] += 1
+    })
+    expect(meta.getByRole('row', { name: /Dúvidas respondidas/ })).toBeVisible()
+    expect(Object.values(classes).reduce((a, b) => a + b)).toBe(celulas.length)
+  })
+
   it('CA-03.04: pede para completar os pesos', () => {
     colecaoKpis.atualizar('kpi-1', { peso: 0 })
     renderizar()

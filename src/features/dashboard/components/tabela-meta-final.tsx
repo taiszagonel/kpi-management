@@ -5,13 +5,14 @@ import { formatarPeso, LinkBotao, type ItemMetaFinal } from '@/features/kpis'
 
 const DUAS_CASAS = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 })
 const percentual = (valor: number) => `${DUAS_CASAS.format(valor)}%`
+const corAtingimento = (valor: number) => (valor >= 100 ? 'text-sucesso' : valor > 50 ? 'text-alerta' : 'text-destructive')
 const contribuicao = ({ atingimento, peso }: ItemMetaFinal) => percentual((atingimento * peso) / 100)
 
 const COLUNAS: ColunaTabela<ItemMetaFinal>[] = [
   { id: 'codigo', cabecalho: 'Código', celula: ({ kpi }) => kpi.codigo },
   { id: 'nome', cabecalho: 'KPI', celula: ({ kpi }) => kpi.nome },
   { id: 'peso', cabecalho: 'Peso', celula: ({ peso }) => formatarPeso(peso) },
-  { id: 'atingimento', cabecalho: 'Atingimento no ano', celula: ({ atingimento }) => percentual(atingimento) },
+  { id: 'atingimento', cabecalho: 'Atingimento no ano', celula: ({ atingimento }) => <span className={`font-medium ${corAtingimento(atingimento)}`}>{percentual(atingimento)}</span> },
   { id: 'contribuicao', cabecalho: 'Contribuição', celula: contribuicao },
 ]
 
